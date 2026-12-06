@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can AI tell what a comment says about gender? | GENDIS · Sharath Chandra Guntuku</title>
+  <meta name="description" content="Compare how seven AI systems recognized references to gender and interpreted the writer’s stance in comments on YouTube channels in India, Kenya and Nigeria.">
+  <link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/gendis/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/gendis/">
+  <meta property="og:title" content="Can AI tell what a comment says about gender?">
+  <meta property="og:description" content="Explore the GENDIS study of 9,600 multilingual YouTube comments and see how the choice of sample changes model scores.">
+  <meta property="og:site_name" content="Sharath Chandra Guntuku">
+  <style>
+    :root { --paper:#faf9f5; --ink:#172d38; --teal:#006761; --muted:#485e68; --rule:#c7d1cd; --track:#d9e2de; --rust:#965021 }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+    nav,main { width:min(980px,100% - 40px); margin:auto }
+    nav,.links,.controls,.choices,.sort { display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px }
+    nav { justify-content:space-between; gap:10px; padding:20px 0; border-bottom:1px solid var(--rule); font-size:.92rem }
+    a { color:var(--teal); text-underline-offset:4px; text-decoration-thickness:1px }
+    a:hover { text-decoration-thickness:2px }
+    :focus-visible { outline:3px solid var(--rust); outline-offset:4px }
+    p,figure,h1,h2 { margin:0 }
+    header { padding:clamp(24px,4vw,45px) 0 24px }
+    .kicker { font-size:.76rem; color:var(--teal); letter-spacing:.115em; font-weight:730; text-transform:uppercase }
+    h1,h2 { font:400 1em/1.1 Georgia,"Times New Roman",serif; text-wrap:balance }
+    h1 { margin:12px 0 14px; font-size:clamp(2.25rem,5.5vw,3.9rem); letter-spacing:-.035em; max-width:28ch }
+    h2 { font-size:clamp(1.65rem,3.3vw,2.15rem); margin-bottom:14px; letter-spacing:-.015em }
+    header p:last-child { max-width:77ch; font-size:clamp(1rem,2vw,1.16rem) }
+    figure,section,footer { border-top:1px solid var(--rule); padding:26px 0 }
+    figure p,section p { max-width:82ch }
+    .controls { justify-content:space-between; margin-bottom:13px }
+    .choices,.sort { gap:8px }
+    .sort { color:var(--muted); font-size:.89rem }
+    button,select { font:600 .94rem/1.35 system-ui,sans-serif; border-radius:4px; padding:9px 14px; border:1px solid var(--teal); color:var(--teal); background:transparent; min-height:44px; cursor:pointer }
+    select { background:var(--paper); font-weight:500; color:var(--ink); border-color:#849998; max-width:100% }
+    button:hover { background:#e5efeb }
+    button[aria-pressed="true"] { background:var(--teal); color:white }
+    [hidden] { display:none!important }
+    table { margin:16px 0 0; width:100%; border-collapse:collapse; table-layout:fixed; font-variant-numeric:tabular-nums }
+    th,td { padding:8px 0; font-size:1rem; text-align:right; border-bottom:1px solid var(--track); line-height:1.35 }
+    th { text-align:left; font-weight:600 }
+    thead th { font-size:.87rem; color:var(--muted); vertical-align:bottom; font-weight:600 }
+    thead th:not(:first-child) { text-align:right }
+    th:first-child { width:10rem }
+    #scores th:nth-child(n+3) { width:6.5rem }
+    .reference,.stance { font-weight:700; color:var(--teal) }
+    .stance { color:var(--rust) }
+    .scale,.axis { margin:0 10px; position:relative }
+    .axis { display:flex; justify-content:space-between; font-size:.8rem; font-weight:500 }
+    .scale { height:2px; background:var(--track) }
+    .span,.ci { position:absolute; top:-1px; height:4px; background:#92a5a1 }
+    .span::before,.span::after,.scale i { content:""; position:absolute; width:12px; height:12px; top:50%; transform:translate(-50%,-50%); background:var(--teal); border-radius:50% }
+    .span::before { left:0; background:var(--rust); border-radius:1px; width:11px; height:11px }
+    .span::after { left:100% }
+    #scores th.reference::before,#scores th.stance::before { content:""; display:inline-block; background:currentColor; margin-right:.36em; width:.68em; height:.68em }
+    #scores th.reference::before { border-radius:50% }
+    .finding { padding-left:16px; border-left:3px solid var(--teal); margin:18px 0 13px; max-width:80ch }
+    .small,figcaption,footer,details { font-size:.91rem; color:var(--muted) }
+    figcaption,details { max-width:92ch }
+    summary { color:var(--teal); cursor:pointer; padding:11px 0 0; font-weight:620 }
+    details p { margin-top:8px }
+    #countries th:nth-child(3) { width:6.5rem }
+    #countries th:nth-child(4) { width:10rem }
+    .ci { background:var(--teal) }
+    .ci::before,.ci::after { content:""; position:absolute; height:10px; width:2px; top:-3px; background:var(--teal) }
+    .ci::before { left:0 }
+    .ci::after { right:0 }
+    #countries + p { margin-top:12px }
+    .stance-note { margin-top:20px; display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; padding:20px 0 0; border-top:1px solid var(--rule) }
+    .big { color:var(--teal); font:400 clamp(2.65rem,6vw,4.15rem)/1 Georgia,serif; letter-spacing:-.03em }
+    .follow { color:var(--teal); font:1.35rem/1.4 Georgia,serif; max-width:65ch; margin-top:15px }
+    footer { padding-bottom:50px }
+    footer p { margin-top:10px; max-width:91ch }
+    cite { color:var(--ink); font-style:normal; font-weight:650 }
+    .links { margin-top:15px }
+    @media (max-width:720px) {
+      nav,main { width:calc(100% - 32px) }
+      body { font-size:1rem }
+      nav { padding:15px 0; font-size:.83rem }
+      figure,section,footer { padding:21px 0 }
+      .controls,.choices { gap:8px }
+      .choices,.sort { width:100% }
+      button { flex:1; padding-inline:4px; font-size:.87rem }
+      select { flex:1; padding:7px 9px; min-height:44px; font-size:1rem }
+      th:first-child { width:7rem }
+      #scores th:nth-child(n+3) { width:4.8rem }
+      #countries th:nth-child(3) { width:4.1rem }
+      #countries th:nth-child(4) { width:7rem }
+      td,th { font-size:.92rem; padding-block:10px }
+      thead th,.axis { font-size:.775rem }
+      .scale,.axis { margin:0 6px }
+      .stance-note { gap:13px; align-items:start }
+    }
+    @media (max-width:500px) {
+      #scores th:first-child { width:6.55rem }
+      #scores th:nth-child(3) { width:4.85rem }
+      #scores th:nth-child(4) { width:3.75rem }
+      #countries th:first-child { width:3.9rem }
+      #countries th:nth-child(3) { width:3.75rem }
+      #countries th:nth-child(4) { width:5.8rem }
+      td,th { font-size:.84rem }
+      .span::before { width:8px; height:8px }
+      .span::after,.scale i { width:9px; height:9px }
+      .axis { font-size:.72rem }
+      .stance-note { display:block }
+      .big { margin-bottom:8px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+  <main>
+    <header>
+      <p class="kicker">GENDIS &nbsp;·&nbsp; Koch et al. &nbsp;·&nbsp; WOAH 2026</p>
+      <h1>Can AI tell what a comment says about gender?</h1>
+      <p>A writer can describe violence while defending women’s rights. We tested whether seven systems could spot a reference to gender and recognize the writer’s stance in YouTube comments from channels in India, Kenya and Nigeria.</p>
+    </header>
+    <figure aria-labelledby="models-heading">
+      <h2 id="models-heading">Every system found stance harder to judge</h2>
+      <div class="controls" id="controls" hidden>
+        <div class="choices" role="group" aria-label="Evaluation sample">
+          <button type="button" data-sample="random" aria-pressed="true">Random sample</button>
+          <button type="button" data-sample="full" aria-pressed="false">Full study</button>
+        </div>
+        <label class="sort">Order by
+          <select id="order">
+            <option value="paper">Default order</option>
+            <option value="reference">Reference score</option>
+            <option value="stance">Stance score</option>
+          </select>
+        </label>
+      </div>
+      <p id="context">Researchers checked for gender references in <strong>4,500</strong> randomly selected comments. They scored stance only for the <strong>1,226</strong> where reviewers agreed on a positive, neutral or negative stance.</p>
+      <table id="scores" aria-labelledby="models-heading" aria-describedby="explain context">
+        <thead>
+          <tr>
+            <th scope="col">System</th>
+            <th scope="col" aria-hidden="true"><div class="axis"><span>0</span><span>0.5</span><span>1</span></div></th>
+            <th scope="col" class="reference">Reference</th>
+            <th scope="col" class="stance">Stance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-random="0.84 0.64" data-full="0.83 0.67">
+            <th scope="row">SetFit</th>
+            <td aria-hidden="true"><div class="scale"><span class="span" style="left:64%;right:16%"></span></div></td>
+            <td class="reference">0.84</td><td class="stance">0.64</td>
+          </tr>
+          <tr data-random="0.84 0.53" data-full="0.84 0.64">
+            <th scope="row">GPT-5.4</th>
+            <td aria-hidden="true"><div class="scale"><span class="span" style="left:53%;right:16%"></span></div></td>
+            <td class="reference">0.84</td><td class="stance">0.53</td>
+          </tr>
+          <tr data-random="0.83 0.58" data-full="0.82 0.61">
+            <th scope="row">XLM-R</th>
+            <td aria-hidden="true"><div class="scale"><span class="span" style="left:58%;right:17%"></span></div></td>
+            <td class="reference">0.83</td><td class="stance">0.58</td>
+          </tr>
+          <tr data-random="0.80 0.51" data-full="0.81 0.56">
+            <th scope="row">GPT-5 nano</th>
+            <td aria-hidden="true"><div class="scale"><span class="span" style="left:51%;right:20%"></span></div></td>
+            <td class="reference">0.80</td><td class="stance">0.51</td>
+          </tr>
+          <tr data-random="0.76 0.31" data-full="0.79 0.41">
+            <th scope="row">Gemma 2 9B</th>
+            <td aria-hidden="true"><div class="scale"><span class="span" style="left:31%;right:24%"></span></div></td>
+            <td class="reference">0.76</td><td class="stance">0.31</td>
+          </tr>
+          <tr data-random="0.73 0.35" data-full="0.76 0.41">
+            <th scope="row">Llama 3.1 8B</th>
+            <td aria-hidden="true"><div class="scale"><span class="span" style="left:35%;right:27%"></span></div></td>
+            <td class="reference">0.73</td><td class="stance">0.35</td>
+          </tr>
+          <tr data-random="0.47 0.38" data-full="0.46 0.31">
+            <th scope="row">Toxicity filter</th>
+            <td aria-hidden="true"><div class="scale"><span class="span" style="left:38%;right:53%"></span></div></td>
+            <td class="reference">0.47</td><td class="stance">0.38</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="finding" id="finding" role="status" aria-atomic="true">SetFit and GPT-5.4 both scored 0.84 for spotting gender references. For stance, SetFit scored 0.64 and GPT-5.4 scored 0.53.</p>
+      <figcaption id="explain">The score, called macro-F1, gives each category equal weight. A score of 1 means a perfect match with the reviewers. The longer the line between the two scores, the larger the gap between tasks.</figcaption>
+      <details>
+        <summary>How the researchers scored the systems</summary>
+        <p>Three reviewers familiar with the local languages and culture read each comment. A neutral comment might describe a family role, a positive one might defend equal rights and a negative one might reinforce a stereotype. A majority had to agree on a gender reference before the comment could receive a stance label. Two reviewers had to agree on the stance. The researchers used those human labels to decide which comments to score for stance, even when a model missed the reference.</p>
+        <p>F1 balances how often a system’s label is right with how many instances of that label it finds. Researchers averaged F1 across two categories for gender references and three for stance.</p>
+        <p>SetFit and XLM-R learned from labeled examples across all three countries. The researchers tested them on comments held out of training. The four language models received instructions without training examples. A general toxicity filter provided a baseline.</p>
+        <p>Compare <a href="https://aclanthology.org/2026.woah-1.35.pdf#page=22">Table 11, random sample</a> and <a href="https://aclanthology.org/2026.woah-1.35.pdf#page=8">Table 2, full study</a>.</p>
+      </details>
+    </figure>
+    <section aria-labelledby="countries-heading">
+      <p class="kicker">Random sample only</p>
+      <h2 id="countries-heading" style="margin-top:9px">How often did gender come up?</h2>
+      <p>Researchers drew 1,500 comments at random from each country’s collection. Reviewers counted explicit and implied references to gender, including pronouns, family roles and stereotypes.</p>
+      <table id="countries" aria-labelledby="countries-heading" aria-describedby="scope">
+        <thead>
+          <tr><th scope="col">Country</th>
+            <th scope="col" aria-hidden="true"><div class="axis"><span>0%</span><span>20%</span><span>40%</span></div></th>
+            <th scope="col">Share</th><th scope="col">95% confidence interval</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">India</th>
+            <td aria-hidden="true"><div class="scale"><span class="ci" style="left:70.25%;right:18.25%"></span><i style="left:75.75%"></i></div></td>
+            <td class="reference">30.3%</td><td>28.1–32.7%</td>
+          </tr>
+          <tr>
+            <th scope="row">Kenya</th>
+            <td aria-hidden="true"><div class="scale"><span class="ci" style="left:54.25%;right:35%"></span><i style="left:59.5%"></i></div></td>
+            <td class="reference">23.8%</td><td>21.7–26.0%</td>
+          </tr>
+          <tr>
+            <th scope="row">Nigeria</th>
+            <td aria-hidden="true"><div class="scale"><span class="ci" style="left:81.5%;right:6.5%"></span><i style="left:87.5%"></i></div></td>
+            <td class="reference">35.0%</td><td>32.6–37.4%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small" id="scope">Each dot shows the estimated share of comments that referred to gender. The line marks the uncertainty around that estimate. Country labels refer to the channels sampled. Their audiences can live anywhere.</p>
+      <div class="stance-note">
+        <div class="big">82%</div>
+        <p>of the comments with an agreed stance were neutral or positive. Across all three countries, 1,337 of the 4,500 randomly selected comments referred to gender. Reviewers agreed on a stance for 1,226 of those comments.</p>
+      </div>
+    </section>
+    <section aria-labelledby="sampling">
+      <h2 id="sampling">Why the sample matters</h2>
+      <p>In each country, the researchers collected comments from the 5,000 most subscribed channels. Alongside the 1,500 random comments, they selected 1,500 that matched local keywords and 200 that matched none. These additional comments let them test AI on a wider range of examples.</p>
+      <p style="margin-top:12px">Gender came up in 66% of comments selected by keywords. Using those comments to estimate how often people mention gender would inflate the result. Only the random sample supports that estimate for the channels studied.</p>
+      <p class="follow">If a model learned only from comments flagged by keywords, how would you test whether it could recognize a stereotype expressed indirectly?</p>
+    </section>
+    <footer>
+      <div class="kicker">The paper</div>
+      <p><cite>GENDIS: Gender-Related Discourse and Stance in Multilingual YouTube Comments from India, Kenya, and Nigeria</cite></p>
+      <p>Luise Koch, Manuel Tonneau, Niyati Malhotra, Sunny Rai, Ana Maria Munoz Boudet, Victor Orozco-Olvera, Samuel P. Fraiberger and Sharath Chandra Guntuku.</p>
+      <p>World Bank and university collaborators · 10th Workshop on Online Abuse and Harms, 2026. Sample and stance estimates come from the abstract, Section 3.5 and Appendix H. The model scores follow Tables 2 and 11.</p>
+      <div class="links">
+        <a href="https://aclanthology.org/2026.woah-1.35/">Read the paper</a>
+        <a href="https://github.com/LuiseKoch/gendis">Study code and results</a>
+        <a href="https://huggingface.co/datasets/worldbank/gendis">Request dataset access</a>
+      </div>
+      <p style="margin-top:1rem"><a href="/projects/3_cross_cultural/">More research on culture and social norms →</a></p>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const get = id => document.getElementById(id);
+      const body = get('scores').tBodies[0];
+      const rows = Array.from(body.rows);
+      const buttons = Array.from(document.querySelectorAll('[data-sample]'));
+      const order = get('order');
+      const samples = {
+        random: {
+          text: get('context').innerHTML,
+          finding: get('finding').textContent
+        },
+        full: {
+          text: 'The full study includes the random sample plus comments chosen by keyword match or absence. Researchers scored gender references in all <strong>9,600</strong> comments and stance in the <strong>4,064</strong> with an agreed label.',
+          finding: 'In the full study, GPT-5.4 scored 0.84 for references and SetFit scored 0.83. SetFit still led on stance, scoring 0.67 compared with 0.64 for GPT-5.4.'
+        }
+      };
+      let sample = 'random';
+      function update() {
+        const metric = order.value;
+        const column = metric === 'reference' ? 0 : 1;
+        const sorted = rows.map(row => ({row, pair:row.dataset[sample].split(' ')}));
+        if (metric !== 'paper') sorted.sort((a,b) => b.pair[column] - a.pair[column]);
+        for (const {row, pair} of sorted) {
+          const [ref, stance] = pair;
+          row.cells[2].textContent = ref;
+          row.cells[3].textContent = stance;
+          const line = row.querySelector('.span');
+          line.style.left = Math.round(100 * stance) + '%';
+          line.style.right = 100 - Math.round(100 * ref) + '%';
+          body.append(row);
+        }
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sample === sample)));
+        get('context').innerHTML = samples[sample].text;
+        get('finding').textContent = samples[sample].finding;
+      }
+      buttons.forEach(button => button.addEventListener('click', () => {
+        sample = button.dataset.sample;
+        update();
+      }));
+      order.addEventListener('change', update);
+      get('controls').hidden = false;
+      update();
+    })();
+  </script>
+</body>
+</html>
