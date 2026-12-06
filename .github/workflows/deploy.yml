@@ -37,3 +37,5 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           folder: _site
+          # Publish as one fresh commit each time: no history of old built pages is kept.
+          single-commit: true
