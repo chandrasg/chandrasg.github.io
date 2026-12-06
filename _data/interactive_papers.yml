@@ -17,6 +17,15 @@ hpv:
   url: /demos/hpv-chatbot-trial/
   paper: https://doi.org/10.1001/jamanetworkopen.2026.16822
   action: Compare the arms
+voice:
+  key: 76_hrfUAAAAJ_8d8msizDQcsC
+  name: "Voice chatbots in Delhi schools"
+  question: "What do students, teachers and principals want from a voice chatbot for English practice?"
+  finding: "In a six-day field study in four low-fee Delhi schools, all three groups valued a voice chatbot as a safe place to practise spoken English. Students preferred to use it at home (65% of 23), while principals of three of the five schools wanted to start in the classroom."
+  credit: Shashidhara et al. · CHI 2026
+  url: /demos/voice-chatbots-schools/
+  paper: https://doi.org/10.1145/3772318.3791266
+  action: Compare the groups
 medication:
   key: 76_hrfUAAAAJ_0izLItjtcgwC
   name: Medication side effects on Reddit
