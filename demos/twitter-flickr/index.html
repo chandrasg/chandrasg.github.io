@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What we post and what we like · Twitter and Flickr</title>
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/twitter-flickr/">
+<meta name="description" content="Compare image-based predictions with personality scores estimated from the tweets of 334 people who used both Twitter and Flickr. Explore Figures 9–11 of Samani et al.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/twitter-flickr/">
+<meta property="og:title" content="Do the photos we post and like tell the same story?">
+<meta property="og:description" content="Compare the same people across Twitter and Flickr, one personality trait at a time.">
+<style>
+:root{--bg:#faf9f5;--ink:#172d38;--muted:#455d65;--teal:#006761;--rust:#a5461e;--rule:#c6d1cd;--light:#e5f0ec;--line:#d9e1df}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;font:1rem/1.55 system-ui,-apple-system,sans-serif}
+nav,main{width:min(100% - 40px,1000px);margin:auto}
+nav{padding:19px 0;display:flex;gap:14px;justify-content:space-between;border-bottom:1px solid var(--rule);font-size:.92rem}
+a{color:var(--teal);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+h1,h2{font:400 clamp(2.19rem,5.15vw,3.7rem)/1.08 Georgia,serif;margin:12px 0 15px;text-wrap:balance;letter-spacing:-.031em}
+h2{font-size:1.77rem;letter-spacing:-.018em;margin-top:0}
+header{padding:clamp(25px,4vw,42px) 0 24px}
+p,figure{margin:0}
+.kicker,legend{font-size:.76rem;font-weight:730;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:1.13rem;max-width:82ch}
+section,footer,details{border-top:1px solid var(--rule);padding:23px 0}
+fieldset{margin:0;border:0;padding:0;min-inline-size:0}
+legend{padding:0 0 10px}
+.choices{display:flex;flex-wrap:wrap;gap:7px}
+.choices label{position:relative;flex:1 1 auto}
+input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.choices span{border:1px solid #859b95;border-radius:4px;display:grid;place-items:center;min-height:45px;padding:8px 12px;text-align:center;line-height:1.22;font-size:.935rem;font-weight:620}
+input:checked+span{background:var(--teal);color:white;border-color:var(--teal)}
+input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}
+input:not(:checked):hover+span{background:var(--light)}
+.compare{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:34px;align-items:start;margin-top:26px}
+.chart-head{font-weight:680;margin-bottom:8px}
+.chart{font-variant-numeric:tabular-nums;font-size:.89rem;--key:6rem;--num:3.15rem}
+.scale,.bar{display:grid;grid-template-columns:var(--key) minmax(0,1fr) var(--num);align-items:center;column-gap:8px}
+.scale div{display:flex;justify-content:space-between;grid-column:2;font-size:.78rem;color:var(--muted)}
+.block{border-top:1px solid var(--rule);padding:9px 0 10px}
+.block:last-child{padding-bottom:0}
+.block h3{font-size:.94rem;margin:0 0 3px;line-height:1.35}
+.track{height:13px;background-color:#e1e7e4;background-image:linear-gradient(to right,rgba(23,45,56,.18) 1px, transparent 1px);background-size:20% 100%}
+.fill{height:100%;background:currentColor;width:var(--value)}
+.bar{min-height:23px;color:var(--teal)}
+.bar.tw{color:var(--rust)}
+.bar.both{color:#394a78}
+.bar strong{text-align:right}
+aside{background:var(--light);padding:23px;border-top:3px solid var(--teal)}
+aside h2{font-size:1.55rem;margin:6px 0 11px;line-height:1.17;overflow-wrap:anywhere}
+aside p+p{margin-top:14px}
+.explain,figcaption,footer{font-size:.91rem;color:var(--muted)}
+figcaption{margin-top:16px}
+summary{cursor:pointer;color:var(--teal);font-weight:660}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:15px 0;font-size:.94rem}
+td,th{text-align:right;padding:9px 5px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:500}
+tr.selected{background:var(--light)}
+.questions{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.questions p+p,footer p+p{margin-top:12px}
+footer{padding-bottom:42px}
+@media(max-width:750px){
+ .compare,.questions{grid-template-columns:1fr;gap:22px}
+ .choices span{padding:9px 10px;font-size:.87rem}
+ .lead{font-size:1.025rem}
+ aside{padding:17px}
+ .chart{--key:4.55rem;--num:2.85rem}
+ .compare{margin-top:18px}
+ td,th{font-size:.83rem;padding:8px 3px}
+ nav{font-size:.84rem}
+}
+@media(max-width:420px){
+ nav,main{width:calc(100% - 32px)}
+ .choices{gap:5px}
+ .choices span{font-size:.8rem;padding:6px}
+ th:first-child{max-width:9rem;overflow-wrap:anywhere}
+ table{font-size:.79rem}
+ td,th{font-size:.77rem}
+}
+@media(forced-colors:active){input:checked+span{outline:2px solid Highlight}.fill{background:CanvasText}}
+</style>
+</head>
+<body>
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+<p class="kicker">Samani et al. · PLOS ONE 2018 · <a href="https://doi.org/10.1371/journal.pone.0198660">Read the paper</a></p>
+<h1>Do the photos we post and like tell the same story?</h1>
+<p class="lead">We compared images from 334 people who used both Twitter and Flickr. Could a model looking at their photos predict a personality score estimated from their tweets? The answer depended on the trait, the platform and what people did with the images.</p>
+</header>
+<section aria-label="Compare predictions by personality trait">
+<fieldset id="traits">
+<legend>Choose a personality trait</legend>
+<div class="choices">
+<label><input type="radio" name="trait" value="0"><span>Openness</span></label>
+<label><input type="radio" name="trait" value="1" checked><span>Conscientiousness</span></label>
+<label><input type="radio" name="trait" value="2"><span>Extraversion</span></label>
+<label><input type="radio" name="trait" value="3"><span>Agreeableness</span></label>
+<label><input type="radio" name="trait" value="4"><span>Neuroticism</span></label>
+</div>
+</fieldset>
+<div class="compare">
+<figure aria-labelledby="heading">
+<div class="chart-head" id="heading">Correlation with the text-based score (Pearson’s <i>r</i>)</div>
+<div class="chart">
+<div class="scale" aria-hidden="true"><div><span>0</span><span>.1</span><span>.2</span><span>.3</span><span>.4</span><span>.5</span></div></div>
+<div id="bars"></div>
+</div>
+<figcaption>Longer bars mean the predictions tracked the text-based scores more closely. The scale here runs from 0 to 0.5. A correlation of 0.45 does not mean 45% accuracy.</figcaption>
+</figure>
+<aside aria-live="polite" aria-atomic="true">
+<p class="kicker" id="trait">Conscientiousness</p>
+<h2 id="insight">When both platforms help</h2>
+<p id="finding">For Flickr, posts tracked this trait more closely than likes. On Twitter, the order reversed.</p>
+<p id="joint">The combined model reached 0.450, compared with 0.398 for Flickr and 0.320 for Twitter using all three image types.</p>
+</aside>
+</div>
+<noscript>The highest correlation in the combined model was for conscientiousness (0.450). Use the links to Figures 9–11 below to view all estimates.</noscript>
+</section>
+<details>
+<summary>Compare all five traits across platforms</summary>
+<p class="explain">Each column combines profile photos, posted images and liked images. The final column also combines platforms.</p>
+<table aria-label="Correlations across platforms, Figure 11">
+<thead><tr><th scope="col">Trait</th><th scope="col">Flickr</th><th scope="col">Twitter</th><th scope="col">Both</th></tr></thead>
+<tbody id="summary"></tbody>
+</table>
+<p class="explain">The combined result exceeds both individual platforms for conscientiousness, agreeableness and neuroticism. For extraversion it matches Twitter. For openness it falls just below Flickr. These comparisons describe the reported estimates. The study did not test the significance of each difference between bars.</p>
+</details>
+<section class="questions">
+<div><h2>What did the models learn?</h2><p>One model estimated each person’s Big Five traits from their tweets. The researchers then trained models on image features such as color, objects and scenes to predict those estimates. The team ran ten-fold cross-validation 100 times, randomly changing which users went into each fold. The combined models used the predictions from separate models as inputs.</p><p>These figures use the same people on both platforms. The study also included a separate Flickr group who completed a personality questionnaire. Their survey scores are outside this comparison.</p></div>
+<div><h2>What would you test next?</h2><p>Try openness, then extraversion. For the same people, the platform with the higher correlation changes. What would happen if both sets of images were compared with a questionnaire completed by those same users?</p><p>The distinction matters because the target scores came from Twitter text. The correlations describe patterns across a group and cannot establish an individual’s personality from a photograph.</p></div>
+</section>
+<footer>
+<p>Zahra Riahi Samani, Sharath Chandra Guntuku, Mohsen Ebrahimi Moghaddam, Daniel Preoţiuc-Pietro and Lyle H. Ungar. <a href="https://doi.org/10.1371/journal.pone.0198660">Cross-platform and cross-interaction study of user personality based on images on Twitter and Flickr</a>. PLOS ONE 13(7), 2018.</p>
+<p>Adapted from <a href="https://doi.org/10.1371/journal.pone.0198660.g009">Figure 9</a> (individual image types), <a href="https://doi.org/10.1371/journal.pone.0198660.g010">Figure 10</a> (combined image types) and <a href="https://doi.org/10.1371/journal.pone.0198660.g011">Figure 11</a> (combined platforms) under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The chart groups the published correlations by trait and shows them to three decimal places.</p>
+<p><a href="/projects/6_multimedia/">More research on multimedia and perception →</a></p>
+</footer>
+</main>
+<script type="application/json" id="estimates">
+[
+ {"trait":"Openness","flickr":[0.299,0.228,0.250,0.398],"twitter":[0.270,0.235,0.198,0.302],"both":0.389},
+ {"trait":"Conscientiousness","flickr":[0.234,0.314,0.205,0.398],"twitter":[0.230,0.193,0.216,0.320],"both":0.450},
+ {"trait":"Extraversion","flickr":[0.175,0.162,0.170,0.175],"twitter":[0.205,0.151,0.209,0.229],"both":0.229},
+ {"trait":"Agreeableness","flickr":[0.258,0.205,0.172,0.305],"twitter":[0.252,0.172,0.270,0.341],"both":0.369},
+ {"trait":"Neuroticism","flickr":[0.215,0.266,0.183,0.288],"twitter":[0.121,0.289,0.203,0.300],"both":0.317}
+]
+</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId('estimates').textContent);
+const interpretations=[
+ ['One platform edges out both','On Flickr, profile photos tracked openness more closely than posts or likes. Combining all three image types on Flickr gave the highest estimate for this trait.'],
+ ['When both platforms help','For Flickr, posts tracked this trait more closely than likes. On Twitter, the order reversed.'],
+ ['A tie with Twitter','On both platforms, likes tracked extraversion more closely than posts. Combining platforms yielded the same correlation as Twitter alone.'],
+ ['The order flips','On Twitter, likes had the highest correlation of the three image types. On Flickr, profile photos ranked first and likes came last.'],
+ ['Posts lead on both platforms','Posted images gave the highest single-category correlation on each platform. Combining the platforms produced a slightly higher estimate.']
+];
+const groups=['Profile photos','Posted images','Liked images','All three image types','All image types and both platforms'];
+const fmt=x=>x.toFixed(3);
+function bar(label,kind,r){
+ return '<div class="bar '+kind+'"><span>'+label+'</span><div class="track" aria-hidden="true"><div class="fill" style="--value:'+r*200+'%"></div></div><strong>'+fmt(r)+'</strong></div>';
+}
+function render(){
+ const i=Number(document.querySelector('input[name="trait"]:checked').value), row=data[i];
+ byId('bars').innerHTML=groups.map((label,j)=>'<div class="block"><h3>'+label+'</h3>'+(j===4?bar('Both','both',row.both):bar('Flickr','fl',row.flickr[j])+bar('Twitter','tw',row.twitter[j]))+'</div>').join('');
+ byId('summary').innerHTML=data.map((d,j)=>'<tr'+(i===j?' class="selected"':'')+'><th scope="row">'+d.trait+'</th><td>'+fmt(d.flickr[3])+'</td><td>'+fmt(d.twitter[3])+'</td><td>'+fmt(d.both)+'</td></tr>').join('');
+ byId('trait').textContent=row.trait;
+ byId('insight').textContent=interpretations[i][0];
+ byId('finding').textContent=interpretations[i][1];
+ byId('joint').textContent='The combined model reached '+fmt(row.both)+', compared with '+fmt(row.flickr[3])+' for Flickr and '+fmt(row.twitter[3])+' for Twitter using all three image types.';
+}
+byId('traits').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>

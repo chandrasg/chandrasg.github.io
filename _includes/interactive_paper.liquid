@@ -1,5 +1,5 @@
 {% assign study = site.data.interactive_papers[include.handle] %}
-<section class="study-entry">
+<section class="study-entry" data-study="{{ include.handle | escape }}">
   <p class="research-credit">{{ study.credit | escape }}</p>
   <h2><a href="{{ study.url | relative_url }}">{{ study.question | escape }}</a></h2>
   <p>{{ study.finding | escape }}</p>

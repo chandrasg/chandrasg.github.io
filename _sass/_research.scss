@@ -92,6 +92,31 @@
     p { margin-bottom: .65rem; }
   }
   .area-studies { margin-top: auto; font-size: .925rem; }
+  .study-filter:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .5rem 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1rem;
+    background: var(--study-ground);
+    label { margin: 0; font-weight: 600; }
+    select {
+      color: var(--study-ink);
+      background: var(--global-bg-color);
+      border: 1px solid var(--study-muted);
+      border-radius: .25rem;
+      padding: .55rem;
+      min-height: 44px;
+      max-width: 100%;
+      font-size: .95rem;
+    }
+    select:focus-visible { outline: 2px solid var(--study-green); outline-offset: 3px; }
+    span { color: var(--study-muted); margin-left: auto; font-size: .92rem; }
+    @media (max-width: 575px) {
+      select { order: 1; width: 100%; }
+    }
+  }
   .study-entry, .research-reading { border-top: 1px solid var(--study-rule); padding: 1.45rem 0; }
   .study-entry p, .research-reading li { max-width: 82ch; }
   .study-entry h2 { max-width: 48ch; }
