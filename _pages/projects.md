@@ -14,24 +14,26 @@ nav_order: 2
     <a href="{{ '/publications/' | relative_url }}">All publications</a>
     <a href="{{ '/lab/#interested-in-joining' | relative_url }}">Join the lab</a>
   </nav>
-  {% assign feature = site.data.interactive_papers.chatbots %}
+  {% assign feature = site.data.interactive_papers.medication %}
   <section class="research-feature">
     <div>
       <p class="research-credit">Featured study · {{ feature.credit }}</p>
-      <h2>What counts as evidence that a chatbot helps?</h2>
-      <p>In our review of mental health chatbots, computer scientists often evaluated the replies a system produced. Medical researchers often asked how people felt after using it.</p>
+      <h2>{{ feature.question | escape }}</h2>
+      <p>We studied how people taking semaglutide or tirzepatide described their experiences online. Alongside familiar complaints like nausea, some people mentioned chills and changes in their menstrual cycles.</p>
       <div class="research-links">
-        <a href="{{ feature.url | relative_url }}">Explore 136 papers →</a>
-        <a href="{{ feature.paper }}">Read the study</a>
+        <a href="{{ feature.url | relative_url }}">{{ feature.action | escape }} →</a>
+        <a href="{{ feature.paper }}">Read the paper</a>
       </div>
     </div>
     <figure>
-      <figcaption>Studies using automated evaluation</figcaption>
-      <div class="research-stat">Computer science <strong>30 of 59</strong></div>
-      <div class="research-track" aria-hidden="true"><div style="width: 50.85%"></div></div>
-      <div class="research-stat">Medicine <strong>13 of 43</strong></div>
-      <div class="research-track" aria-hidden="true"><div style="width: 30.23%"></div></div>
-      <p>The bars show the share of studies using automated tests among the 102 model and experiment papers in the 2017–2022 review.</p>
+      <figcaption>Most frequently reported symptoms</figcaption>
+      <div class="research-stat">Nausea <strong>36.9%</strong></div>
+      <div class="research-track" aria-hidden="true"><div style="width:36.9%"></div></div>
+      <div class="research-stat">Fatigue <strong>16.7%</strong></div>
+      <div class="research-track" aria-hidden="true"><div style="width:16.7%"></div></div>
+      <div class="research-stat">Vomiting <strong>16.3%</strong></div>
+      <div class="research-track" aria-hidden="true"><div style="width:16.3%"></div></div>
+      <p>Share of the 29,172 Reddit users who reported at least one side effect. These reports cannot establish how often symptoms occur among all patients.</p>
     </figure>
   </section>
   <h2 id="areas">Research areas</h2>

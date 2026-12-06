@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did sharing digital activity improve therapy outcomes? | Sharath Chandra Guntuku</title>
+  <meta name="description" content="Explore a randomized trial of a digital dashboard in psychotherapy. Compare quality of life, depression and anxiety with patients’ and therapists’ experiences.">
+  <link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/digital-therapy/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/digital-therapy/">
+  <meta property="og:title" content="Did sharing digital activity improve therapy outcomes?">
+  <meta property="og:description" content="See why a useful conversation in therapy and an improvement in health are different questions. Explore a randomized trial and a companion survey.">
+  <meta property="og:site_name" content="Sharath Chandra Guntuku">
+  <style>
+    :root { --paper:#faf9f5; --ink:#172d38; --accent:#006761; --muted:#485e68; --rule:#c7d1cd; --pale:#e4efeb; --focus:#91501d }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+    main,nav { width:min(100% - 32px,980px); margin:auto }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 0; font-size:.83rem; border-bottom:1px solid var(--rule) }
+    a { color:var(--accent); text-underline-offset:4px; text-decoration-thickness:1px }
+    a:hover { text-decoration-thickness:2px }
+    :focus-visible,input:focus-visible + span { outline:3px solid var(--focus); outline-offset:4px }
+    p,figure,h1,h2 { margin:0 }
+    header { padding:clamp(24px,4vw,48px) 0 24px }
+    .kicker { font-size:.75rem; color:var(--accent); letter-spacing:.11em; font-weight:730; text-transform:uppercase }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; line-height:1.1; text-wrap:balance }
+    h1 { margin:12px 0 14px; font-size:clamp(2.25rem,5.5vw,3.9rem); letter-spacing:-.035em }
+    h2 { font-size:clamp(1.65rem,3.3vw,2.15rem); letter-spacing:-.015em }
+    header p:last-child { max-width:78ch; font-size:clamp(1rem,2vw,1.16rem) }
+    header strong { font-weight:650 }
+    figure,section,footer { border-top:1px solid var(--rule); padding:22px 0 }
+    .head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px }
+    fieldset { border:0; padding:0; margin:0; min-width:0; width:100% }
+    .switch { display:grid; grid-template-columns:1.18fr 1.04fr .86fr; gap:4px }
+    .sr,input { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    label { position:relative; cursor:pointer }
+    label span { display:grid; place-items:center; min-height:44px; height:100%; text-align:center; line-height:1.25; padding:6px 3px; font-size:.84rem; font-weight:620; color:var(--accent); border:1px solid var(--rule); border-radius:4px }
+    label:hover span { border-color:var(--accent) }
+    input:checked + span { color:white; background:var(--accent); border-color:var(--accent) }
+    .intro { margin:15px 0 9px; max-width:80ch }
+    .caption,figcaption,footer { font-size:.91rem; color:var(--muted) }
+    #measure { font-size:.94rem; color:var(--muted); margin:13px 0 16px }
+    .figure { font-variant-numeric:tabular-nums }
+    .axis,.row { display:grid; grid-template-columns:4.3rem minmax(0,1fr); align-items:center; column-gap:12px }
+    .axis { color:var(--muted); font-size:.8rem }
+    .axis .numbers { display:none }
+    .ticks { display:flex; justify-content:space-between; position:relative; padding:0 2px }
+    .ticks span:nth-child(2) { position:absolute; left:50%; transform:translateX(-50%); font-weight:700; color:var(--ink) }
+    .row { min-height:76px; border-bottom:1px solid var(--rule) }
+    .time { grid-row:1/3; font-size:.95rem; font-weight:650 }
+    .plot { position:relative; align-self:stretch; min-height:35px }
+    .plot::before,.plot::after { content:""; position:absolute; background:var(--rule) }
+    .plot::before { width:100%; height:1px; top:50% }
+    .plot::after { width:1px; top:0; bottom:0; left:50%; background:#697f82 }
+    .ci,.dot { position:absolute; top:50%; z-index:1; transform:translateY(-50%); background:var(--accent) }
+    .ci { height:3px; left:var(--lo); width:calc(var(--hi) - var(--lo)) }
+    .ci::before,.ci::after { content:""; position:absolute; width:2px; height:13px; top:-5px; background:inherit }
+    .ci::before { left:-1px }
+    .ci::after { right:-1px }
+    .dot { width:13px; height:13px; border-radius:50%; left:var(--point); transform:translate(-50%,-50%) }
+    .numbers { grid-column:2; display:flex; align-items:baseline; gap:10px; justify-content:space-between; font-size:.87rem; line-height:1.35; color:var(--muted) }
+    .numbers b { color:var(--accent); font-size:1.02rem }
+    .numbers span { text-align:right }
+    .summary { max-width:85ch; margin:17px 0 12px; border-left:3px solid var(--accent); background:var(--pale); padding:12px 15px }
+    figcaption { max-width:95ch }
+    details { margin-top:16px }
+    summary { color:var(--accent); font-weight:650; cursor:pointer; padding:9px 0; width:fit-content }
+    table { width:100%; border-collapse:collapse; font-size:.91rem; font-variant-numeric:tabular-nums }
+    th,td { text-align:right; padding:9px 4px; line-height:1.4; border-bottom:1px solid var(--rule) }
+    th:first-child { text-align:left; padding-left:0 }
+    th { font-weight:600 }
+    thead th { font-size:.82rem; color:var(--muted) }
+    .changes { max-width:640px; margin-bottom:10px }
+    .experience .kicker { margin-bottom:10px }
+    .experience table { margin:14px 0 12px }
+    .experience td { font-weight:650; color:var(--accent) }
+    .comment { margin-top:15px }
+    .follow { font:1.33rem/1.4 Georgia,serif; color:var(--accent); max-width:68ch }
+    footer { padding-bottom:50px }
+    footer p { margin-top:12px; max-width:94ch }
+    cite { font-style:normal; font-weight:650 }
+    .links { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:16px }
+    [hidden] { display:none }
+    @media(min-width:680px) {
+      body { font-size:1.0625rem }
+      main,nav { width:min(100% - 40px,980px) }
+      nav { padding:20px 0; font-size:.92rem }
+      figure,section,footer { padding-top:28px; padding-bottom:28px }
+      fieldset { width:auto }
+      label span { padding:8px 13px; font-size:.91rem }
+      .axis,.row { grid-template-columns:5.7rem minmax(0,1fr) 16rem; column-gap:19px }
+      .axis .numbers,.numbers { grid-column:3; display:grid; grid-template-columns:5rem 1fr; text-align:right; font-size:.93rem }
+      .axis .numbers { font-size:.8rem }
+      .numbers b { font-size:1.1rem }
+      .row { min-height:60px }
+      .time { grid-row:auto; font-size:1rem }
+      .inline-ci { display:none }
+      .experience { display:grid; grid-template-columns:1fr 1fr; gap:36px }
+      .experience table { margin:0 0 10px }
+      table { font-size:1rem }
+      thead th { font-size:.9rem }
+    }
+    @media(forced-colors:active) {
+      input:checked + span { outline:2px solid Highlight; outline-offset:-4px }
+      .ci,.dot,.plot::after { forced-color-adjust:none; background:CanvasText }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+  <main>
+    <header>
+      <p class="kicker">Psychotherapy &nbsp;·&nbsp; Randomized trial</p>
+      <h1>Did sharing digital activity improve therapy outcomes?</h1>
+      <p>Patients chose what to share with their therapists, from late-night phone use to online searches. <strong>The trial found no statistically significant improvement in quality of life at 60 days compared with usual care.</strong></p>
+    </header>
+    <figure aria-labelledby="outcomes-title">
+      <div class="head">
+        <h2 id="outcomes-title">How did the groups differ?</h2>
+        <fieldset id="controls" hidden>
+          <legend class="sr">Choose a health outcome</legend>
+          <div class="switch">
+            <label><input type="radio" name="outcome" value="SF-36" checked><span>Quality of life</span></label>
+            <label><input type="radio" name="outcome" value="PHQ-8"><span>Depression</span></label>
+            <label><input type="radio" name="outcome" value="GAD-7"><span>Anxiety</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="intro">Of 115 adults in outpatient therapy, 57 were randomly assigned to review a dashboard of their activity with their therapist and 58 to usual care. The main outcome was the change in health-related quality of life at 60 days.</p>
+      <div class="figure" aria-live="polite" aria-atomic="true">
+        <p id="measure">SF-36 points. Higher scores mean better health. A positive difference favors the dashboard.</p>
+        <div class="axis" aria-hidden="true">
+          <span>Follow-up</span>
+          <div class="ticks"><span id="left">−8</span><span>0</span><span id="right">+8</span></div>
+          <div class="numbers"><span>Difference</span><span>95% confidence interval</span></div>
+        </div>
+        <div class="row">
+          <span class="time">60 days</span>
+          <div class="plot" style="--lo:27.0625%;--hi:92.875%;--point:60%" aria-hidden="true"><span class="ci"></span><span class="dot"></span></div>
+          <div class="numbers"><b>+1.60</b><span><span class="sr">95% confidence interval </span><span class="inline-ci" aria-hidden="true">95% CI </span><span class="bounds">−3.67 to +6.86</span></span></div>
+        </div>
+        <div class="row">
+          <span class="time">90 days</span>
+          <div class="plot" style="--lo:18.875%;--hi:93.0625%;--point:56%" aria-hidden="true"><span class="ci"></span><span class="dot"></span></div>
+          <div class="numbers"><b>+0.96</b><span><span class="sr">95% confidence interval </span><span class="inline-ci" aria-hidden="true">95% CI </span><span class="bounds">−4.98 to +6.89</span></span></div>
+        </div>
+        <p class="summary" id="summary">At 60 days, average quality of life fell slightly in both groups. The smaller decline in the dashboard group accounts for the positive estimate. Both confidence intervals include zero.</p>
+      </div>
+      <figcaption>Each dot shows the change in the dashboard group minus the change in usual care, in points on the selected questionnaire. The line shows the 95% confidence interval. Zero means equal average changes. The results are compatible with both benefit and harm. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10949211/#T1">Trial, Table 1</a>.</figcaption>
+      <details>
+        <summary>See the change in each group</summary>
+        <table class="changes">
+          <caption class="sr" id="table-title">Mean changes in SF-36 points since enrollment</caption>
+          <thead><tr><th scope="col">Follow-up</th><th scope="col">Dashboard</th><th scope="col">Usual care</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">60 days</th><td>−0.39</td><td>−1.98</td></tr>
+            <tr><th scope="row">90 days</th><td>−0.89</td><td>−1.85</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">The authors analyzed patients with complete data in their assigned groups. The table shows mean changes since enrollment. The paper rounds the group means and the difference separately.</p>
+      </details>
+    </figure>
+    <section class="experience" aria-labelledby="experience-title">
+      <div>
+        <p class="kicker">Companion survey</p>
+        <h2 id="experience-title">What was it like to use the dashboard?</h2>
+        <p class="intro">After the trial, 56 patients and 44 therapists from the dashboard group described their experiences. Some said the summaries helped them decide what to discuss. Others saw little change from week to week.</p>
+        <p class="comment">These responses describe how people used the dashboard. The survey had no usual-care comparison and cannot establish a health benefit.</p>
+      </div>
+      <div>
+        <table>
+          <caption class="sr">Number of patients and therapists describing each experience</caption>
+          <thead><tr><th scope="col">Experience</th><th scope="col">Patients<br>(56)</th><th scope="col">Therapists<br>(44)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Positive</th><td>23</td><td>25</td></tr>
+            <tr><th scope="row">Neutral</th><td>21</td><td>19</td></tr>
+            <tr><th scope="row">Negative</th><td>1</td><td>0</td></tr>
+            <tr><th scope="row">Prefer not to answer</th><td>11</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">Counts include everyone who took part in the debriefing. <a href="/assets/pdf/76_hrfUAAAAJ_M7yex6snE4oC.pdf#page=4">Survey, Tables 1 and 2 (PDF)</a>.</p>
+      </div>
+    </section>
+    <section>
+      <p class="follow">If patients could choose one pattern to discuss with their therapist, how would you tell whether that conversation helped them between sessions?</p>
+    </section>
+    <footer>
+      <div class="kicker">The papers</div>
+      <p>Merchant RM, Southwick L, Beidas RS, Mandell DS, Guntuku SC, et al. <cite><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10949211/">Effect of Integrating Patient-Generated Digital Data Into Mental Health Therapy: A Randomized Controlled Trial</a></cite>. Psychiatric Services, 2023.</p>
+      <p>Southwick L, Sharma M, Rai S, Beidas RS, Mandell DS, Asch DA, Curtis B, Guntuku SC and Merchant RM. <cite><a href="https://mental.jmir.org/2024/1/e59785/">Integrating Patient-Generated Digital Data Into Mental Health Therapy: Mixed Methods Analysis of User Experience</a></cite>. JMIR Mental Health, 2024.</p>
+      <div class="links"><a href="/projects/1_mental_health/">More on mental health and language →</a></div>
+    </footer>
+  </main>
+  <script type="application/json" id="measures">
+  {
+    "SF-36":{
+      "range":8,
+      "guide":"Higher scores mean better health. A positive difference favors the dashboard.",
+      "summary":"At 60 days, average quality of life fell slightly in both groups. The smaller decline in the dashboard group accounts for the positive estimate. Both confidence intervals include zero.",
+      "results":[
+        {"estimate":1.60,"low":-3.67,"high":6.86,"dashboard":-0.39,"usual":-1.98},
+        {"estimate":0.96,"low":-4.98,"high":6.89,"dashboard":-0.89,"usual":-1.85}
+      ]
+    },
+    "PHQ-8":{
+      "range":4,
+      "guide":"Lower scores mean fewer depression symptoms. A negative difference favors the dashboard.",
+      "summary":"Average depression scores fell in both groups. The dashboard group had a larger decline at each follow-up, but both confidence intervals include zero.",
+      "results":[
+        {"estimate":-1.50,"low":-3.31,"high":0.31,"dashboard":-1.77,"usual":-0.27},
+        {"estimate":-0.76,"low":-2.41,"high":0.90,"dashboard":-1.20,"usual":-0.44}
+      ]
+    },
+    "GAD-7":{
+      "range":3,
+      "guide":"Lower scores mean fewer anxiety symptoms. A negative difference favors the dashboard.",
+      "summary":"The dashboard group had a slightly larger decline in anxiety scores at 60 days. The usual-care group had a slightly larger decline at 90 days. Both confidence intervals include zero.",
+      "results":[
+        {"estimate":-0.37,"low":-2.03,"high":1.28,"dashboard":-1.30,"usual":-0.92},
+        {"estimate":0.24,"low":-1.49,"high":1.96,"dashboard":-0.90,"usual":-1.14}
+      ]
+    }
+  }
+  </script>
+  <script>
+    (() => {
+      const el = id => document.getElementById(id);
+      const measures = JSON.parse(el('measures').textContent);
+      const rows = document.querySelectorAll('.row');
+      const changes = document.querySelectorAll('.changes tbody tr');
+      const fmt = n => (n < 0 ? '−' : '+') + Math.abs(n).toFixed(2);
+      function draw(name) {
+        const {range,guide,results,summary} = measures[name];
+        const position = n => (n / range + 1) * 50 + '%';
+        el('measure').textContent = name + ' points. ' + guide;
+        el('table-title').textContent = 'Mean changes in ' + name + ' points since enrollment';
+        el('left').textContent = '−' + range;
+        el('right').textContent = '+' + range;
+        results.forEach(({estimate,low,high,dashboard,usual},i) => {
+          const row = rows[i];
+          const plot = row.querySelector('.plot');
+          plot.style.setProperty('--point',position(estimate));
+          plot.style.setProperty('--lo',position(low));
+          plot.style.setProperty('--hi',position(high));
+          row.querySelector('b').textContent = fmt(estimate);
+          row.querySelector('.bounds').textContent = fmt(low) + ' to ' + fmt(high);
+          changes[i].cells[1].textContent = fmt(dashboard);
+          changes[i].cells[2].textContent = fmt(usual);
+        });
+        el('summary').textContent = summary;
+      }
+      el('controls').addEventListener('change',event => draw(event.target.value));
+      draw(document.querySelector('input[name="outcome"]:checked').value);
+      el('controls').hidden = false;
+    })();
+  </script>
+</body>
+</html>

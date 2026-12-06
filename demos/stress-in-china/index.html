@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did people talk about stress in urban and rural China? · Sharath Chandra Guntuku</title>
+<meta name="description" content="Explore 40 word categories in Weibo posts mentioning stress. Compare language associated with urban and rural counties in China in a study by Cui and colleagues.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/stress-in-china/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/stress-in-china/">
+<meta property="og:title" content="How did people talk about stress in urban and rural China?">
+<meta property="og:description" content="Compare how people wrote about health, home, work and money in Weibo posts mentioning stress. Explore all 40 word categories in the published tables.">
+<meta property="og:site_name" content="Sharath Chandra Guntuku">
+<style>
+:root{--paper:#faf9f5;--ink:#172d38;--teal:#006761;--rust:#9c461e;--muted:#485e68;--rule:#c7d1cd;--soft:#e5f0ec;--track:#e6e9e3}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+nav,main{width:min(980px,100% - 32px);margin:auto}
+nav,.links,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+nav{font-size:.84rem;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--rule)}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+header{padding:24px 0 21px}
+h1,h2,p,figure{margin:0}
+h1,h2{font:400 clamp(2.2rem,5.25vw,3.75rem)/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.035em;text-wrap:balance}
+h1{margin:11px 0 14px}
+h2{font-size:clamp(1.58rem,3.2vw,2rem);letter-spacing:-.02em;margin-bottom:12px}
+.kicker{font-size:.76rem;font-weight:730;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+.lead{max-width:78ch}
+figure,section,footer{border-top:1px solid var(--rule);padding:21px 0}
+.tools{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:end;gap:10px}
+.tools label{font-size:.84rem;font-weight:670;display:grid;gap:5px;min-width:0}
+select{width:100%;min-width:0;background:white;border:1px solid #819995;border-radius:5px;color:var(--ink);padding:9px 4px;min-height:44px;font:500 1rem/1.3 system-ui,sans-serif;cursor:pointer}
+#note{margin:16px 0 13px;border-left:3px solid var(--teal);background:var(--soft);padding:11px 13px;line-height:1.48;font-size:.95rem}
+.range{padding:0 0 8px;font-size:.88rem;color:var(--muted)}
+.range label{display:flex;gap:9px;align-items:center;cursor:pointer;color:var(--ink);font-weight:630;min-height:44px}
+input{width:19px;height:19px;margin:0;accent-color:var(--teal);flex-shrink:0}
+.chart{--key:6.35rem;--number:3.6rem;--gap:9px;font-variant-numeric:tabular-nums}
+.axis,.row{display:grid;grid-template-columns:var(--key) minmax(0,1fr) var(--number);align-items:center;column-gap:var(--gap)}
+.axis{font-size:.76rem;font-weight:610;color:var(--muted);padding:4px 0 7px}
+.heading,.ticks{display:flex;justify-content:space-between;align-items:baseline}
+.heading{font-size:.8rem;line-height:1.25}
+.ticks{position:relative;min-height:1.4em;margin-top:4px;font-size:.74rem;font-weight:480}
+.ticks span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%);color:var(--ink)}
+.axis>span:last-child,.value{text-align:right}
+.rural{color:var(--rust)}.urban{color:var(--teal)}
+.row{min-height:44px;border-top:1px solid #d9dfda;font-size:.875rem}
+.row:last-child{border-bottom:1px solid #d9dfda}
+.name{line-height:1.22;color:var(--ink);padding:6px 0;font-weight:570;overflow-wrap:anywhere}
+.value{font-size:.88rem;font-weight:680}
+.track{position:relative;align-self:stretch}
+.track:before{content:"";position:absolute;top:50%;transform:translateY(-50%);left:0;right:0;background:var(--track);height:2px}
+.track:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#718784;transform:translateX(-.5px)}
+.bar{position:absolute;top:50%;transform:translateY(-50%);height:14px;background:currentColor;width:var(--span)}
+.rural .bar{right:50%}.urban .bar{left:50%}
+.outside{position:absolute;top:50%;right:0;transform:translateY(-50%);font-size:.75rem;line-height:1.3;font-weight:690;background:var(--paper);padding-left:3px}
+figcaption,.small,footer{font-size:.89rem;color:var(--muted)}
+figcaption{margin-top:14px;max-width:99ch}
+figcaption p+p,section p+p,footer p+p{margin-top:11px}
+.context{display:grid;gap:24px}
+.follow{font:1.28rem/1.39 Georgia,serif;color:var(--teal)}
+[lang=zh-Hans]{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:650}
+.links{margin-top:16px}footer{padding-bottom:42px}
+[hidden]{display:none}
+@media(max-width:370px){
+ .tools{grid-template-columns:1fr 1fr;gap:7px}
+ select{padding:9px 2px}
+ .chart{--key:5.95rem;--gap:7px;--number:3.37rem}
+ .name{font-size:.8125rem}.value{font-size:.84rem}.axis{font-size:.74rem}
+}
+@media(min-width:590px){
+ nav,main{width:min(980px,100% - 40px)}
+ nav{padding:20px 0;font-size:.92rem}
+ header{padding:clamp(28px,4vw,44px) 0 25px}
+ .lead{font-size:1.12rem}
+ figure,section,footer{padding:25px 0}
+ .tools{display:flex;gap:15px 24px}
+ .tools label{display:flex;align-items:center;gap:10px;font-size:.92rem}
+ select{width:auto;padding:10px}
+ .chart{--key:12.5rem;--number:4.5rem;--gap:15px}
+ .axis,.heading{font-size:.9rem}.ticks{font-size:.8rem}
+ .row{font-size:.98rem;min-height:43px}
+ .bar{height:17px}.value{font-size:1.02rem}
+ #note{font-size:1rem;padding:13px 16px;margin:18px 0 14px}
+ .outside{font-size:.87rem;padding-left:10px}
+ .range{font-size:.92rem}
+ figcaption,.small,footer{font-size:.92rem}
+}
+@media(min-width:760px){.context{grid-template-columns:1fr 1fr;gap:42px}}
+@media(forced-colors:active){.bar,.track:after{forced-color-adjust:none;background:CanvasText}}
+</style>
+</head>
+<body>
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+  <p class="kicker">Cui et al. · ICWSM 2022 · <a href="/assets/pdf/76_hrfUAAAAJ_UHK10RUVsp4C.pdf">Read the paper (PDF)</a></p>
+  <h1>How did people talk about stress in urban and rural China?</h1>
+  <p class="lead">In Weibo posts mentioning stress, people in rural counties used more words about health and home. People in urban counties used more words about work and money. These language patterns alone can’t tell us where stress was more common.</p>
+</header>
+<figure aria-labelledby="heading">
+  <h2 id="heading">Which words stood out?</h2>
+  <noscript><p>Read <a href="https://cdn.aaai.org/ojs/19277/19277-28-23290-1-2-20220531.pdf#page=6">Tables 1 and 2</a> for the 40 categories associated with rural and urban areas. Enable JavaScript to explore the comparisons.</p></noscript>
+  <div id="interactive" hidden>
+    <div class="tools">
+      <label>Compare
+        <select id="view" aria-controls="bars note">
+          <option value="life">Daily life</option>
+          <option value="emotion">Emotions</option>
+          <option value="pronouns">Pronouns</option>
+          <option value="all">All 40 categories</option>
+          <option value="rural">Table 1 · Rural</option>
+          <option value="urban">Table 2 · Urban</option>
+        </select>
+      </label>
+      <label>Order by
+        <select id="sort" aria-controls="bars">
+          <option value="paper">Paper order</option>
+          <option value="effect">Rural to urban</option>
+          <option value="name">A to Z</option>
+        </select>
+      </label>
+    </div>
+    <div id="note" role="status" aria-atomic="true"></div>
+    <div id="range" class="range" hidden>
+      <p>The estimate for “they” comes from far fewer observations than the other estimates. It falls outside the close-up scale.</p>
+      <label><input id="wide" type="checkbox" aria-controls="bars">Widen the scale to include “they” (+0.405)</label>
+    </div>
+    <div class="chart">
+      <div class="axis" aria-hidden="true">
+        <span>Word category</span>
+        <div>
+          <div class="heading"><span class="rural">← Rural</span><span class="urban">Urban →</span></div>
+          <div class="ticks"><span id="min">−0.08</span><span>0</span><span id="max">+0.08</span></div>
+        </div>
+        <span>Effect (β)</span>
+      </div>
+      <div role="list" id="bars" aria-label="Word categories and standardized estimates"></div>
+    </div>
+  </div>
+  <figcaption>
+    <p>Bars to the left show categories more common in rural language. Bars to the right show categories more common in urban language. A longer bar means a stronger association. The numbers are standardized regression coefficients (β). Zero means no estimated difference.</p>
+    <p>The paper reports 40 categories that met its statistical threshold across <a href="https://cdn.aaai.org/ojs/19277/19277-28-23290-1-2-20220531.pdf#page=6">Tables 1 and 2</a>. The authors’ data files include only records where a category occurred, so the number of observations varies by category.</p>
+  </figcaption>
+</figure>
+<section class="context" aria-label="About the research">
+  <div>
+    <h2>Whose words counted?</h2>
+    <p>The researchers identified 641,262 Mandarin posts from 67,027 Weibo users in 329 counties between 2012 and 2019. They assigned each user to a county using the location on their profile.</p>
+    <p>A Chinese dictionary called LIWC grouped words into categories. For each person, the team measured the share of words in each category. The models accounted for gender, local economic output and the clustering of users within counties.</p>
+    <p class="small">The study covers public Weibo posts that matched the researchers’ search terms. People who kept their experiences private or expressed them differently may be missing.</p>
+  </div>
+  <div>
+    <h2>Why search for a pear?</h2>
+    <p>On Weibo, some writers used <span lang="zh-Hans">鸭梨</span> (pear) as a playful way to write <span lang="zh-Hans">压力</span> (pressure). The words sound similar in Mandarin. Two native speakers helped select the 30 search terms, including both spellings.</p>
+    <p class="follow">If you ran this study where you live, which expressions for stress might a dictionary miss? Would people in different places use the same ones?</p>
+    <p class="small"><a href="https://cdn.aaai.org/ojs/19277/19277-28-23290-1-2-20220531.pdf#page=3">How the team selected posts</a></p>
+  </div>
+</section>
+<footer>
+  <p>Jesse Cui, Tingdan Zhang, Kokil Jaidka, Dandan Pang, Garrick Sherman, Vinit Jakhetiya, Lyle Ungar and Sharath Chandra Guntuku. <a href="https://doi.org/10.1609/icwsm.v16i1.19277">Social Media Reveals Urban-Rural Differences in Stress across China</a>. ICWSM 2022.</p>
+  <p>This chart presents the published estimates from Tables 1 and 2, page 119. The paper is © 2022 Association for the Advancement of Artificial Intelligence.</p>
+  <div class="links"><a href="https://github.com/jessecui/WWBP-China-Urban-Rural-Stress">Authors’ study materials</a><a href="/projects/3_cross_cultural/">More on culture and social norms →</a></div>
+</footer>
+</main>
+<script type="application/json" id="results">[
+  ["Positive emotion", -0.071],
+  ["Negative emotion", -0.070],
+  ["Sadness", -0.043],
+  ["Anxiety", -0.030],
+  ["Inhibition", -0.022],
+  ["Health", -0.041],
+  ["Sexual references", -0.032],
+  ["Body", -0.028],
+  ["Discrepancy", -0.064],
+  ["Tentative", -0.027],
+  ["Causation", -0.025],
+  ["Certainty", -0.019],
+  ["Auxiliary verbs", -0.050],
+  ["Multifunction", -0.048],
+  ["Negations", -0.037],
+  ["Conjunctions", -0.032],
+  ["Quantifiers", -0.013],
+  ["See", -0.034],
+  ["Feel", -0.024],
+  ["Achievement", -0.033],
+  ["Home", -0.032],
+  ["Leisure", -0.028],
+  ["You", -0.055],
+  ["Impersonal pronouns", -0.042],
+  ["Personal pronouns", -0.039],
+  ["She or he", -0.027],
+  ["I", -0.018],
+  ["Insight", 0.031],
+  ["Specifying articles", 0.032],
+  ["Assent", 0.043],
+  ["Nonfluencies", 0.031],
+  ["Work", 0.039],
+  ["Money", 0.023],
+  ["They", 0.405],
+  ["We", 0.026],
+  ["Time", 0.026],
+  ["Motion", 0.016],
+  ["Family", 0.018],
+  ["Progressive tense", 0.048],
+  ["Future tense", 0.037]
+]</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const rows = JSON.parse(el('results').textContent);
+const groups = {
+  life: ['Health','Home','Leisure','Work','Money','Family'],
+  emotion: ['Positive emotion','Negative emotion','Sadness','Anxiety'],
+  pronouns: ['You','Impersonal pronouns','Personal pronouns','She or he','I','They','We']
+};
+const notes = {
+  life: 'Home and family point in different directions. Words about the home were more common in rural posts, while words about family members were more common in urban posts.',
+  emotion: 'Both positive and negative emotion words were more common in rural posts about stress. Counting negative words alone would miss part of that pattern.',
+  pronouns: 'The “I” and “you” categories were more common in rural posts. The “we” and “they” categories were more common in urban posts.',
+  all: 'The paper lists the same English examples for work and achievement. Yet the two categories point in opposite directions, a reminder that the examples show only part of each word list.',
+  rural: 'Table 1 groups the categories associated with rural areas. They include expressions of both sadness and positive emotion.',
+  urban: 'Table 2 groups the categories associated with urban areas. Alongside work and money, it includes family and language about the future.'
+};
+const fmt = n => (n < 0 ? '−' : '+') + Math.abs(n).toFixed(3);
+function render() {
+  const view = el('view').value;
+  const sort = el('sort').value;
+  const selected = rows.filter(([name,beta]) => {
+    if (view === 'all') return true;
+    if (view === 'rural') return beta < 0;
+    if (view === 'urban') return beta > 0;
+    return groups[view].includes(name);
+  });
+  if (sort === 'effect') selected.sort((a,b) => a[1] - b[1]);
+  if (sort === 'name') selected.sort((a,b) => a[0].localeCompare(b[0],'en'));
+  const hasOutlier = selected.some(([,beta]) => Math.abs(beta) > 0.08);
+  el('range').hidden = !hasOutlier;
+  const extent = hasOutlier && el('wide').checked ? 0.45 : 0.08;
+  el('min').textContent = '−' + extent.toFixed(2);
+  el('max').textContent = '+' + extent.toFixed(2);
+  const result = el('bars');
+  result.replaceChildren();
+  for (const [name,beta] of selected) {
+    const side = beta < 0 ? 'rural' : 'urban';
+    const row = document.createElement('div');
+    row.setAttribute('role','listitem');
+    row.className = 'row ' + side;
+    const mark = Math.abs(beta) > extent
+      ? '<span class="outside">Off scale →</span>'
+      : '<span class="bar" style="--span:' + Math.abs(beta) / extent * 50 + '%"></span>';
+    row.innerHTML = '<span class="name">' + name + '</span>' +
+      '<span class="track" aria-hidden="true">' + mark + '</span>' +
+      '<span class="value">' + fmt(beta) + '</span>';
+    row.setAttribute('aria-label',name + ', more common in ' + side + ' areas, standardized coefficient ' + fmt(beta));
+    result.append(row);
+  }
+  el('note').innerHTML = '<strong>' + selected.length + ' categories.</strong> ' + notes[view];
+}
+for (const id of ['view','sort','wide']) el(id).addEventListener('change',render);
+render();
+el('interactive').hidden = false;
+</script>
+</body>
+</html>
