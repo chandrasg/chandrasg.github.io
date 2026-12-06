@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /demos/
-title: interactive research
+title: interactive papers
 description: Compare findings, try a prediction or follow a question back to the original study.
 nav: false
 ---
@@ -40,7 +40,7 @@ nav: false
       entry.hidden = Boolean(control.value) && !selected.includes(entry.dataset.study);
       if (!entry.hidden) visible++;
     }
-    document.getElementById('study-count').textContent = visible + (visible === 1 ? ' study' : ' studies');
+    document.getElementById('study-count').textContent = visible + (visible === 1 ? ' interactive paper' : ' interactive papers');
   }
   control.addEventListener('change', filterStudies);
   window.addEventListener('pageshow', filterStudies);

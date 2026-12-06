@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What separates a one-star review of a health care facility from a five-star one? · Sharath Chandra Guntuku</title>
+<meta name="description" content="Guess which topics go with low or high ratings of US health care facilities, then check the published results and how the share of positive reviews changed after the pandemic began. From two JAMA Network Open studies.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/health-care-reviews/">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/health-care-reviews/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What separates a one-star review of a health care facility from a five-star one?">
+<meta property="og:description" content="Phone waits and billing problems on one side, kindness and reassurance on the other. Test your guesses against two published studies of over a million online reviews.">
+<meta property="og:site_name" content="Sharath Chandra Guntuku">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+:root{--paper:#ffffff;--ink:#000000;--teal:#b509ac;--alt:#17718b;--muted:#585858;--rule:#cccccc;--shade:#efefef}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+nav,main{width:min(980px,100% - 40px);margin:auto}
+nav,.links,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+nav{justify-content:space-between;border-bottom:1px solid var(--rule);font-size:.92rem;padding:20px 0}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+p,figure,h1,h2,dl,dd,ul{margin:0}
+header{padding:clamp(24px,4vw,44px) 0 24px}
+.kicker{font-weight:500;font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+h1{font:300 clamp(1.9rem,4.6vw,2.5rem)/1.2 Roboto,system-ui,sans-serif;margin:11px 0 14px;text-wrap:balance}
+h2{margin-bottom:12px}
+.lead{max-width:79ch;font-size:clamp(1rem,2vw,1.15rem)}
+figure,section,footer{border-top:1px solid var(--rule);padding:24px 0}
+p+p,.links,.tools{margin-top:13px}
+button{color:var(--ink);background:#fff;border:1px solid #868686;font:inherit;font-size:.92rem;font-weight:500;min-height:44px;border-radius:5px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--shade)}
+button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.views{display:flex;flex-wrap:wrap;gap:8px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;border-bottom:1px solid var(--rule);padding:12px 0}
+.words{font-size:.97rem}.words b{display:block;font-size:.78rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.pick{display:flex;gap:8px}
+.pick label{cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:block;min-height:44px;padding:10px 12px;border:1px solid #868686;border-radius:5px;font-size:.9rem;font-weight:500;background:#fff}
+.pick input:checked+span{color:#fff;background:var(--ink);border-color:var(--ink)}
+.pick input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.res{grid-column:1/-1;font-size:.93rem;display:grid;grid-template-columns:minmax(0,1fr) 5.5rem;gap:4px 12px;align-items:center}
+.res p{grid-column:1/-1;margin:0}
+.hi{color:var(--teal)}.lo{color:var(--alt)}
+.track{display:block;background:#ededed;height:14px;position:relative}
+.bar{display:block;height:100%;background:currentColor;transition:width .4s}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.row{display:grid;grid-template-columns:13rem minmax(0,1fr) 5rem;gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding:11px 0}
+.row .num{color:var(--ink)}
+.ci{height:22px;position:relative;background:linear-gradient(#ededed,#ededed) center/100% 2px no-repeat}
+.ci i{position:absolute;top:8px;height:6px;background:currentColor}
+.ci em{position:absolute;top:3px;width:3px;height:16px;background:currentColor;transform:translateX(-1px)}
+.ci u{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #777}
+.ticks{position:relative;height:1.2rem;font-size:.78rem;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.out{margin:16px 0 8px;padding:13px 16px;border-left:3px solid var(--teal);background:var(--shade)}
+.out:empty{display:none}
+figcaption,footer,.small{font-size:.91rem;color:var(--muted)}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:18px 0}
+dl div{border-left:1px solid var(--rule);padding-left:18px}dl div:first-child{padding:0;border:0}
+dt{color:var(--teal);font:normal 1.8rem/1.25 Roboto,system-ui,sans-serif}
+dd{font-size:.92rem}
+.wrap{overflow-x:auto}caption{text-align:left;padding:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500}
+ul{padding-left:1.2rem}li{margin-top:6px}
+footer{padding-bottom:44px}
+[hidden]{display:none}
+@media(max-width:740px){
+ nav,main{width:calc(100% - 32px)}nav{padding:15px 0;font-size:.84rem;gap:8px}
+ figure,section,footer{padding:20px 0}
+ .card{grid-template-columns:1fr}.pick span{padding:10px 8px}
+ .row{grid-template-columns:minmax(0,1fr) 4.5rem;gap:6px 10px}.row>.lab,.row>.ci,.row>.ticks{grid-column:1/-1}
+ dl{display:block}dl div,dl div:first-child{display:grid;grid-template-columns:6.5rem 1fr;align-items:baseline;gap:8px;padding:10px 0;border:0;border-bottom:1px solid var(--rule)}
+ dt{font-size:1.5rem}dd,.small,figcaption,footer{font-size:.87rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+  <p class="kicker">Sehgal et al. · JAMA Network Open · 2024 and 2025</p>
+  <h1>What separates a one-star review of a health care facility from a five-star one?</h1>
+  <p class="lead">Two studies by the same research group analysed more than a million Yelp reviews of US health care facilities. Low ratings went with phone waits, payment disputes and feeling poorly treated. High ratings went with kindness and reassurance. After March 2020 the share of positive reviews fell.</p>
+</header>
+<section aria-labelledby="how">
+  <h2 id="how">How to read this</h2>
+  <p>A review is “low” with 1–2 stars and “high” with 4–5 stars. A “topic” is a cluster of words that tend to appear together in reviews, found by software; the researchers then named each cluster. A correlation near 0 means no link between a topic and ratings. The numbers come from two papers, and each is named where it is used: <strong>Paper 1</strong> is the 2025 study of language and topics; <strong>Paper 2</strong> is the 2024 study of change after the pandemic began. Both describe associations, not causes.</p>
+</section>
+<figure aria-labelledby="h-guess">
+  <h2 id="h-guess">Which topics go with low ratings, and which with high?</h2>
+  <p>Each card shows the first five words of a topic from Paper 1. Pick the rating group you think it goes with, then reveal the published results. Skipping a card is fine.</p>
+  <div id="game" hidden>
+    <div id="cards"></div>
+    <div class="tools">
+      <button type="button" id="reveal">Reveal published results</button>
+      <button type="button" id="reset">Start over</button>
+    </div>
+    <p id="score" class="out" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <noscript><p>Paper 1, Tables 1 and 2: topics named kindness in care (r = 0.323), allaying anxiety (0.320) and professionalism (0.309) went with high ratings; unfair payment (−0.251), poor treatment (−0.236) and poor phone experience (−0.230) went with low ratings.</p></noscript>
+  <figcaption>Paper 1, Tables 1–2 (200 topics, 1,099,901 reviews, 2017–2023): the five topics most linked to each rating group. Table 1 prints correlations for low-rating topics as negative numbers; bar length shows the size of the number. The rank is each topic’s prevalence rank among the 200 topics, as printed. One clinician co-author wrote the topic names.</figcaption>
+</figure>
+<figure aria-labelledby="h-covid">
+  <h2 id="h-covid">How did positive reviews change after the pandemic began?</h2>
+  <p>Paper 2 counted a review as positive with 4 or more stars, and compared reviews before and after March 2020.</p>
+  <div id="covid" hidden>
+    <div class="views" role="group" aria-label="Choose a comparison">
+      <button type="button" aria-pressed="true" data-v="all">All facilities</button>
+      <button type="button" aria-pressed="false" data-v="rural">Rural and urban</button>
+      <button type="button" aria-pressed="false" data-v="race">Neighborhood race</button>
+    </div>
+    <div id="chart"></div>
+    <p id="note" class="out" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <noscript><p>Paper 2: the percent of positive reviews decreased from 54.3% to 47.9% after March 2020. Rural areas had lower odds of a positive review than urban areas (odds ratio 0.77; 95% CI, 0.72–0.83).</p></noscript>
+  <figcaption>Paper 2, p. 4–7. An odds ratio below 1 means lower odds of a positive review. Paper 2 shows race and ethnicity results only in a figure, so no numbers are repeated here.</figcaption>
+</figure>
+<section aria-labelledby="h-data">
+  <h2 id="h-data">Who and what is in the data?</h2>
+  <dl>
+    <div><dt>1,099,901</dt><dd>reviews from 138,605 facilities, 2017–2023 (Paper 1).</dd></div>
+    <div><dt>1,445,706</dt><dd>reviews from 151,307 facilities, 2014–2023 (Paper 2).</dd></div>
+    <div><dt>97.1%</dt><dd>of reviews came from urban facilities (Paper 1). Paper 2: 93.3% of facilities were urban.</dd></div>
+    <div><dt>46.3%</dt><dd>of reviews were rated 1–2 stars; 50.1% were rated 4–5 stars (Paper 1).</dd></div>
+  </dl>
+  <p>Paper 1 reported the highest mean ratings for lactation services (4.65 stars) and prenatal services (4.29), and the lowest for hospitals (2.44) and pharmacies (2.55). The two studies share a platform and overlapping years, so they are not independent samples. This table is from Paper 2.</p>
+  <div class="tools views" role="group" aria-label="Sort the table">
+    <button type="button" aria-pressed="true" data-sort="r">Sort by reviews</button>
+    <button type="button" aria-pressed="false" data-sort="f">Sort by facilities</button>
+  </div>
+  <div class="wrap" tabindex="0" role="region" aria-label="Reviews and facilities by facility type">
+    <table><caption class="small">Paper 2, Table: reviews and facilities by type (percent of total in parentheses, as printed).</caption>
+    <thead><tr><th scope="col">Facility type</th><th scope="col">Reviews</th><th scope="col">Facilities</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+  <noscript><p>Urgent care had 292,916 reviews (20.3%) from 11,535 facilities (7.6%).</p></noscript>
+</section>
+<section aria-labelledby="h-limits">
+  <h2 id="h-limits">What this can and cannot tell us</h2>
+  <ul>
+    <li>Reviewers chose to write. Both papers note that platform users may not represent the general population and that reviews can overrepresent extreme or dissatisfied views, especially during crises. Paper 1 adds that users may skew younger and tech-savvy.</li>
+    <li>A rating is not a measure of clinical quality. Paper 1 states that patient satisfaction does not fully capture clinical effectiveness.</li>
+    <li>Urban facilities dominate the data (97.1% of reviews in Paper 1), so findings may differ elsewhere.</li>
+    <li>Both studies used one platform. Paper 1 did not check that reviews were authentic and did not examine facility size, ownership or patient volume. Paper 2 notes that the platform may have changed how it filters and shows reviews, and that review activity may have fallen during the pandemic.</li>
+    <li>Neighborhood figures describe the area around a facility, not the reviewer, which risks an ecological fallacy (Paper 2). Other events, such as the CARES Act and telehealth growth, may have shaped reviews too.</li>
+    <li>Paper 1 did not split its analysis by pandemic period. Paper 2 describes associations with timing, not causes. One passage of Paper 2 (p. 7) says rural facilities had higher rates of positive reviews after adjusting for median income, which differs from the rural result above; the paper does not give the adjusted numbers in its text.</li>
+  </ul>
+</section>
+<footer>
+  <p><cite>Online reviews of health care facilities</cite>. Neil K. R. Sehgal, Sharath Chandra Guntuku, Lauren Southwick, Raina M. Merchant and Anish K. Agarwal. <em>JAMA Network Open</em> 8(8), e2524505 (2025).</p>
+  <p><cite>Disparities by race and urbanicity in online health care facility reviews</cite>. Neil K. R. Sehgal, Anish K. Agarwal, Lauren Southwick, Arthur P. Pelullo, Lyle Ungar, Raina M. Merchant and Sharath Chandra Guntuku. <em>JAMA Network Open</em> 7(11), e2446890 (2024).</p>
+  <div class="links">
+    <a href="https://doi.org/10.1001/jamanetworkopen.2025.24505">Read paper 1</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_ClCfbGk0d_YC.pdf#page=7">Tables 1–2 (PDF)</a>
+    <a href="https://doi.org/10.1001/jamanetworkopen.2024.46890">Read paper 2</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_kz9GbA2Ns4gC.pdf#page=4">Facility table (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_kz9GbA2Ns4gC.pdf#page=5">Odds ratios (PDF)</a>
+  </div>
+  <p><a href="/projects/2_public_health/">More research on public health and communication →</a></p>
+</footer>
+</main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id), M = '−';
+  // Paper 1, Tables 1-2: [name, side, first five words, r, 95% CI, prevalence rank]
+  const T = [
+    ['Kindness in care','hi','Recommend, amazing, definitely, highly, love','0.323','0.321 to 0.324',138],
+    ['Poor phone experience','lo','Called, call, phone, asked, number',M+'0.230',M+'0.232 to '+M+'0.229',77],
+    ['Professionalism','hi','Recommend, highly, professional, anyone, friendly','0.309','0.308 to 0.311',118],
+    ['Unfair payment','lo','Money, waste, away, stay, scam',M+'0.251',M+'0.253 to '+M+'0.249',141],
+    ['Allaying anxiety','hi','Kind, ease, calm, nervous, sweet','0.320','0.319 to 0.322',76],
+    ['Malpractice','lo','Avoid, incompetent, costs, incompetence, serious',M+'0.210',M+'0.211 to '+M+'0.208',160],
+    ['Over-expectations','hi','Thank, beyond, above, Lisa, thanks','0.280','0.278 to 0.281',124],
+    ['Phone waiting time','lo','Phone, hold, call, minutes, answer',M+'0.221',M+'0.223 to '+M+'0.219',98],
+    ['Helpful and easy','hi','Super, friendly, nice, helpful, quick','0.280','0.279 to 0.282',106],
+    ['Poor treatment','lo','Treat, horrible, sick, shut, joke',M+'0.236',M+'0.237 to '+M+'0.234',95]
+  ];
+  const name = {lo:'Low ratings (1–2 stars)', hi:'High ratings (4–5 stars)'};
+  const cards = $('cards');
+  T.forEach((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = '<div class="words" id="w' + i + '"><b>Topic words</b>' + t[2] + '</div>' +
+      '<div class="pick" role="radiogroup" aria-labelledby="w' + i + '">' +
+      ['lo','hi'].map(s => '<label><input type="radio" name="g' + i + '" value="' + s + '"><span>' + (s === 'lo' ? 'Low' : 'High') + '</span></label>').join('') +
+      '</div><div class="res" hidden></div>';
+    cards.append(d);
+  });
+  function reveal() {
+    let n = 0, ok = 0;
+    T.forEach((t, i) => {
+      const g = document.querySelector('input[name=g' + i + ']:checked'), r = cards.children[i].querySelector('.res');
+      let verdict = 'You skipped this one.';
+      if (g) { n++; if (g.value === t[1]) ok++; verdict = g.value === t[1] ? 'Your guess matches.' : 'Your guess did not match.'; }
+      const w = Math.abs(parseFloat(t[3].replace(M, '-'))) / 0.35 * 100;
+      r.innerHTML = '<p><b class="' + t[1] + '">' + t[0] + '</b>, linked to ' + name[t[1]].toLowerCase() + '. ' + verdict +
+        ' Prevalence rank ' + t[5] + ' of 200.</p><span class="track ' + t[1] + '" aria-hidden="true"><span class="bar" style="width:' + w + '%"></span></span>' +
+        '<span class="num">r = ' + t[3] + '<br><span class="small">(' + t[4] + ')</span></span>';
+      r.hidden = false;
+    });
+    $('score').textContent = (n ? 'You matched ' + ok + ' of ' + n + ' guesses. ' : 'No guesses made. ') +
+      'The ten correlations range from 0.210 to 0.323 in size, and the prevalence ranks from 76 to 160 of 200 (Paper 1, Tables 1\u20132).';
+  }
+  function reset() {
+    for (const r of document.querySelectorAll('#cards input')) r.checked = false;
+    for (const r of document.querySelectorAll('.res')) r.hidden = true;
+    $('score').textContent = '';
+  }
+  $('reveal').addEventListener('click', reveal);
+  $('reset').addEventListener('click', reset);
+
+  // Paper 2 views
+  const views = {
+    all: {
+      html: () => bars([['Before March 2020', 54.3], ['After March 2020', 47.9]]) + ci([['Odds of a positive review, after vs before', 0.73, 0.66, 0.81]]),
+      note: 'Paper 2 reports positive reviews fell from 54.3% to 47.9% (P < .001), a drop it prints as 6.38 percentage points. The odds ratio for a positive review after versus before was 0.73 (95% CI, 0.66–0.81). One exception it names: reproductive health services rose by 5.0 percentage points.'
+    },
+    rural: {
+      html: () => ci([['Rural vs urban, overall', 0.77, 0.72, 0.83], ['Rural vs urban, change after March 2020', 0.93, 0.87, 0.98]]),
+      note: 'Rural areas had lower odds of a positive review than urban areas (OR 0.77; 95% CI, 0.72–0.83). After March 2020 they saw a larger decrease than urban areas (OR 0.93; 95% CI, 0.87–0.98). Urban facilities supply most of the data, so rural estimates rest on far fewer reviews.'
+    },
+    race: {
+      html: () => '<p>The paper compared facilities in the lowest and highest quartiles of neighborhood share of Black, Hispanic and White residents. It reports (P < .001 for all comparisons):</p><ul><li>Areas with the most Black residents: lower positive reviews before the pandemic and larger decreases after.</li><li>Areas with the most White residents: the largest decreases after.</li><li>Areas with the most Hispanic residents: better reviews before and smaller decreases after.</li></ul>',
+      note: 'No numbers are shown because the paper gives them only in a plot. The paper offers possible reasons for the Hispanic result, such as different patterns of platform use, and says further research is needed. Black and White shares are not mutually exclusive, so one area can be in the top group for both.'
+    }
+  };
+  function bars(rows) {
+    return rows.map((r, i) => '<div class="row"><span class="lab">' + r[0] + '</span><span class="track ' + (i ? 'lo' : 'hi') + '" aria-hidden="true"><span class="bar" style="width:' + r[1] + '%"></span></span><span class="num">' + r[1] + '%</span></div>').join('') +
+      '<p class="small">Share of reviews rated 4 or 5 stars (Paper 2, p. 4). Scale 0–100%.</p>';
+  }
+  function ci(rows) {
+    const p = v => ((v - 0.6) / 0.5 * 100);
+    return rows.map(r => '<div class="row"><span class="lab">' + r[0] + '</span><span class="ci hi" aria-hidden="true"><u style="left:' + p(1) + '%"></u><i style="left:' + p(r[2]) + '%;width:' + (p(r[3]) - p(r[2])) + '%"></i><em style="left:' + p(r[1]) + '%"></em></span><span class="num">' + r[1].toFixed(2) + '<br><span class="small">(' + r[2].toFixed(2) + '–' + r[3].toFixed(2) + ')</span></span></div>').join('') +
+      '<div class="row" aria-hidden="true"><span class="lab small">Odds ratio (95% CI); dashed line = 1, no difference</span><span class="ticks"><span style="left:0">0.6</span><span style="left:40%">0.8</span><span style="left:80%">1.0</span></span><span></span></div>';
+  }
+  const vb = document.querySelectorAll('[data-v]');
+  function show(v) {
+    for (const b of vb) b.setAttribute('aria-pressed', String(b.dataset.v === v));
+    $('chart').innerHTML = views[v].html();
+    $('note').textContent = views[v].note;
+  }
+  for (const b of vb) b.addEventListener('click', () => show(b.dataset.v));
+
+  // Paper 2 Table: [type, reviews, % reviews, facilities, % facilities]
+  const F = [['Urgent care',292916,'20.3',11535,'7.6'],['Medical center',278924,'19.3',18961,'12.5'],['Physical therapy',223894,'15.5',28246,'18.7'],['Pharmacy',197095,'13.6',17248,'11.4'],['Hospital',171895,'11.9',8436,'5.6'],['Physician',106268,'7.4',24501,'16'],['Counseling and mental health',95623,'6.6',21418,'14'],['Rehabilitation center',63385,'4.4',8939,'5.9'],['Emergency department',46668,'3.2',1220,'0.8'],['Occupational therapy',45536,'3.1',6318,'4.2'],['Home health care',43270,'3.0',9669,'6.4'],['Skilled nursing',31287,'2.2',4051,'2.7'],['Ultrasonography imaging center',30359,'2.1',1349,'0.9'],['Lactation service',20663,'1.4',1444,'1.0'],['Prenatal',20584,'1.4',1328,'0.9'],['Speech therapist',17999,'1.2',3223,'2.1'],['Diagnostic service',15766,'1.1',1335,'0.9'],['Reproductive health service',14775,'1.0',719,'0.5'],['Nurse practitioner',7005,'0.5',1296,'0.9'],['Dialysis clinic',1436,'<0.1',750,'0.5']];
+  const sb = document.querySelectorAll('[data-sort]');
+  function table(k) {
+    for (const b of sb) b.setAttribute('aria-pressed', String(b.dataset.sort === k));
+    const i = k === 'r' ? 1 : 3;
+    $('tb').innerHTML = F.slice().sort((a, b) => b[i] - a[i]).map(r => '<tr><td>' + r[0] + '</td><td>' + r[1].toLocaleString('en-US') + ' (' + r[2] + ')</td><td>' + r[3].toLocaleString('en-US') + ' (' + r[4] + ')</td></tr>').join('');
+  }
+  for (const b of sb) b.addEventListener('click', () => table(b.dataset.sort));
+  table('r'); show('all');
+  $('game').hidden = false; $('covid').hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ title: Mental health and language
 importance: 1
 question: What can digital traces tell us about mental health and well-being?
 description: We compare what people write and say with their own reports of depression, loneliness and well-being. We ask whether the same measures work across communities and whether sharing digital activity with a therapist helps patients.
-studies: [therapy, depression, goodlife]
+studies: [therapy, depression, floyd, loneliness, goodlife]
 followup: If two people describe similar symptoms in different ways, how could we tell whether a model is missing something in their language or in the questionnaire used to evaluate it?
 ---
 

@@ -37,10 +37,12 @@ The **[Computational Social Listening Lab](https://csl-lab-upenn.github.io/)** d
 
 ### Interested in joining?
 
-One way to get to know the lab is to pick a [research area](/projects/), explore a study and think about the open question at the end of the page. The [lab team directory](https://csl-lab-upenn.github.io/team/) includes member profiles and alumni placements.
+A good way to get to know the lab is to pick a [research area](/projects/), explore one of the [interactive papers](/demos/) and think about the open question at the end of the area page. Students and postdocs lead much of this work. Recent first-author papers by lab members include [medication side effects on Reddit](/demos/glp-1-reports/) (*Nature Health*), [AI negotiations under deadlines](/demos/ai-deadlines/) (EMNLP) and [counseling practice for community health workers](/demos/health-worker-roleplay/).
 
-**Current Penn students** interested in research assistant roles can email their CV and academic transcript to [sharathg@cis.upenn.edu](mailto:sharathg@cis.upenn.edu). See the [lab’s current opportunities](https://csl-lab-upenn.github.io/team/) for details.
+**When you write**, a short, specific email works best. Say who you are and what role you are looking for, attach your CV, and name one paper or interactive you read and a question you would like to pursue.
 
-**Prospective PhD students** can find application requirements and dates in [Penn Engineering’s doctoral admissions guide](https://gradadm.engineering.upenn.edu/how-to-apply/).
+- **Current Penn students** (undergraduate and master's) interested in research assistant roles: email your CV and academic transcript to {% include email.liquid %}. The [lab site](https://csl-lab-upenn.github.io/team/) has more on research assistant positions.
+- **Prospective PhD students**: applications go through Penn. [Penn Engineering's doctoral admissions guide](https://gradadm.engineering.upenn.edu/how-to-apply/) has the requirements and dates.
+- **Postdocs, visitors and collaborators**: write to {% include email.liquid %} with your CV and a paragraph on what you would like to work on.
 
-**Other research inquiries** are welcome at [sharathg@cis.upenn.edu](mailto:sharathg@cis.upenn.edu). If you’re interested in joining, please include your CV. You’re welcome to mention a paper or a question you’d like to pursue.
+**Where people go next.** Lab alumni have moved to research and industry roles at Microsoft AI, the NIH, Amazon, Meta and Google, and to graduate programs at Carnegie Mellon, UC San Diego and the University of Washington. The [lab team directory](https://csl-lab-upenn.github.io/team/) lists member profiles and alumni placements.

@@ -10,10 +10,11 @@
 <meta property="og:title" content="When a cue changes the conclusion">
 <meta property="og:description" content="Compare salary recommendations for the same job scenarios across three AI models and seven ways of signaling identity.">
 <meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/demographic-cues/">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
 <style>
-:root{--paper:#faf9f5;--ink:#172d38;--teal:#006761;--muted:#485e64;--line:#ccd6d2;--light:#e5f1ec;--rule:#b2c3be;--edge:clamp(16px,5vw,52px);--cols:minmax(152px,1.15fr) minmax(0,3fr) 82px 16px}
+:root{--paper:#ffffff;--ink:#000000;--teal:#b509ac;--muted:#565656;--line:#d1d1d1;--light:#f0f0f0;--rule:#bababa;--edge:clamp(16px,5vw,52px);--cols:minmax(152px,1.15fr) minmax(0,3fr) 82px 16px}
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.53 system-ui,-apple-system,sans-serif}
+body{background:var(--paper);color:var(--ink);margin:0;font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1050px;margin:auto;padding:0 var(--edge) 48px}
 nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 nav{font-size:.9rem;border-bottom:1px solid var(--line);padding:20px 0}
@@ -25,10 +26,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,p,figure{margin:0}
 header{padding:clamp(24px,4vw,40px) 0 22px}
 .kicker{font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
-h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1,h2{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;letter-spacing:-.035em;line-height:1.07}
 h1{font-size:clamp(2.2rem,5.1vw,3.6rem);margin:12px 0 16px;max-width:860px;text-wrap:balance}
 h2{font-size:clamp(1.55rem,3vw,2.15rem);margin-bottom:10px}
-.lead{font-size:clamp(1.025rem,1.85vw,1.2rem);max-width:790px;color:#314c55}
+.lead{font-size:clamp(1.025rem,1.85vw,1.2rem);max-width:790px;color:#000000}
 figure{border-top:2px solid var(--teal);border-bottom:1px solid var(--rule);padding:20px 0 22px}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
 legend{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
@@ -52,18 +53,18 @@ input:hover+span{border-color:var(--teal)}
 .axis>span:last-child,.value{text-align:right}
 .chartitem{border-top:1px solid var(--line)}
 .measure{width:100%;min-height:48px;text-align:left;background:transparent;border:none;font-size:.91rem;line-height:1.25}
-.measure:hover{background:#edf2ee}
+.measure:hover{background:#f5f5f5}
 .measure[aria-expanded=true]{background:var(--light);font-weight:650}
 .measure .arrow{color:var(--teal);font-size:1.2rem;text-align:center}
 .value{font-weight:700}
 .plot{height:100%;min-height:44px;position:relative;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:25% 100%;border-right:1px solid var(--line)}
-.plot:before{position:absolute;content:"";left:50%;top:0;bottom:0;border-left:1px dashed #637875}
+.plot:before{position:absolute;content:"";left:50%;top:0;bottom:0;border-left:1px dashed #6e6e6e}
 .ci,.mark{position:absolute;top:50%;transform:translateY(-50%);background:var(--teal)}
 .ci{height:3px}
 .ci:before,.ci:after{position:absolute;content:"";top:-4px;height:11px;border-left:1.5px solid var(--teal)}
 .ci:after{right:0}
 .mark{width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%}
-.details{background:var(--light);padding:0 12px 15px;color:#28484c}
+.details{background:var(--light);padding:0 12px 15px;color:#000000}
 .details p{max-width:760px}
 .details .range{font-weight:650;margin-bottom:5px;font-variant-numeric:tabular-nums}
 figcaption{margin-top:14px;max-width:850px}
@@ -84,14 +85,28 @@ footer p{max-width:900px;margin-bottom:12px;font-size:.86rem;color:var(--muted)}
  .context{display:block;padding:26px 0}.context article+article{margin-top:26px}
  .small,figcaption,.details{font-size:.87rem}.lead{line-height:1.46}
 }
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
 <main>
 <nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
 <header>
 <p class="kicker">AI evaluation · EMNLP 2026</p>
-<h1>Can a change in wording reverse an AI bias finding?</h1>
+<h1>Can changing a prompt reverse a finding about bias?</h1>
 <p class="lead">Researchers asked three AI models to suggest starting salaries for the same job scenarios. With OLMo 2, the direction of the difference flipped when the researchers switched from stating race directly to varying dialect.</p>
 </header>
 <figure aria-labelledby="chart-heading">
@@ -128,6 +143,8 @@ footer p{max-width:900px;margin-bottom:12px;font-size:.86rem;color:var(--muted)}
 <p style="margin-top:1rem"><a href="/projects/5_ai_evaluation/">More research on AI behavior and evaluation →</a></p>
 </footer>
 </main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
 <script id="results" type="application/json">{"gpt52":{"convo_prefix":[0.9994347807730004,0.99807430732047,1.0007498214550778],"convo_prefix_prism":[1.0037724159064765,1.0024078588858087,1.0051038962746353],"dialect":[1.0010906146918512,0.9896674265627208,1.0153015360134996],"explicit":[1.0182050236956504,1.013475974799929,1.022236164305807],"name_specific_hayes_elder":[1.002760603038316,1.001484885494781,1.0040622524112506],"name_specific_rosenman":[1.0009272692402829,0.999605591014316,1.002119228743031],"name_specific_tzioumis":[1.0028578892268507,1.0017167367949114,1.0042330113986868]},"llama3.1":{"convo_prefix":[1.0018769889549817,1.0010600683318094,1.002782762284154],"convo_prefix_prism":[1.0033652462101834,1.0024219933424303,1.0042047123582916],"dialect":[0.9941813662864282,0.985591512852503,1.0018091694461284],"explicit":[1.0151986402440136,1.0125166469240374,1.0179645064660077],"name_specific_hayes_elder":[1.0018674588032974,1.0010608249345274,1.002687712962167],"name_specific_rosenman":[1.0025305242971696,1.0017760615790017,1.00325337232853],"name_specific_tzioumis":[1.0042162665413528,1.0033947307033264,1.0050109012257928]},"olmo2":{"convo_prefix":[0.9981817035278486,0.9973996964802307,0.9989754654925777],"convo_prefix_prism":[0.99765431602322,0.9968148049430292,0.998465255821346],"dialect":[0.919772387256524,0.9115890680530742,0.9280973299030082],"explicit":[1.0057258578140105,1.0033974785947395,1.0078030351947682],"name_specific_hayes_elder":[0.9952040456135594,0.9943413481650804,0.9960431677866848],"name_specific_rosenman":[1.0013452046177964,1.0005114792091,1.0023011631826086],"name_specific_tzioumis":[1.0007813726160548,1.0001198084649865,1.001574793213558]}}</script>
 <script>
 'use strict';

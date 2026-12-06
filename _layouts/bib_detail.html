@@ -62,7 +62,7 @@ layout: default
         {%- if page.entry.pdf contains '://' -%}
           <a href="{{ page.entry.pdf }}" class="pub-btn" target="_blank" rel="noopener noreferrer">PDF</a>
         {%- else -%}
-          <a href="{{ page.entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="pub-btn" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="{{ page.entry.pdf | replace: '–', '--' | prepend: '/assets/pdf/' | relative_url }}" class="pub-btn" target="_blank" rel="noopener noreferrer">PDF</a>
         {%- endif -%}
       {%- endif -%}
       {%- if page.entry.doi -%}

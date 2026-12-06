@@ -113,13 +113,13 @@ nav_order: 6
 
 - **NBC News:** [Mood-forecasting tech could help stop bad moods even before they strike](https://www.nbcnews.com/mach/science/mood-forecasting-tech-could-help-stop-bad-moods-even-they-ncna973241)
 
-- **American Psychological Association, Speaking of Psychology:** [Twitter and ADHD](http://www.apa.org/research/action/speaking-of-psychology/twitter-adhd.aspx)
+- **American Psychological Association, Speaking of Psychology:** [Twitter and ADHD](https://www.apa.org/research/action/speaking-of-psychology/twitter-adhd.aspx)
 
 - **Canadian Broadcasting Corporation:** [Data collection by #Facebook and other companies on @OnTheMoneyCBC](https://twitter.com/OnTheMoneyCBC/status/982030121853894656)
 
 - **Mashable:** [Psychographic profiling of your likes and dislikes isn’t new, and it’s not going away](https://mashable.com/2018/03/27/science-behind--psychographics-cambridge-analytica-facebook/)
 
-- **Psychiatric Times:** [What Twitter and Brain Imaging Reveal About ADHD](http://www.psychiatrictimes.com/adhd/what-twitter-and-brain-imaging-reveal-about-adhd)
+- **Psychiatric Times:** [What Twitter and Brain Imaging Reveal About ADHD](https://www.psychiatrictimes.com/adhd/what-twitter-and-brain-imaging-reveal-about-adhd)
 
 - **Faster than Normal (#1 ADHD podcast on iTunes):** [ADHD Twitter Scientist](https://www.fasterthannormal.com/adhd-twitter-scientists)
 

@@ -29,6 +29,16 @@ therapy:
   source_label: Read the trial
   companion_paper: /assets/pdf/76_hrfUAAAAJ_M7yex6snE4oC.pdf
   action: Explore both studies
+reviews:
+  key: 76_hrfUAAAAJ_ClCfbGk0d_YC
+  companion_key: 76_hrfUAAAAJ_kz9GbA2Ns4gC
+  name: Online reviews of health care
+  question: What separates a one-star review of a health care facility from a five-star one?
+  finding: Topics like phone waits and unfair payment went with low ratings, while kindness in care had the strongest link to high ratings (r = 0.323). The share of positive reviews fell from 54.3% to 47.9% after March 2020.
+  credit: Sehgal et al. · JAMA Network Open 2024 and 2025
+  url: /demos/health-care-reviews/
+  paper: https://doi.org/10.1001/jamanetworkopen.2025.24505
+  action: Test your guesses
 stress:
   key: 76_hrfUAAAAJ_UHK10RUVsp4C
   name: Stress across China
@@ -39,11 +49,20 @@ stress:
   paper: /assets/pdf/76_hrfUAAAAJ_UHK10RUVsp4C.pdf
   source_label: Read the paper (PDF)
   action: Compare word categories
+rice:
+  key: 76_hrfUAAAAJ_epqYDVWIO7EC
+  name: Rice, wealth or cities?
+  question: "Which predicts how people write online: rice farming, wealth or city living?"
+  finding: Across Chinese provinces, rice farming explained 40.3% of the variance in the word categories the researchers had predicted would differ, while GDP and urbanization each stayed below 15%. Japanese Twitter data largely replicated the pattern, with more mixed results.
+  credit: Guntuku et al. · Humanities and Social Sciences Communications 2024
+  url: /demos/rice-farming/
+  paper: https://doi.org/10.1057/s41599-024-04053-7
+  action: Test your prediction
 deadlines:
   key: 76_hrfUAAAAJ_9pM33mqn1YgC
   name: AI negotiations under deadlines
   question: Does a countdown help AI reach a deal?
-  finding: In simulated job negotiations, one model reached agreement in 4.0% of trials with only an initial deadline and 32.3% with a countdown. Switch between four, five and six minutes to see how the effect varied across ten model settings.
+  finding: In simulated job negotiations, showing the seconds remaining raised agreement rates for some AI models and not others. Five of ten model settings improved significantly. Switch between four, five and six minutes to compare all ten.
   credit: Sehgal et al. · EMNLP 2026
   url: /demos/ai-deadlines/
   paper: https://aclanthology.org/2026.emnlp-main.765/
@@ -66,6 +85,15 @@ goodlife:
   url: /demos/good-life/
   paper: https://doi.org/10.1371/journal.pone.0337649
   action: Compare well-being measures
+loneliness:
+  key: 76_hrfUAAAAJ__FM0Bhl9EiAC
+  name: Loneliness versus depression
+  question: Does the language of loneliness differ from the language of depression?
+  finding: Among 2,986 Facebook users in the US, loneliness and depression scores correlated at r = 0.554. After accounting for depression, 9 of 20 listed word categories stayed linked to loneliness, including thinking words and family words.
+  credit: Liu et al. · npj Mental Health Research 2022
+  url: /demos/loneliness-language/
+  paper: https://doi.org/10.1038/s44184-022-00014-7
+  action: Compare the two
 photos:
   key: 76_hrfUAAAAJ_r0BpntZqJG4C
   name: Photos on Twitter and Flickr
@@ -102,6 +130,15 @@ depression:
   url: /demos/depression-language-race/
   paper: https://doi.org/10.1073/pnas.2319837121
   action: Compare models
+floyd:
+  key: 76_hrfUAAAAJ_Y5dfb0dijaUC
+  name: After George Floyd’s murder
+  question: How did Americans’ reported emotions change after the murder of George Floyd?
+  finding: In the week after, 47.7% of Black Americans reported anger, up from a baseline of 22.3%. Gallup and Census survey estimates also show larger increases in depression and anxiety symptoms among Black than White Americans.
+  credit: Eichstaedt et al. · PNAS 2021
+  url: /demos/george-floyd-mental-health/
+  paper: https://doi.org/10.1073/pnas.2109139118
+  action: Compare before and after
 cinema:
   key: 76_hrfUAAAAJ_e_rmSamDkqQC
   name: Cinema’s Mirror
