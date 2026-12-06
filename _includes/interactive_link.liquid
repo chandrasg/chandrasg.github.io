@@ -1,0 +1,7 @@
+    {%- for item in site.data.interactive_papers -%}
+      {%- assign study = item[1] -%}
+      {%- if study.key == include.key -%}
+        <a href="{{ study.url | relative_url }}" class="pub-btn" aria-label="Explore {{ study.name | escape }}">Interactive</a>
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}

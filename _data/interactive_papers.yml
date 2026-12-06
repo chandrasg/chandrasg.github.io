@@ -1,0 +1,73 @@
+cues:
+  key: 76_hrfUAAAAJ_umqufdRvDiIC
+  name: AI salary advice
+  question: Can changing a prompt reverse a finding about bias?
+  finding: In one model, the direction of a salary gap flipped when researchers switched from explicit racial labels to dialect. Compare seven ways of signaling identity across three models, including the uncertainty around each estimate.
+  credit: Tonneau et al. · EMNLP 2026
+  url: /demos/demographic-cues/
+  paper: https://aclanthology.org/2026.emnlp-main.2118/
+  action: Compare salary estimates
+normreact:
+  key: 76_hrfUAAAAJ_IRz6iEL74y4C
+  name: NormReact
+  question: Who would speak up when someone breaks a rule?
+  finding: People expected a close friend to respond more often than a stranger. Make a prediction, compare it with survey responses and see where six language models struggled to anticipate those judgments.
+  credit: Rai et al. · NeurIPS 2026, forthcoming
+  url: /demos/normreact/
+  paper: https://arxiv.org/abs/2609.05437
+  action: Try a prediction
+depression:
+  key: 76_hrfUAAAAJ_KUbvn5osdkgC
+  name: Depression, language and race
+  question: Do the same words signal depression across communities?
+  finding: In a study of 868 participants, model predictions tracked self-reported symptoms less closely for Black participants than for White participants. Change the training group and compare how the models performed in each test group.
+  credit: Rai et al. · PNAS 2024
+  url: /demos/depression-language-race/
+  paper: https://doi.org/10.1073/pnas.2319837121
+  action: Compare models
+cinema:
+  key: 76_hrfUAAAAJ_e_rmSamDkqQC
+  name: Cinema’s Mirror
+  question: What do films teach us about shame and pride?
+  finding: In the dialogue we studied, Hollywood characters more often directed shame at themselves, while Bollywood characters more often directed it at others. Explore how film dialogue conveys gender expectations in this project with the World Bank Group and USC’s Norman Lear Center.
+  credit: MAPGEN · Related paper by Rai et al. · NAACL 2025
+  url: /norms-in-cinema-demo/
+  paper: https://aclanthology.org/2025.naacl-long.568/
+  action: Explore Cinema’s Mirror
+  source_label: Related paper
+chatbots:
+  key: 76_hrfUAAAAJ_BUYA1_V_uYcC
+  name: Mental health chatbots
+  question: How do we know whether a mental health chatbot helps?
+  finding: Computer scientists and medical researchers often measured different outcomes. Compare evaluation methods in 102 model and experiment papers, then search all 136 papers in the 2017–2022 review.
+  credit: Cho et al. · EMNLP 2023
+  url: /demos/chatbot-evidence/
+  paper: https://aclanthology.org/2023.emnlp-main.698/
+  action: Explore the review
+pandemic:
+  key: 76_hrfUAAAAJ_ZuybSZzF8UAC
+  name: Dear Pandemic
+  question: What did readers need to know as the pandemic changed?
+  finding: Readers asked scientists how to make everyday decisions as guidance evolved. Follow 25 topics across 3,839 questions submitted to Dear Pandemic from August 2020 to August 2021.
+  credit: Golos et al. · PLOS ONE 2023
+  url: /demos/dear-pandemic/
+  paper: https://doi.org/10.1371/journal.pone.0281773
+  action: Follow the questions
+vaccines:
+  key: 76_hrfUAAAAJ_b1wdh0AR-JQC
+  name: Pediatric vaccine narratives
+  question: How did people make their case about childhood vaccination?
+  finding: Public comments to US regulators often linked claims about pediatric COVID-19 vaccines to beliefs about trust and autonomy. Explore 13 themes across what commenters argued, why they took that position and how they framed it.
+  credit: Golos et al. · Health Affairs Scholar 2024
+  url: /demos/vaccine-narratives/
+  paper: https://doi.org/10.1093/haschl/qxae082
+  action: Explore the arguments
+video:
+  key: 76_hrfUAAAAJ_hqOjcs7Dif8C
+  name: Video quality and enjoyment
+  question: Do we enjoy the clips that look best?
+  finding: The clip that viewers rated highest for picture quality came from a different film than the one they enjoyed most. Reorder 12 film excerpts to compare both ratings from 114 viewers.
+  credit: Scott et al. · ACM Multimedia 2015
+  url: /demos/video-quality/
+  paper: https://doi.org/10.1145/2733373.2806254
+  action: Compare film excerpts

@@ -40,7 +40,7 @@ publications:
 
   - title: "The assessment of psychological richness, meaning, and happiness with social media text data: Predictive accuracy and distinct behavioral correlates"
     authors_cv: "Bonner, C.V., Cho, Y.M., Zhang, F., Tay, L., Ungar, L., Guntuku, S.C."
-    venue: "PloS One"
+    venue: "PLOS ONE"
     year: 2026
     type: article
 
@@ -225,8 +225,8 @@ publications:
     type: article
 
   - title: "Dear Pandemic: A topic modeling analysis of COVID-19 information needs among readers of an online science communication campaign"
-    authors_cv: "Golos, A.M., Guntuku, S.C., Piltch-Loeb, R., Leininger, L.J., Simanek, A.M., Kumar, A., Buttenheim, A.M."
-    venue: "PloS One"
+    authors_cv: "Golos, A.M., Guntuku, S.C., Piltch-Loeb, R., Leininger, L.J., Simanek, A.M., Kumar, A., Albrecht, S.S., Dowd, J.B., Jones, M., Buttenheim, A.M."
+    venue: "PLOS ONE"
     year: 2023
     type: article
 
@@ -478,7 +478,7 @@ publications:
     type: inproceedings
 
   - title: "Beyond Right and Wrong: Evaluating Second-order Social Reasoning in Large Language Models"
-    authors_cv: "Rai, S., Kuang, J., Jamalova, R., Lou, A., Bicchieri, C., Malhotra, N., Orozco-Olvera, V.H., Munoz-Boudet, A.M., Ungar, L.H., Guntuku, S.C."
+    authors_cv: "Rai, S., Kuang, J., Jamalova, R., Malhotra, N., Bicchieri, C., Orozco-Olvera, V., Munoz Boudet, A.M., Lou, A., Ungar, L., Guntuku, S.C."
     venue: "Advances in Neural Information Processing Systems (NeurIPS 2026), Evaluations and Datasets Track"
     year: 2026
     type: inproceedings

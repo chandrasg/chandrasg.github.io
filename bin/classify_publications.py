@@ -157,6 +157,15 @@ PRIORITY = [
 
 PDF_DIR = "assets/pdf"
 
+# Reviewed topic assignments for papers that keyword matching misclassifies.
+# Keep these stable across both the weekly sync and the post-push classifier.
+REVIEWED_THEMES = {
+    "76_hrfUAAAAJ_HeT0ZceujKMC": ["nlp-and-machine-learning"],  # Conceptors
+    "76_hrfUAAAAJ_9pM33mqn1YgC": ["nlp-and-machine-learning"],  # Negotiation deadlines
+    "76_hrfUAAAAJ_ZuybSZzF8UAC": ["public-health", "nlp-and-machine-learning"],  # Dear Pandemic
+    "76_hrfUAAAAJ_IRz6iEL74y4C": ["cross-cultural", "nlp-and-machine-learning"],  # NormReact
+}
+
 
 def extract_field(entry, field):
     match = re.search(
@@ -206,6 +215,9 @@ def get_abstract_text(entry_key):
 def classify_entry(entry):
     key_match = re.search(r"@\w+\{([\w_\-]+),", entry)
     entry_key = key_match.group(1) if key_match else ""
+
+    if entry_key in REVIEWED_THEMES:
+        return REVIEWED_THEMES[entry_key].copy()
 
     title = extract_field(entry, "title").lower()
     journal = extract_field(entry, "journal").lower()
