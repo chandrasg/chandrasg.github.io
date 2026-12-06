@@ -8,6 +8,15 @@ roleplay:
   paper: https://arxiv.org/abs/2609.17710
   source_label: Read the preprint
   action: Unpack the reply
+hpv:
+  key: 76_hrfUAAAAJ_WJVC3Jt7v1AC
+  name: "Chatbots vs HPV materials"
+  question: "Did chatting with an AI chatbot change parents’ minds about the HPV vaccine?"
+  finding: "Chatbot conversations raised parents’ stated intention to vaccinate right afterwards, by 12.13 points for the default style on a 0 to 100 scale. By 45 days only public health reading materials still showed an effect, at 5.88 points."
+  credit: Sehgal et al. · JAMA Network Open 2026
+  url: /demos/hpv-chatbot-trial/
+  paper: https://doi.org/10.1001/jamanetworkopen.2026.16822
+  action: Compare the arms
 medication:
   key: 76_hrfUAAAAJ_0izLItjtcgwC
   name: Medication side effects on Reddit
@@ -17,6 +26,25 @@ medication:
   url: /demos/glp-1-reports/
   paper: https://doi.org/10.1038/s44360-026-00108-y
   action: Explore symptom reports
+chatgpt:
+  key: 76_hrfUAAAAJ_dBIO0h50nwkC
+  name: "ChatGPT use and depression"
+  question: "How do people with higher depression symptom scores use ChatGPT?"
+  finding: "Among 766 participants who shared their ChatGPT histories, support-seeking made up 11.3% of conversations for those with higher symptom scores against 5.3% for the rest. The authors report these as associations and say the histories are too weak a signal to screen anyone."
+  credit: Sehgal et al. · CSCW Companion 2026
+  url: /demos/chatgpt-histories/
+  paper: https://doi.org/10.1145/3785651.3831553
+  action: Compare usage patterns
+olderadults:
+  key: 76_hrfUAAAAJ_4vMrXwiscB8C
+  name: "Older adults’ speech and loneliness"
+  question: "Did older adults who sounded or spoke differently report feeling lonelier?"
+  finding: "In phone interviews with 310 older adults, a model using both words and voice reached a correlation of 0.298 with loneliness scores. That link is modest, and this unreviewed preprint says it is not a basis for diagnosing individuals."
+  credit: Khandode et al. · Preprint, 2026
+  url: /demos/loneliness-older-adults/
+  paper: https://arxiv.org/abs/2609.02606
+  source_label: Read the preprint
+  action: Compare the signals
 therapy:
   key: 76_hrfUAAAAJ_tzM49s52ZIMC
   companion_key: 76_hrfUAAAAJ_M7yex6snE4oC
@@ -39,6 +67,24 @@ reviews:
   url: /demos/health-care-reviews/
   paper: https://doi.org/10.1001/jamanetworkopen.2025.24505
   action: Test your guesses
+physicians:
+  key: 76_hrfUAAAAJ_XD-gHx7UXLsC
+  name: "Physician tweets in COVID-19"
+  question: "What did emergency physicians tweet about during COVID-19?"
+  finding: "Before the pandemic the top theme in emergency physicians’ tweets was free open-access medical education (Cohen d 0.44). During it, healthy behaviors during COVID-19 led at 0.83, and the paper reports no significant themes in early 2022."
+  credit: Agarwal et al. · JAMA Network Open 2023
+  url: /demos/er-physicians-covid/
+  paper: https://doi.org/10.1001/jamanetworkopen.2023.12708
+  action: Explore the phases
+legislators:
+  key: 76_hrfUAAAAJ_olpn-zPbct0C
+  name: "Legislators’ COVID tweets"
+  question: "Which COVID-19 topics did Democratic and Republican legislators tweet about more?"
+  finding: "The study compared 309,438 COVID-19 tweets from US legislators in 2020 and found 25 sets of topic words that appeared more often in one party’s tweets. Racial disparities wording had the largest odds ratio at 2.24 among Democratic legislators’ tweets, and China wording had 1.89 among Republican legislators’ tweets."
+  credit: Guntuku et al. · JMIR 2021
+  url: /demos/legislators-covid-tweets/
+  paper: https://doi.org/10.2196/27300
+  action: Estimate, then compare
 stress:
   key: 76_hrfUAAAAJ_UHK10RUVsp4C
   name: Stress across China
@@ -94,6 +140,15 @@ loneliness:
   url: /demos/loneliness-language/
   paper: https://doi.org/10.1038/s44184-022-00014-7
   action: Compare the two
+adhd:
+  key: 76_hrfUAAAAJ_IWHjjKOFINEC
+  name: "ADHD language on Twitter"
+  question: "How did people who said they have ADHD write on Twitter?"
+  finding: "Among 1,032 Twitter users who reported an ADHD diagnosis and 1,029 matched users, the strongest word-category link with the ADHD group was insight words such as think and know (r = .566). A model using topics separated the groups with an AUC of 0.836 in this balanced sample."
+  credit: Guntuku et al. · Journal of Attention Disorders 2019
+  url: /demos/adhd-language/
+  paper: https://doi.org/10.1177/1087054717738083
+  action: Explore the language
 photos:
   key: 76_hrfUAAAAJ_r0BpntZqJG4C
   name: Photos on Twitter and Flickr

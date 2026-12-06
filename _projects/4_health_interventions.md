@@ -4,7 +4,7 @@ title: Conversational AI for health
 importance: 4
 question: What makes a health conversation helpful?
 description: We study how health workers practice counseling and how people respond to chatbots and written health materials. A conversation’s quality, a person’s intentions and their later behavior are different outcomes.
-studies: [roleplay, chatbots]
+studies: [roleplay, hpv, chatbots]
 followup: If two messages change intentions by the same amount, which follow-up measures would show whether either helped people act on their decision?
 ---
 
