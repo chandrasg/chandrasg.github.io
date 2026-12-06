@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who would look after the children? | Community health workers in Rajasthan · Sharath Chandra Guntuku</title>
+  <meta name="description" content="Explore a simulated call from a study with 20 community health workers in rural Rajasthan. See what one reply assumed about childcare, family support and the caller’s wishes.">
+  <link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/health-worker-roleplay/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/health-worker-roleplay/">
+  <meta property="og:title" content="Who would look after the children?">
+  <meta property="og:description" content="Read a simulated family-planning call from rural Rajasthan. Explore three questions the researchers say the reply left open and what they could mean for AI roleplay training.">
+  <meta property="og:site_name" content="Sharath Chandra Guntuku">
+  <style>
+    :root { --paper:#faf9f5; --ink:#172d38; --teal:#006761; --muted:#485e68; --rule:#c7d1cd; --wash:#edf3ef; --rust:#91501d }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+    main,nav { width:min(980px,100% - 32px); margin:auto }
+    nav,.links,.tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px }
+    nav { justify-content:space-between; border-bottom:1px solid var(--rule); padding:15px 0; font-size:.83rem; gap:10px }
+    a,button { color:var(--teal); text-underline-offset:4px; text-decoration-thickness:1px }
+    a:hover,button:hover { text-decoration-thickness:2px }
+    :focus-visible { outline:3px solid var(--rust); outline-offset:4px }
+    p,figure,h1,h2,h3,dl,dd { margin:0 }
+    header { padding:24px 0 21px }
+    .kicker { font-size:.76rem; color:var(--teal); letter-spacing:.105em; font-weight:730; text-transform:uppercase }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; line-height:1.1; text-wrap:balance }
+    h1 { font-size:clamp(2.25rem,5.6vw,3.9rem); letter-spacing:-.035em; margin:11px 0 14px }
+    h2 { font-size:clamp(1.62rem,3.1vw,2.1rem); margin-bottom:12px; letter-spacing:-.018em }
+    header p:last-child { max-width:76ch; font-size:clamp(1rem,2vw,1.16rem) }
+    figure,section,footer { border-top:1px solid var(--rule); padding:22px 0 }
+    .scene { display:grid; gap:23px; align-items:start }
+    .call { padding:17px 18px 20px; background:var(--wash); border-top:3px solid var(--teal) }
+    .call h2 { font-size:1.45rem; margin-bottom:17px }
+    .speaker { font-size:.83rem; font-weight:700; color:var(--teal) }
+    .call .speech { font:400 1.21rem/1.37 Georgia,serif; margin-top:4px; text-wrap:pretty }
+    .call strong { font-weight:400; background:linear-gradient(transparent 74%,#cddecf 74%) }
+    .middle { margin:2px 0 3px; color:var(--muted); font-size:.92rem }
+    summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; min-height:46px; color:var(--teal); font-weight:620 }
+    summary::-webkit-details-marker { display:none }
+    summary::after { content:""; display:inline-block; flex:none; width:8px; height:8px; border-right:2px solid; border-bottom:2px solid; transform:translateY(-2px) rotate(45deg); margin:0 5px 0 auto }
+    details[open] > summary::after { transform:translateY(2px) rotate(225deg) }
+    summary:hover span { text-decoration:underline; text-underline-offset:4px }
+    .middle summary { font-size:.87rem; font-weight:600; width:fit-content; gap:6px }
+    .middle summary::after { margin-left:3px; width:6px; height:6px }
+    .middle p { border-left:2px solid #91afa5; padding-left:13px; margin:0 0 14px; color:var(--ink) }
+    .middle[open] .closed-label, .middle:not([open]) .open-label { display:none }
+    .intro { margin-bottom:13px; max-width:48ch }
+    .notes { border-top:1px solid var(--rule) }
+    .notes details { border-bottom:1px solid var(--rule) }
+    .notes summary { padding:12px 0; min-height:54px; gap:12px }
+    .notes summary b { min-width:1.3em; color:var(--muted); font:400 1.22rem/1 Georgia,serif; font-variant-numeric:tabular-nums }
+    .notes details[open] summary { color:var(--ink) }
+    .notes details p { padding:0 4px 16px 2.2rem; line-height:1.5 }
+    .tools { justify-content:flex-end }
+    button { font:600 .88rem/1.4 system-ui,sans-serif; padding:6px 1px; min-height:44px; text-decoration:underline; background:none; border:none; cursor:pointer }
+    figcaption,footer,.small { color:var(--muted); font-size:.91rem }
+    figcaption { max-width:93ch; margin-top:8px }
+    section p { max-width:80ch }
+    .follow { color:var(--teal); font:1.35rem/1.38 Georgia,serif; margin:12px 0 0; max-width:63ch; text-wrap:pretty }
+    .steps { display:grid; gap:18px; margin:18px 0 }
+    .steps div { border-left:2px solid var(--rule); padding-left:16px }
+    dt { font-size:.97rem; font-weight:680; margin-bottom:4px }
+    dd { font-size:.96rem }
+    .small { max-width:92ch }
+    footer { padding-bottom:50px }
+    footer p { max-width:91ch; margin-top:10px }
+    cite { font-style:normal; font-weight:650; color:var(--ink) }
+    .links { margin-top:15px }
+    [hidden] { display:none!important }
+    @media (min-width:650px) {
+      body { font-size:1.0625rem }
+      nav,main { width:min(980px,100% - 40px) }
+      nav { padding:20px 0; font-size:.92rem }
+      header { padding:clamp(28px,4vw,45px) 0 26px }
+      figure,section,footer { padding-top:28px }
+      figure,section { padding-bottom:28px }
+      .call { padding:22px 24px 24px }
+      .call h2 { font-size:1.6rem }
+      .call .speech { font-size:1.36rem }
+      .middle { margin-block:6px 7px }
+      .middle summary { font-size:.92rem }
+      .steps { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin:22px 0 }
+      .notes details p { font-size:1rem; padding-left:2.35rem }
+    }
+    @media (min-width:800px) {
+      .scene { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,4vw,48px) }
+      .analysis { padding-top:4px }
+      figcaption { margin-top:18px }
+    }
+    @media print {
+      details > :not(summary) { display:block!important }
+      .tools { display:none }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+  <main>
+    <header>
+      <p class="kicker">Rajasthan, India &nbsp;·&nbsp; Sehgal et al. &nbsp;·&nbsp; 2026 preprint</p>
+      <h1>Who would look after the children?</h1>
+      <p>In a study with 20 community health workers in rural India, one simulated phone call turned to a practical question. Who could take over at home while the caller recovered?</p>
+    </header>
+
+    <figure aria-labelledby="exchange" aria-describedby="source-note">
+      <div class="scene">
+        <div class="call">
+          <h2 id="exchange">Two moments in the call</h2>
+          <p class="speaker">Caller · played by a nonprofit staff member</p>
+          <p class="speech">The caller asks who would care for her children while she rests after a sterilization procedure.</p>
+          <details class="middle" id="between">
+            <summary><span class="closed-label">What happened in between?</span><span class="open-label">Hide the intervening exchange</span></summary>
+            <p>They discuss how long recovery might take. The caller asks who would do the work at home and says she can’t go ahead right now under those conditions.</p>
+          </details>
+          <p class="speaker">Community health worker · Participant 12</p>
+          <p class="speech">The health worker suggests the caller’s <strong>eldest daughter</strong> could do some of the work and her <strong>in-laws</strong> would help too.</p>
+        </div>
+        <div class="analysis">
+          <h2 id="assumptions">What did the reply assume?</h2>
+          <p class="intro">The researchers identified three questions the conversation left unanswered. Open each to explore their interpretation.</p>
+          <div class="notes" role="group" aria-labelledby="assumptions">
+            <details id="choice">
+              <summary><b aria-hidden="true">01</b><span>The caller’s choice</span></summary>
+              <p>Did she want to go ahead at all? Discussing how to manage recovery leaves her own preference about the procedure unclear.</p>
+            </details>
+            <details id="support">
+              <summary><b aria-hidden="true">02</b><span>Help at home</span></summary>
+              <p>Were her daughter and in-laws willing and able to take on the work? The reply names possible helpers without establishing what they could do.</p>
+            </details>
+            <details id="family">
+              <summary><b aria-hidden="true">03</b><span>Family involvement</span></summary>
+              <p>Would involving relatives support the caller’s wishes? Family members might offer practical help. They could also put pressure on her.</p>
+            </details>
+          </div>
+          <div class="tools"><button type="button" id="toggle" aria-controls="choice support family" hidden>Open all three</button></div>
+        </div>
+      </div>
+      <figcaption id="source-note">These two moments paraphrase the Hindi phone call shown in <a href="https://arxiv.org/html/2609.17710v1#S5.F3">Figure 3</a>. The longer account in <a href="https://arxiv.org/html/2609.17710v1#S4.SS3.SSS2">Section 4.3.2</a> includes the exchange in between.</figcaption>
+    </figure>
+
+    <section aria-labelledby="rehearsal">
+      <h2 id="rehearsal">What could AI help a health worker practice?</h2>
+      <p>The authors propose using AI roleplay to help a worker reflect on a conversation. In this case, feedback could point out that the reply counted on relatives for childcare, then invite the worker to consider two questions.</p>
+      <p class="follow">What support does the caller want? What help could she actually get?</p>
+      <p style="margin-top:12px">The caller might choose to proceed, wait or decline. Each could be consistent with her wishes.</p>
+    </section>
+
+    <section aria-labelledby="fieldwork">
+      <h2 id="fieldwork">Where the chatbot came in</h2>
+      <p>The researchers worked with 20 community health workers known as Accredited Social Health Activists (ASHAs) from 12 villages in one district of rural Rajasthan. Each session had three parts.</p>
+      <dl class="steps">
+        <div>
+          <dt>1. Simulated phone call</dt>
+          <dd>A staff member played the caller. In ten calls she asked about birth spacing. In the other ten, including the one above, she asked about sterilization.</dd>
+        </div>
+        <div>
+          <dt>2. Interview</dt>
+          <dd>Workers described their experiences counseling families, the communication challenges they faced and the training they remembered.</dd>
+        </div>
+        <div>
+          <dt>3. AI roleplay</dt>
+          <dd>A separate voice chatbot played the caller. Network problems interrupted four sessions. Of the 16 workers who finished, 14 commented favorably on realism or ease of use.</dd>
+        </div>
+      </dl>
+      <p class="small">The researchers disclosed the simulation immediately after the call and asked permission to use the recording. The chatbot activity captured first impressions. The study did not measure whether practice improved counseling or health outcomes. <a href="https://arxiv.org/html/2609.17710v1#S3.SS1">Study protocol</a> · <a href="https://arxiv.org/html/2609.17710v1#S4.SS6">Participant reactions</a> · <a href="https://arxiv.org/html/2609.17710v1#S5.SS3">Limitations</a></p>
+    </section>
+
+    <footer>
+      <div class="kicker">The paper</div>
+      <p><cite>“We Are Tired of Explaining”: Communication Practice and AI Roleplay Training for Community Health Workers in Rural India</cite></p>
+      <p>Neil K. R. Sehgal, Sunny Rai, Sai Preethi Matam, Khushboo Gupta, Hamid Abdullah, Mohit Jain and Sharath Chandra Guntuku. September 2026 preprint.</p>
+      <div class="links">
+        <a href="https://arxiv.org/abs/2609.17710v1">Read the preprint</a>
+        <a href="https://arxiv.org/html/2609.17710v1#S5.F3">View Figure 3</a>
+        <a href="https://arxiv.org/html/2609.17710v1#S5.SS2">Explore the design proposals</a>
+      </div>
+      <p style="margin-top:1rem"><a href="/projects/4_health_interventions/">More research on conversational AI for health →</a></p>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const button = document.getElementById('toggle');
+      const notes = Array.from(document.querySelectorAll('.notes details'));
+      function sync() {
+        button.textContent = notes.every(note => note.open) ? 'Close all three' : 'Open all three';
+      }
+      for (const note of notes) note.addEventListener('toggle', sync);
+      button.addEventListener('click', () => {
+        const expand = !notes.every(note => note.open);
+        for (const note of notes) note.open = expand;
+        sync();
+      });
+      sync();
+      button.hidden = false;
+    })();
+  </script>
+</body>
+</html>

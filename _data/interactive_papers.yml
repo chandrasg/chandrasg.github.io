@@ -1,3 +1,44 @@
+roleplay:
+  key: 76_hrfUAAAAJ_yFnVuubrUp4C
+  name: Counseling in rural Rajasthan
+  question: Who would look after the children?
+  finding: A caller asked who would care for her children during recovery. A community health worker suggested relatives could help. Explore three assumptions researchers identified in this simulated call from a field study with 20 health workers in Rajasthan, India.
+  credit: Sehgal et al. · Preprint, 2026
+  url: /demos/health-worker-roleplay/
+  paper: https://arxiv.org/abs/2609.17710
+  source_label: Read the preprint
+  action: Unpack the reply
+medication:
+  key: 76_hrfUAAAAJ_0izLItjtcgwC
+  name: Medication side effects on Reddit
+  question: What side effects did people describe on Reddit?
+  finding: Among 29,172 Reddit users who reported a side effect while taking semaglutide or tirzepatide, nausea was the most common complaint. Explore what else people described and why these reports alone cannot tell us how often a symptom occurs in patients.
+  credit: Sehgal et al. · Nature Health 2026
+  url: /demos/glp-1-reports/
+  paper: https://doi.org/10.1038/s44360-026-00108-y
+  action: Explore symptom reports
+therapy:
+  key: 76_hrfUAAAAJ_tzM49s52ZIMC
+  companion_key: 76_hrfUAAAAJ_M7yex6snE4oC
+  name: Digital data in therapy
+  question: Did sharing digital activity improve therapy outcomes?
+  finding: In a randomized trial of 115 adults, sharing a dashboard with therapists did not significantly improve quality of life at 60 days. Compare three health outcomes, then see how patients and therapists described the experience in a follow-up study.
+  credit: Merchant et al. · Psychiatric Services 2023 and Southwick et al. · JMIR Mental Health 2024
+  url: /demos/digital-therapy/
+  paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC10949211/
+  source_label: Read the trial
+  companion_paper: /assets/pdf/76_hrfUAAAAJ_M7yex6snE4oC.pdf
+  action: Explore both studies
+stress:
+  key: 76_hrfUAAAAJ_UHK10RUVsp4C
+  name: Stress across China
+  question: How did people talk about stress in urban and rural China?
+  finding: In Weibo posts about stress, people in more rural areas used more words about health and home. In more urban areas, they used more words about work and money. Explore the patterns across 40 word categories.
+  credit: Cui et al. · ICWSM 2022
+  url: /demos/stress-in-china/
+  paper: /assets/pdf/76_hrfUAAAAJ_UHK10RUVsp4C.pdf
+  source_label: Read the paper (PDF)
+  action: Compare word categories
 deadlines:
   key: 76_hrfUAAAAJ_9pM33mqn1YgC
   name: AI negotiations under deadlines
