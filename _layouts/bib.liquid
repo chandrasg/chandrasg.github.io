@@ -13,7 +13,7 @@
     {%- elsif entry.doi -%}
       <a href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a>
     {%- elsif entry.arxiv -%}
-      <a href="http://arxiv.org/abs/{{ entry.arxiv }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a>
+      <a href="https://arxiv.org/abs/{{ entry.arxiv }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a>
     {%- else -%}
       {{ entry.title }}
     {%- endif -%}
@@ -123,7 +123,7 @@
       {%- if entry.pdf contains '://' -%}
         <a href="{{ entry.pdf }}" class="pub-btn" target="_blank" rel="noopener noreferrer">PDF</a>
       {%- else -%}
-        <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="pub-btn" target="_blank" rel="noopener noreferrer">PDF</a>
+        <a href="{{ entry.pdf | replace: '–', '--' | prepend: '/assets/pdf/' | relative_url }}" class="pub-btn" target="_blank" rel="noopener noreferrer">PDF</a>
       {%- endif -%}
     {%- elsif entry.html -%}
       {%- if entry.html contains '://' -%}

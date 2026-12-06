@@ -1,12 +1,14 @@
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
 
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <!-- Security: Content Security Policy -->
-<!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
-<!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+<!-- Scripts, styles and fonts may load only from this site and the two CDNs it uses (jsDelivr, Google Fonts). -->
+<!-- If you enable a feature that needs another host (analytics, comments, video embeds), add that host here. -->
 <meta
   http-equiv="Content-Security-Policy"
-  content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"
+  content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; media-src 'self'; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
 >
 
 <!-- Bootstrap & MDB -->
@@ -223,7 +225,7 @@
     {%- if page.entry.pdf contains '://' -%}
   <meta name="citation_pdf_url" content="{{ page.entry.pdf }}">
     {%- else -%}
-  <meta name="citation_pdf_url" content="{{ site.url }}/assets/pdf/{{ page.entry.pdf }}">
+  <meta name="citation_pdf_url" content="{{ site.url }}/assets/pdf/{{ page.entry.pdf | replace: '–', '--' }}">
     {%- endif -%}
   {%- endif -%}
   {%- if page.entry.journal -%}

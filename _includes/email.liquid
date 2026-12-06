@@ -1,0 +1,9 @@
+{%- comment -%}
+  Email link that is assembled in the browser (assets/js/contact.js), so the
+  address never appears as a mailto: or plain user@domain string in the HTML
+  that address harvesters scrape. Pass icon=true for the icon-only version.
+{%- endcomment -%}
+<a class="js-email" data-user="sharathg" data-domain="cis.upenn.edu" href="{{ '/lab/#interested-in-joining' | relative_url }}"{% if include.icon %} title="Email" aria-label="Email"{% endif %}>
+  {%- if include.icon -%}<i class="fa-solid fa-envelope"></i>{%- else -%}<span class="js-email-text">sharathg [at] cis.upenn.edu</span>{%- endif -%}
+</a>
+{%- comment -%} keeps the include from adding a trailing space {%- endcomment -%}

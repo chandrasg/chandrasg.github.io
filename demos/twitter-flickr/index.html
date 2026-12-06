@@ -10,16 +10,17 @@
 <meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/twitter-flickr/">
 <meta property="og:title" content="Do the photos we post and like tell the same story?">
 <meta property="og:description" content="Compare the same people across Twitter and Flickr, one personality trait at a time.">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
 <style>
-:root{--bg:#faf9f5;--ink:#172d38;--muted:#455d65;--teal:#006761;--rust:#a5461e;--rule:#c6d1cd;--light:#e5f0ec;--line:#d9e1df}
+:root{--bg:#ffffff;--ink:#000000;--muted:#555555;--teal:#b509ac;--rust:#a5461e;--rule:#cccccc;--light:#f0f0f0;--line:#e2e2e2}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);margin:0;font:1rem/1.55 system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--ink);margin:0;font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
 nav,main{width:min(100% - 40px,1000px);margin:auto}
 nav{padding:19px 0;display:flex;gap:14px;justify-content:space-between;border-bottom:1px solid var(--rule);font-size:.92rem}
 a{color:var(--teal);text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--rust);outline-offset:4px}
-h1,h2{font:400 clamp(2.19rem,5.15vw,3.7rem)/1.08 Georgia,serif;margin:12px 0 15px;text-wrap:balance;letter-spacing:-.031em}
+h1,h2{font:300 clamp(1.9rem,4.6vw,2.5rem)/1.2 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;margin:12px 0 15px;text-wrap:balance;letter-spacing:-.031em}
 h2{font-size:1.77rem;letter-spacing:-.018em;margin-top:0}
 header{padding:clamp(25px,4vw,42px) 0 24px}
 p,figure{margin:0}
@@ -31,7 +32,7 @@ legend{padding:0 0 10px}
 .choices{display:flex;flex-wrap:wrap;gap:7px}
 .choices label{position:relative;flex:1 1 auto}
 input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
-.choices span{border:1px solid #859b95;border-radius:4px;display:grid;place-items:center;min-height:45px;padding:8px 12px;text-align:center;line-height:1.22;font-size:.935rem;font-weight:620}
+.choices span{border:1px solid #909090;border-radius:4px;display:grid;place-items:center;min-height:45px;padding:8px 12px;text-align:center;line-height:1.22;font-size:.935rem;font-weight:620}
 input:checked+span{background:var(--teal);color:white;border-color:var(--teal)}
 input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}
 input:not(:checked):hover+span{background:var(--light)}
@@ -43,7 +44,7 @@ input:not(:checked):hover+span{background:var(--light)}
 .block{border-top:1px solid var(--rule);padding:9px 0 10px}
 .block:last-child{padding-bottom:0}
 .block h3{font-size:.94rem;margin:0 0 3px;line-height:1.35}
-.track{height:13px;background-color:#e1e7e4;background-image:linear-gradient(to right,rgba(23,45,56,.18) 1px, transparent 1px);background-size:20% 100%}
+.track{height:13px;background-color:#e9e9e9;background-image:linear-gradient(to right,rgba(0,0,0,.18) 1px, transparent 1px);background-size:20% 100%}
 .fill{height:100%;background:currentColor;width:var(--value)}
 .bar{min-height:23px;color:var(--teal)}
 .bar.tw{color:var(--rust)}
@@ -82,9 +83,23 @@ footer{padding-bottom:42px}
  td,th{font-size:.77rem}
 }
 @media(forced-colors:active){input:checked+span{outline:2px solid Highlight}.fill{background:CanvasText}}
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
 <nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
 <main>
 <header>
@@ -140,6 +155,8 @@ footer{padding-bottom:42px}
 <p><a href="/projects/6_multimedia/">More research on multimedia and perception →</a></p>
 </footer>
 </main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
 <script type="application/json" id="estimates">
 [
  {"trait":"Openness","flickr":[0.299,0.228,0.250,0.398],"twitter":[0.270,0.235,0.198,0.302],"both":0.389},

@@ -1,3 +1,14 @@
 _site/
 _cite/.cache/
+.jekyll-cache/
+.jekyll-metadata
 
+# Local clutter and anything that could hold credentials: never commit these
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json

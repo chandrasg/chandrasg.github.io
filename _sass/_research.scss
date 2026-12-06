@@ -6,24 +6,24 @@
   margin: .7rem 0 1rem;
 }
 .post .research-guide {
-  --study-ink: #172d38;
-  --study-green: #006761;
-  --study-muted: #466067;
-  --study-ground: #f1f6f4;
-  --study-rule: #cedad7;
-  --study-track: #d6e3df;
+  // Same tokens as the rest of the site (see _themes.scss), so these pages
+  // match the homepage in both light and dark mode.
+  --study-ink: var(--global-text-color);
+  --study-green: var(--global-theme-color);
+  --study-muted: #5f5f5f;
+  --study-ground: rgba(128, 128, 128, 0.08);
+  --study-rule: var(--global-divider-color);
+  --study-track: rgba(128, 128, 128, 0.22);
   color: var(--study-ink);
   font-size: 1rem;
-  line-height: 1.55;
-  font-weight: 400;
+  line-height: 1.5;
 
   a {
     color: var(--study-green);
-    font-weight: 550;
+    font-weight: 400;
     text-underline-offset: .2em;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    &:hover { text-decoration-thickness: 2px; }
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
     &:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   }
   h2:not(.card-title):not(.bibliography), h3 {
@@ -31,8 +31,11 @@
     border: none;
     padding: 0;
     margin: 0 0 .6rem;
-    font: 400 1.7rem/1.18 Georgia, serif;
-    letter-spacing: -.018em;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: 0;
     text-wrap: balance;
     a {
       font-weight: 400;
@@ -63,7 +66,7 @@
     padding: clamp(1.1rem, 3.3vw, 2rem);
     background: var(--study-ground);
     border-top: 3px solid var(--study-green);
-    h2:not(.card-title):not(.bibliography) { font-size: clamp(1.65rem, 3vw, 2rem); }
+    h2:not(.card-title):not(.bibliography) { font-size: clamp(1.5rem, 3vw, 1.75rem); }
     figure { margin: 0; }
     figcaption { color: var(--study-ink); font-weight: 650; font-size: 1rem; line-height: 1.35; text-align: left; }
     figure p { font-size: .85rem; margin: .85rem 0 0; color: var(--study-muted); }
@@ -88,7 +91,7 @@
     flex-direction: column;
     border-top: 1px solid var(--study-rule);
     padding: 1.2rem 0 1.45rem;
-    h3 { font-size: 1.42rem; }
+    h3 { font-size: 1.25rem; }
     p { margin-bottom: .65rem; }
   }
   .area-studies { margin-top: auto; font-size: .925rem; }
@@ -134,12 +137,7 @@
   }
 }
 html[data-theme="dark"] .post .research-guide {
-  --study-ink: #f0f3f4;
-  --study-green: #82d8ca;
-  --study-ground: #233434;
-  --study-muted: #c0d4d2;
-  --study-rule: #476361;
-  --study-track: #41615c;
+  --study-muted: #b8b8b8;
 }
 #interested-in-joining { scroll-margin-top: 6rem; }
 @media (max-width: 735px) {

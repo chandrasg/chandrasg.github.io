@@ -4,7 +4,7 @@ title: Culture and social norms
 importance: 2
 question: How do local customs and circumstances shape what people say?
 description: We study how people express stress across rural and urban China and how they learn what their communities expect of them. With the World Bank Group and collaborators, we examine gender norms in film and online discussion. We also test whether AI can anticipate how people expect others to respond to a broken rule.
-studies: [stress, cinema, normreact, gendis]
+studies: [stress, rice, cinema, normreact, gendis]
 followup: How could you tell whether a character’s response challenges a gender norm or reinforces it? Would viewers in different communities read the scene the same way?
 ---
 

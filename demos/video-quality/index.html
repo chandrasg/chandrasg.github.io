@@ -10,17 +10,18 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Do we enjoy the clips that look best?">
 <meta property="og:description" content="Compare 12 film excerpts on two dimensions of the viewing experience.">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
 <style>
-:root{--paper:#faf9f5;--ink:#172d38;--accent:#006761;--rust:#a44820;--rule:#c7d1cd;--soft:#e4f0ec;--muted:#49616a}
+:root{--paper:#ffffff;--ink:#000000;--accent:#b509ac;--rust:#a44820;--rule:#cccccc;--soft:#efefef;--muted:#5a5a5a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1.02rem/1.55 system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
 main,nav{width:min(100% - 40px,980px);margin:auto}
 nav, .tools, .legend{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 nav{border-bottom:1px solid var(--rule);padding:20px 0;font-size:.91rem}
 a{color:var(--accent);text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--rust);outline-offset:3px;z-index:2}
 header{padding:clamp(24px,4vw,44px) 0 26px}
-h1,h2{font:normal clamp(2.2rem,5.25vw,3.75rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:10px 0 15px;text-wrap:balance}
+h1,h2{font:300 clamp(1.9rem,4.6vw,2.5rem)/1.2 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.035em;margin:10px 0 15px;text-wrap:balance}
 h2{font-size:1.85rem;letter-spacing:-.02em}
 p,figure{margin:0}
 .kicker{font-size:.78rem;letter-spacing:.11em;color:var(--accent);font-weight:700;text-transform:uppercase}
@@ -31,7 +32,7 @@ figure,section,footer{border-top:1px solid var(--rule);padding:23px 0}
 .key,.point{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent)}
 .key{margin-right:.45em}
 .enjoy{background:var(--rust);border-radius:0;transform:rotate(45deg);width:10px;height:10px}
-select{font:inherit;border:1px solid #789394;background:#fff;color:var(--ink);padding:10px 6px;border-radius:4px;margin-left:.4rem}
+select{font:inherit;border:1px solid #868686;background:#ffffff;color:var(--ink);padding:10px 6px;border-radius:4px;margin-left:.4rem}
 #detail{background:var(--soft);border-left:3px solid var(--accent);margin:20px 0 12px;padding:13px 16px;font-variant-numeric:tabular-nums}
 #detail span{display:block;font-size:.95rem}
 .axis,.clip{display:grid;grid-template-columns:13rem minmax(0,1fr) 4rem 4rem;gap:14px;align-items:center;text-align:right;padding:0 11px}
@@ -39,10 +40,10 @@ select{font:inherit;border:1px solid #789394;background:#fff;color:var(--ink);pa
 .axis>span:first-child,.name{text-align:left}
 .ticks{display:flex;justify-content:space-between}
 .clip{background:none;font:inherit;font-size:.91rem;position:relative;min-height:45px;width:100%;border:0;border-bottom:1px solid var(--rule);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
-.clip:hover{background:#edf1ee}
+.clip:hover{background:#f4f4f4}
 .clip[aria-pressed=true]{background:var(--soft);font-weight:700;box-shadow:inset 3px 0 var(--accent)}
-.track{position:relative;align-self:stretch;background:linear-gradient(to right,transparent calc(50% - .5px),#839896 calc(50% - .5px),#839896 calc(50% + .5px),transparent calc(50% + .5px))}
-.track:before{content:"";position:absolute;top:50%;height:2px;left:var(--start);width:var(--span);background:#758985}
+.track{position:relative;align-self:stretch;background:linear-gradient(to right,transparent calc(50% - .5px),#8e8e8e calc(50% - .5px),#8e8e8e calc(50% + .5px),transparent calc(50% + .5px))}
+.track:before{content:"";position:absolute;top:50%;height:2px;left:var(--start);width:var(--span);background:#7f7f7f}
 .point{position:absolute;top:50%;margin:-6px 0 0 -6px}
 .point.enjoy{margin:-5px 0 0 -5px}
 .q{color:var(--accent)}.e{color:var(--rust)}
@@ -58,9 +59,23 @@ footer p+p{margin-top:12px}
  .clip{font-size:.86rem}.lead{font-size:1rem}section{display:block}section div+div{margin-top:28px}
  .tools,.legend,nav{font-size:.85rem}#detail{margin-top:14px;padding:10px 12px}
 }
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
 <nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
 <main>
 <header>
@@ -86,6 +101,8 @@ footer p+p{margin-top:12px}
 <footer><p>Michael James Scott, Sharath Chandra Guntuku, Yang Huan, Weisi Lin and Gheorghita Ghinea. <a href="https://doi.org/10.1145/2733373.2806254">Modelling Human Factors in Perceptual Multimedia Quality: On the Role of Personality and Culture</a>. ACM Multimedia, 2015, pp. 481–490. All 24 estimates come from Table 1.</p>
 <p><a href="/projects/6_multimedia/">More research on multimedia and perception →</a></p></footer>
 </main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
 <script>
 const clips=[
   ['A Fish Called Wanda',-.300,-.004],['American History X',-.121,-.560],

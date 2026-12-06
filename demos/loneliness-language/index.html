@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the language of loneliness differ from the language of depression? · Sharath Chandra Guntuku</title>
+<meta name="description" content="Explore which word categories in Facebook posts went with loneliness, and which still did after accounting for depression, in a published study of 2,986 US adults.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/loneliness-language/">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/loneliness-language/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does the language of loneliness differ from the language of depression?">
+<meta property="og:description" content="See which language patterns go with loneliness, and which remain after accounting for depression scores.">
+<meta property="og:site_name" content="Sharath Chandra Guntuku">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+:root{--teal:#b509ac;--alt:#17718b;--muted:#585858;--rule:#cccccc;--shade:#efefef}
+*{box-sizing:border-box}
+body{margin:0;color:#000;background:#fff;font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+nav,main{width:min(980px,100% - 40px);margin:auto}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid var(--rule);font-size:.92rem;padding:20px 0}
+a{color:var(--teal);text-underline-offset:4px}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+p,figure,h1,h2,h3{margin:0}
+header{padding:clamp(24px,4vw,44px) 0 24px}
+.kicker{font-weight:500;font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+h1{margin:11px 0 14px;font-weight:300}
+h2{margin-bottom:12px}
+h3{font-size:1.05rem;font-weight:500;margin:20px 0 6px}
+.lead{max-width:79ch;font-size:1.1rem}
+figure,section,footer{border-top:1px solid var(--rule);padding:24px 0}
+.how{background:var(--shade);padding:12px 16px;font-size:.94rem;border-left:3px solid var(--teal);margin-top:16px;max-width:79ch}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:16px 0}
+label{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:.94rem;min-height:44px}
+input[type=checkbox]{width:44px;height:24px;appearance:none;-webkit-appearance:none;border:1px solid #868686;border-radius:12px;background:#fff;position:relative;cursor:pointer;margin:0;flex:none}
+input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#585858;transition:transform .2s}
+input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+input[type=checkbox]:checked::after{transform:translateX(20px);background:#fff}
+select{color:#000;background:#fff;border:1px solid #868686;font:inherit;font-size:.95rem;min-height:44px;border-radius:5px;padding:8px 12px;cursor:pointer}
+.row{display:grid;grid-template-columns:13rem minmax(0,1fr) 9.5rem;align-items:center;gap:6px 12px;border-bottom:1px solid var(--rule);padding:9px 0;font-variant-numeric:tabular-nums}
+.head{font-size:.8rem;color:var(--muted);font-weight:500;border-bottom:1px solid #868686;padding:4px 0}
+.head>span:nth-child(2){display:flex;justify-content:space-between}
+.name{font-weight:500;line-height:1.25}
+.name small{display:block;font-weight:300;color:var(--muted);font-size:.8rem}
+.track{position:relative;height:14px;background:#ededed;display:block}
+.track::before{content:"";position:absolute;left:var(--z,50%);top:0;bottom:0;width:1px;background:#8a8a8a}
+.bar{position:absolute;top:0;bottom:0;transition:width .35s,opacity .35s}
+.pos{left:50%;background:var(--teal)}.neg{right:50%;background:var(--alt)}
+.val{font-size:.92rem;text-align:right}.val b{font-weight:500}.val small{display:block;color:var(--muted);font-size:.78rem}
+.ns{color:var(--muted);font-style:italic}
+.row.gone .name{color:var(--muted)}
+.sw{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.key{font-size:.85rem;color:var(--muted);margin:8px 0}
+#insight{margin:16px 0 10px;padding:13px 16px;border-left:3px solid var(--teal);background:var(--shade)}
+figcaption,footer,.small{font-size:.91rem;color:var(--muted)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:500}td:not(:first-child),th:not(:first-child){text-align:right}
+.ci{position:absolute;top:6px;height:2px;background:#000}.dot{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--teal)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:18px 0}
+dl div{border-left:1px solid var(--rule);padding-left:20px}dl div:first-child{padding:0;border:0}
+dd{margin:0;font-size:.94rem}dt{color:var(--teal);font-size:2rem;line-height:1.25}
+ul{margin:8px 0 0;padding-left:20px;max-width:90ch}li{margin:5px 0}
+p+p,.links{margin-top:13px}.links{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer{padding-bottom:44px}
+[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:740px){
+ nav,main{width:calc(100% - 32px)}nav{font-size:.84rem;padding:15px 0}
+ figure,section,footer{padding:20px 0}
+ .row{grid-template-columns:minmax(0,1fr) 7.5rem}.name{grid-column:1/-1}
+ .head>span:first-child{display:none}.head{grid-template-columns:1fr}
+ .head>span:nth-child(2){grid-column:1/-1}.head>span:nth-child(3){display:none}
+ dl{display:block}dl div,dl div:first-child{padding:10px 0;border:0;border-bottom:1px solid var(--rule)}
+ select{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.bar,input::after{transition:none!important}}
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+  <p class="kicker">Liu et al. · npj Mental Health Research · 2022</p>
+  <h1>Does the language of loneliness differ from the language of depression?</h1>
+  <p class="lead">The researchers compared the words 2,986 Facebook users posted with their scores on short loneliness and depression surveys. Many language patterns appeared for both. After accounting for depression scores, a smaller set remained linked to loneliness, including words about thinking and about family and friends.</p>
+  <p class="how"><b>How to read this.</b> Each bar is a correlation (r) between how often people used a group of words and their loneliness score. Right (magenta) means more of those words go with higher loneliness; left (blue) means more of them go with lower loneliness. Longer bars mean stronger links, though all are small. A correlation describes a pattern across many people, not any one person.</p>
+</header>
+<figure aria-labelledby="h-liwc">
+  <h2 id="h-liwc">Which word groups go with loneliness?</h2>
+  <p>Table 2 lists word categories from a standard dictionary (LIWC 2015). Switch on the depression control to see which links the researchers still found when they compared people with similar depression scores.</p>
+  <div id="explore" hidden>
+    <div class="tools">
+      <label><input type="checkbox" id="dep" role="switch"> Account for depression</label>
+      <label for="grp">Show <select id="grp"><option value="all">All 20 categories</option><option value="risk">Higher with loneliness</option><option value="prot">Lower with loneliness</option></select></label>
+    </div>
+    <p class="key"><span class="sw" style="background:var(--teal)"></span>more of these words, higher loneliness &nbsp; <span class="sw" style="background:var(--alt)"></span>more of these words, lower loneliness</p>
+    <div id="chart"></div>
+    <p id="insight" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <noscript><p>Without the depression control, 19 of the 20 listed categories were significant; with it, 9 were. Table 2 in the paper has every value.</p></noscript>
+  <figcaption>Both columns control for age and gender. The researchers marked a category “not significant” when its correlation did not pass their p &lt; 0.01 threshold after correction for multiple tests. Bars use a fixed scale of −0.15 to +0.15; the printed 95% confidence interval is shown under each value. Example words come from the paper.</figcaption>
+</figure>
+<section aria-labelledby="h-rel">
+  <h2 id="h-rel">How closely are the two scores related?</h2>
+  <p>Across the same people, higher loneliness scores went with higher depression scores (r = 0.554). Both scores were lower in older people. Dots mark the correlation and lines its 95% confidence interval (Table 1).</p>
+  <div id="rel" style="margin-top:14px"></div>
+  <p class="small">After holding depression constant, the link between loneliness and age was about zero. The paper reads this as depression possibly being a third variable behind the age–loneliness link, and notes the pattern is correlational. The researchers also found no gender differences in either score.</p>
+</section>
+<section aria-labelledby="h-pred">
+  <h2 id="h-pred">How well did language predict the scores?</h2>
+  <p>The researchers also tested whether post language could predict survey scores for people the model had not seen (10-fold cross-validation). Table 3 gives the correlation (r) between predicted and actual scores; higher is better.</p>
+  <div class="wrap"><table>
+    <caption class="sr-only">Prediction accuracy by feature set</caption>
+    <thead><tr><th scope="col">Features used</th><th scope="col">Loneliness r</th><th scope="col">Depression r</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Age and gender only</th><td>0.133</td><td>0.253</td></tr>
+      <tr><th scope="row">LIWC dictionary</th><td>0.190</td><td>0.283</td></tr>
+      <tr><th scope="row">Words and phrases</th><td>0.155</td><td>0.209</td></tr>
+      <tr><th scope="row">Topics</th><td>0.169</td><td>0.274</td></tr>
+      <tr><th scope="row">BERT embeddings</th><td>0.201</td><td>0.312</td></tr>
+    </tbody></table></div>
+  <p class="small">Language predicted both scores only modestly, and loneliness less well than depression. Table 3 also lists mean absolute error and combined models.</p>
+</section>
+<section aria-labelledby="h-data">
+  <h2 id="h-data">Who took part, and what was measured?</h2>
+  <dl>
+    <div><dt>2,986</dt><dd>US adults, after 3,043 passed an attention check from 3,215 recruited.</dd></div>
+    <div><dt>3.4 million</dt><dd>Facebook posts, from users who had more than 500 words on their account.</dd></div>
+    <div><dt>43.24</dt><dd>mean age in years (SD 12); 69.7% female and 63.8% had a bachelor’s degree or higher.</dd></div>
+  </dl>
+  <p>Participants were recruited through a Qualtrics panel and agreed to share their posts. Loneliness was measured with the 3-item UCLA scale (total 3–12, higher is lonelier) and depression with the PHQ-9.</p>
+</section>
+<section aria-labelledby="h-lim">
+  <h2 id="h-lim">What this can and cannot tell us</h2>
+  <ul>
+    <li>The study is correlational. The paper states that causal relationships between loneliness, depression and language cannot be established.</li>
+    <li>The sample is US adults who consented to share Facebook posts. The paper says the findings cannot easily be extended to teenagers or older adults, the two groups that most suffer from loneliness.</li>
+    <li>Both measures are self-report. The 3-item loneliness scale has good reliability but, as the paper notes, limits accuracy in measuring and predicting loneliness.</li>
+    <li>Scores were taken once, while posts spanned a long period, so the study does not capture how loneliness and depression change over time.</li>
+    <li>Controlling for depression is a statistical step; the authors caution that a construct can be hard to interpret once a closely related one is removed, and effect sizes shrink.</li>
+    <li>These results describe groups of people. The page cannot tell anyone whether they, or someone else, is lonely or depressed.</li>
+  </ul>
+</section>
+<footer>
+  <p><cite>Head versus heart: social media reveals differential language of loneliness from depression</cite>. Tingting Liu, Lyle H. Ungar, Brenda Curtis, Garrick Sherman, Kenna Yadeta, Louis Tay, Johannes C. Eichstaedt and Sharath Chandra Guntuku. <em>npj Mental Health Research</em> 1, 16 (2022).</p>
+  <p>Data come from Table 1, Table 2 and Table 3 and the text. Counts of categories are derived by counting printed cells.</p>
+  <div class="links">
+    <a href="https://doi.org/10.1038/s44184-022-00014-7">Read the paper</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ__FM0Bhl9EiAC.pdf#page=3">Table 1 (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ__FM0Bhl9EiAC.pdf#page=5">Table 2 (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ__FM0Bhl9EiAC.pdf#page=7">Table 3 (PDF)</a>
+  </div>
+  <p><a href="/projects/1_mental_health/">More research on mental health and language →</a></p>
+</footer>
+</main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+<script>
+(() => {
+  // Table 2: [name, examples, side, [r,lo,hi] age+gender, [r,lo,hi] +depression]; null = blank (not significant)
+  const rows = [
+    ['Anxiety','fear, worry, afraid','r',[0.096,0.060,0.131],null],
+    ['Sadness','miss, lost, sad, sorry','r',[0.090,0.054,0.125],null],
+    ['Anger','hate, hell, stupid','r',[0.087,0.051,0.122],null],
+    ['Differentiation','but, not, if, or','r',[0.107,0.071,0.142],[0.061,0.025,0.097]],
+    ['Tentative','if, or, some, any, hope, may','r',[0.104,0.068,0.139],[0.055,0.019,0.090]],
+    ['Insight','know, think, feel, find, believe','r',[0.095,0.059,0.130],[0.061,0.026,0.097]],
+    ['Common adverbs','so, just, when','r',[0.103,0.068,0.138],[0.057,0.022,0.093]],
+    ['Negations','not, no, don’t, can’t','r',[0.103,0.067,0.138],null],
+    ['Auxiliary verbs','is, have, be, are, was','r',[0.093,0.057,0.128],[0.055,0.020,0.091]],
+    ['1st person singular','i, my, me, I’m, I’ve','r',[0.101,0.065,0.136],null],
+    ['Impersonal pronouns','this, it, that','r',[0.082,0.046,0.118],null],
+    ['Common verbs','is, have, be, are, was, will, get, do','r',[0.086,0.051,0.122],null],
+    ['Present focus','is, have, be, are, get','r',[0.075,0.039,0.110],null],
+    ['Death','dead, died, die, war','r',[0.075,0.039,0.110],null],
+    ['1st person plural','we, our, us, let’s','p',[-0.122,-0.157,-0.087],[-0.070,-0.106,-0.035]],
+    ['Affiliation','we, love, our, friends','p',[-0.113,-0.148,-0.078],[-0.079,-0.114,-0.043]],
+    ['Family','family, baby, mom','p',[-0.078,-0.113,-0.042],[-0.058,-0.094,-0.022]],
+    ['Friends','friends, friend, date','p',null,[-0.053,-0.088,-0.017]],
+    ['Positive emotion','love, good, happy','p',[-0.060,-0.095,-0.024],null],
+    ['Ingestion','sweat, eat, water','p',[-0.055,-0.091,-0.019],null]
+  ];
+  // Table 1: [label, [r,lo,hi]]
+  const rel = [
+    ['Loneliness and depression',[0.554,0.53,0.58]],
+    ['…controlling for age',[0.541,0.52,0.57]],
+    ['Loneliness and age',[-0.139,-0.17,-0.10]],
+    ['…controlling for depression',[0.004,-0.03,0.04]],
+    ['Depression and age',[-0.256,-0.29,-0.22]],
+    ['…controlling for loneliness',[-0.218,-0.25,-0.18]]
+  ];
+  const $ = id => document.getElementById(id);
+  const f = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+  const MAX = 0.15;
+  function draw() {
+    const dep = $('dep').checked, g = $('grp').value, i = dep ? 4 : 3;
+    const list = rows.filter(r => g === 'all' || r[2] === (g === 'risk' ? 'r' : 'p'));
+    let html = '<div class="row head" aria-hidden="true"><span>Word category</span><span><span>−0.15</span><span>0</span><span>+0.15</span></span><span style="text-align:right">r [95% CI]</span></div>';
+    let kept = 0, sig = 0, kr = 0, kp = 0;
+    for (const r of list) {
+      const d = r[i];
+      if (d) { sig++; if (r[2] === 'r') kr++; else kp++; }
+      html += '<div class="row' + (d ? '' : ' gone') + '"><span class="name">' + r[0] + '<small>' + r[1] + '</small></span><span class="track" aria-hidden="true">' +
+        (d ? '<span class="bar ' + (d[0] > 0 ? 'pos' : 'neg') + '" style="width:' + (50 * Math.abs(d[0]) / MAX) + '%"></span>' : '') + '</span><span class="val">' +
+        (d ? '<b>' + f(d[0], 3) + '</b><small>[' + f(d[1], 3) + ', ' + f(d[2], 3) + ']</small>' : '<span class="ns">not significant</span>') + '</span></div>';
+    }
+    $('chart').innerHTML = html;
+    const n = list.length;
+    let msg = dep
+      ? 'With depression controlled, ' + sig + ' of the ' + n + ' categories shown remain significant (derived count).'
+      : 'Without the depression control, ' + sig + ' of the ' + n + ' categories shown are significant (derived count).';
+    if (dep && g !== 'prot') msg += ' Negative-emotion words (anxiety, sadness, anger) and first-person singular pronouns drop out, while thinking-related categories such as insight and tentative language remain.';
+    if (dep && g !== 'risk') msg += ' Social categories (we, affiliation, family) remain, and friends is significant only in this column.';
+    if (!dep) msg += ' Turn on the switch to see what remains.';
+    $('insight').textContent = msg;
+  }
+  function drawRel() {
+    const lo = -0.3, hi = 0.6, p = v => 100 * (v - lo) / (hi - lo);
+    let html = '<div class="row head" aria-hidden="true"><span>Pair</span><span><span>−0.3</span><span>0</span><span>+0.6</span></span><span style="text-align:right">r [95% CI]</span></div>';
+    for (const [name, [r, a, b]] of rel)
+      html += '<div class="row"><span class="name">' + name + '</span><span class="track" style="--z:' + p(0) + '%" aria-hidden="true"><span class="ci" style="left:' + p(a) + '%;width:' + (p(b) - p(a)) + '%"></span><span class="dot" style="left:' + p(r) + '%"></span></span><span class="val"><b>' + f(r, 3) + '</b><small>[' + f(a, 2) + ', ' + f(b, 2) + ']</small></span></div>';
+    $('rel').innerHTML = html;
+  }
+  $('dep').addEventListener('change', draw);
+  $('grp').addEventListener('change', draw);
+  draw(); drawRel();
+  $('explore').hidden = false;
+})();
+</script>
+</body>
+</html>

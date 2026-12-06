@@ -4,7 +4,7 @@ title: Public health and communication
 importance: 3
 question: What do people ask scientists, and what do they tell each other?
 description: We study questions sent to scientists, comments submitted to regulators and conversations in online communities. Each source reaches a different public and captures a different kind of concern.
-studies: [medication, pandemic, vaccines]
+studies: [medication, reviews, pandemic, vaccines]
 followup: How could we combine a public question box with a representative survey to learn whose concerns never reach the scientists answering questions?
 ---
 

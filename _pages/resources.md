@@ -2,24 +2,24 @@
 layout: page
 permalink: /resources/
 title: resources
-description: Interactive research demos, datasets, code, and lexica from our research.
+description: Interactive papers, datasets, code, and lexica from our research.
 nav: true
 nav_order: 7
 ---
 
-## Interactive research papers
+## Interactive papers
 
-[Browse all interactive studies]({{ '/demos/' | relative_url }}) across mental health, public communication, culture, AI evaluation and multimedia. You can also [explore the research by area]({{ '/projects/' | relative_url }}) for related publications and open questions.
+[Browse all interactive papers]({{ '/demos/' | relative_url }}) across mental health, public communication, culture, AI evaluation and multimedia. You can also [explore the research by area]({{ '/projects/' | relative_url }}) for related publications and open questions.
 
 ## Datasets
 
 **Mental Health**
 
 - *Twitter estimates of county-level mental health during COVID-19* --- [US state-level dataset](https://raw.githubusercontent.com/chandrasg/chandrasg.github.io/master/files/twitter_covid_state_mentalhealth) · [County Dataset](https://github.com/chandrasg/covid19_mentalhealth_cnty) · [Paper](https://link.springer.com/article/10.1007/s11606-020-05988-8)
-- *Language of ADHD in adults on social media* --- [Dataset](https://raw.githubusercontent.com/chandrasg/chandrasg.github.io/master/files/twitter_adhd) · [Paper](https://wwbp.org/papers/Language_of_ADHD_in_Adults_on_Social_Media.pdf)
-- *What Twitter profile and posted images reveal about depression and anxiety* --- [Dataset](https://raw.githubusercontent.com/chandrasg/chandrasg.github.io/master/files/twitter_depression_images) · [Paper](http://wwbp.org/papers/guntuku2019twitter.pdf)
-- Loneliness Lexica --- [Link](https://github.com/chandrasg/lexica/blob/master/lonely_lex.csv) · [Paper](http://wwbp.org/papers/guntuku2019studying-loneliness.pdf)
-- Stress Lexica --- [Link](https://github.com/chandrasg/lexica/blob/master/stress_1grams_fbtw.csv) · [Paper](http://jeichstaedt.com/s/2019UnderstandingStress.pdf)
+- *Language of ADHD in adults on social media* --- [Dataset](https://raw.githubusercontent.com/chandrasg/chandrasg.github.io/master/files/twitter_adhd) · [Paper](https://doi.org/10.1177/1087054717738083)
+- *What Twitter profile and posted images reveal about depression and anxiety* --- [Dataset](https://raw.githubusercontent.com/chandrasg/chandrasg.github.io/master/files/twitter_depression_images) · [Paper]({{ '/bibliography/76_hrfUAAAAJ_rO6llkc54NcC/' | relative_url }})
+- Loneliness Lexica --- [Link](https://github.com/chandrasg/lexica/blob/master/lonely_lex.csv) · [Paper]({{ '/bibliography/76_hrfUAAAAJ_cFHS6HbyZ2cC/' | relative_url }})
+- Stress Lexica --- [Link](https://github.com/chandrasg/lexica/blob/master/stress_1grams_fbtw.csv) · [Paper]({{ '/bibliography/76_hrfUAAAAJ_RYcK_YlVTxYC/' | relative_url }})
 
 **Personality**
 

@@ -376,3 +376,6 @@
 {% if site.newsletter.enabled %}
   <script defer src="{{ '/assets/js/newsletter.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
+
+<!-- Email links are assembled in the browser (see _includes/email.liquid) -->
+<script defer src="{{ '/assets/js/contact.js' | relative_url | bust_file_cache }}"></script>
