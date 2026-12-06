@@ -81,6 +81,8 @@ layout: default
       {%- if page.entry.code -%}
         <a href="{{ page.entry.code }}" class="pub-btn" target="_blank" rel="noopener noreferrer">Code</a>
       {%- endif -%}
+      {%- assign detail_key = page.entry.key | replace: ':', '_' -%}
+      {% include interactive_link.liquid key=detail_key %}
       <a href="{{ '/publications/' | relative_url }}" class="pub-btn">&larr; All Publications</a>
     </div>
 

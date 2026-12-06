@@ -1,0 +1,18 @@
+{% assign study = site.data.interactive_papers[include.handle] %}
+<section class="study-entry">
+  <p class="research-credit">{{ study.credit | escape }}</p>
+  <h2><a href="{{ study.url | relative_url }}">{{ study.question | escape }}</a></h2>
+  <p>{{ study.finding | escape }}</p>
+  <div class="research-links">
+    <a href="{{ study.url | relative_url }}">{{ study.action | escape }} →</a>
+    <a href="{{ study.paper }}" aria-label="{{ study.source_label | default: 'Read the paper' }} · {{ study.name | escape }}">{{ study.source_label | default: 'Read the paper' }}</a>
+    {% if include.show_area %}
+      {% for area in site.projects %}
+        {% if area.studies contains include.handle %}
+          <a href="{{ area.url | relative_url }}">{{ area.title | escape }}</a>
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>

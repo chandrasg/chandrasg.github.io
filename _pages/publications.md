@@ -2,10 +2,12 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Auto-updated from Google Scholar. Classified into research themes automatically.
+description: Updated from Google Scholar. Includes published articles, preprints and forthcoming work.
 nav: true
 nav_order: 1
 ---
+
+[Explore interactive papers](/demos/) · [Browse research areas](/projects/)
 
 <div class="pub-filters" role="group" aria-label="Filter publications by research theme">
   <button class="active" aria-pressed="true" onclick="showPubs('all', this)">All</button>

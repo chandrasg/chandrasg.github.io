@@ -1,0 +1,129 @@
+/* Shared by the research index, area pages and interactive paper index. */
+.post:has(.research-guide) .post-description {
+  font-size: 1.08rem;
+  max-width: 78ch;
+  line-height: 1.55;
+  margin: .7rem 0 1rem;
+}
+.post .research-guide {
+  --study-ink: #172d38;
+  --study-green: #006761;
+  --study-muted: #466067;
+  --study-ground: #f1f6f4;
+  --study-rule: #cedad7;
+  --study-track: #d6e3df;
+  color: var(--study-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 400;
+
+  a {
+    color: var(--study-green);
+    font-weight: 550;
+    text-underline-offset: .2em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    &:hover { text-decoration-thickness: 2px; }
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  }
+  h2:not(.card-title):not(.bibliography), h3 {
+    color: var(--study-ink);
+    border: none;
+    padding: 0;
+    margin: 0 0 .6rem;
+    font: 400 1.7rem/1.18 Georgia, serif;
+    letter-spacing: -.018em;
+    text-wrap: balance;
+    a {
+      font-weight: 400;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+  p { margin: 0 0 .9rem; color: var(--study-ink); }
+  .research-credit {
+    font-size: .79rem;
+    font-weight: 600;
+    color: var(--study-muted);
+    letter-spacing: .035em;
+    margin: 0 0 .6rem;
+  }
+  .research-links, .area-studies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.35rem;
+    font-size: .95rem;
+  }
+  .research-nav { padding-bottom: 1.35rem; }
+  .research-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.2rem;
+    align-items: center;
+    padding: clamp(1.1rem, 3.3vw, 2rem);
+    background: var(--study-ground);
+    border-top: 3px solid var(--study-green);
+    h2:not(.card-title):not(.bibliography) { font-size: clamp(1.65rem, 3vw, 2rem); }
+    figure { margin: 0; }
+    figcaption { color: var(--study-ink); font-weight: 650; font-size: 1rem; line-height: 1.35; text-align: left; }
+    figure p { font-size: .85rem; margin: .85rem 0 0; color: var(--study-muted); }
+  }
+  .research-stat {
+    display: flex;
+    justify-content: space-between;
+    gap: .45rem;
+    margin: .8rem 0 .2rem;
+    font-size: .915rem;
+    color: var(--study-ink);
+    strong { font-variant-numeric: tabular-nums; color: var(--study-ink); }
+  }
+  .research-track {
+    background: var(--study-track);
+    div { height: .75rem; background: var(--study-green); }
+  }
+  #areas { margin: 2.1rem 0 .9rem; scroll-margin-top: 6rem; }
+  .research-areas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+  .research-area {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--study-rule);
+    padding: 1.2rem 0 1.45rem;
+    h3 { font-size: 1.42rem; }
+    p { margin-bottom: .65rem; }
+  }
+  .area-studies { margin-top: auto; font-size: .925rem; }
+  .study-entry, .research-reading { border-top: 1px solid var(--study-rule); padding: 1.45rem 0; }
+  .study-entry p, .research-reading li { max-width: 82ch; }
+  .study-entry h2 { max-width: 48ch; }
+  .research-reading {
+    ul { margin: 0; padding-left: 1.2rem; }
+    li { padding: .42rem 0 .42rem .2rem; }
+    li::marker { color: var(--study-green); }
+  }
+  .research-question {
+    padding: 1.35rem 1.5rem;
+    background: var(--study-ground);
+    margin: .45rem 0 1rem;
+    p { max-width: 76ch; }
+    h2:not(.card-title):not(.bibliography) { font-size: 1.4rem; }
+  }
+}
+html[data-theme="dark"] .post .research-guide {
+  --study-ink: #f0f3f4;
+  --study-green: #82d8ca;
+  --study-ground: #233434;
+  --study-muted: #c0d4d2;
+  --study-rule: #476361;
+  --study-track: #41615c;
+}
+#interested-in-joining { scroll-margin-top: 6rem; }
+@media (max-width: 735px) {
+  .post .research-guide {
+    .research-feature, .research-areas { grid-template-columns: 1fr; }
+    .research-feature { gap: 1.45rem; }
+    .research-nav { gap: .6rem 1.1rem; }
+    .research-links a, .area-studies a { padding: .15rem 0; }
+    .research-stat { font-size: .85rem; }
+    .research-question { padding: 1.1rem; }
+  }
+}

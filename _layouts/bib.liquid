@@ -139,6 +139,7 @@
     {%- endif -%}
     {%- assign _detail_key = entry.key | replace: ':', '_' -%}
     <a href="{{ '/bibliography/' | append: _detail_key | append: '/' | relative_url }}" class="pub-btn">Details</a>
+    {% include interactive_link.liquid key=_detail_key %}
   </div>
 
   {%- comment -%} Hidden bibtex block — toggled by common.js via .bibtex class {%- endcomment -%}

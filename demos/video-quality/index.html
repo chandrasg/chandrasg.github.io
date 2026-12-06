@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture quality and enjoyment · Interactive research</title>
+<meta name="description" content="Compare perceived video quality and enjoyment across 12 film excerpts rated by 114 viewers. Explore Table 1 of Scott et al., ACM Multimedia 2015.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/video-quality/">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/video-quality/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Do we enjoy the clips that look best?">
+<meta property="og:description" content="Compare 12 film excerpts on two dimensions of the viewing experience.">
+<style>
+:root{--paper:#faf9f5;--ink:#172d38;--accent:#006761;--rust:#a44820;--rule:#c7d1cd;--soft:#e4f0ec;--muted:#49616a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.02rem/1.55 system-ui,-apple-system,sans-serif}
+main,nav{width:min(100% - 40px,980px);margin:auto}
+nav, .tools, .legend{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--rule);padding:20px 0;font-size:.91rem}
+a{color:var(--accent);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;z-index:2}
+header{padding:clamp(24px,4vw,44px) 0 26px}
+h1,h2{font:normal clamp(2.2rem,5.25vw,3.75rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:10px 0 15px;text-wrap:balance}
+h2{font-size:1.85rem;letter-spacing:-.02em}
+p,figure{margin:0}
+.kicker{font-size:.78rem;letter-spacing:.11em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.lead{font-size:1.12rem;max-width:74ch}
+figure,section,footer{border-top:1px solid var(--rule);padding:23px 0}
+.legend,.tools{font-size:.93rem;font-weight:650}
+.legend{gap:20px}
+.key,.point{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.key{margin-right:.45em}
+.enjoy{background:var(--rust);border-radius:0;transform:rotate(45deg);width:10px;height:10px}
+select{font:inherit;border:1px solid #789394;background:#fff;color:var(--ink);padding:10px 6px;border-radius:4px;margin-left:.4rem}
+#detail{background:var(--soft);border-left:3px solid var(--accent);margin:20px 0 12px;padding:13px 16px;font-variant-numeric:tabular-nums}
+#detail span{display:block;font-size:.95rem}
+.axis,.clip{display:grid;grid-template-columns:13rem minmax(0,1fr) 4rem 4rem;gap:14px;align-items:center;text-align:right;padding:0 11px}
+.axis{font-size:.77rem;color:var(--muted);font-weight:600}
+.axis>span:first-child,.name{text-align:left}
+.ticks{display:flex;justify-content:space-between}
+.clip{background:none;font:inherit;font-size:.91rem;position:relative;min-height:45px;width:100%;border:0;border-bottom:1px solid var(--rule);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.clip:hover{background:#edf1ee}
+.clip[aria-pressed=true]{background:var(--soft);font-weight:700;box-shadow:inset 3px 0 var(--accent)}
+.track{position:relative;align-self:stretch;background:linear-gradient(to right,transparent calc(50% - .5px),#839896 calc(50% - .5px),#839896 calc(50% + .5px),transparent calc(50% + .5px))}
+.track:before{content:"";position:absolute;top:50%;height:2px;left:var(--start);width:var(--span);background:#758985}
+.point{position:absolute;top:50%;margin:-6px 0 0 -6px}
+.point.enjoy{margin:-5px 0 0 -5px}
+.q{color:var(--accent)}.e{color:var(--rust)}
+figcaption,footer{font-size:.91rem;color:var(--muted)}
+figcaption{padding-top:16px;max-width:89ch}
+section{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+footer{padding-bottom:45px}
+footer p+p{margin-top:12px}
+@media(max-width:740px){
+ .axis,.clip{grid-template-columns:minmax(0,1fr) 3.5rem 3.5rem;gap:2px;padding:6px 8px}
+ .track,.ticks{grid-row:2;grid-column:1/-1;margin:0 6px;height:21px}
+ .axis{padding-bottom:0}.axis .ticks{margin:3px 0 0}.tools{gap:12px}.legend{gap:14px}
+ .clip{font-size:.86rem}.lead{font-size:1rem}section{display:block}section div+div{margin-top:28px}
+ .tools,.legend,nav{font-size:.85rem}#detail{margin-top:14px;padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+<p class="kicker">ACM Multimedia 2015 · Table 1</p>
+<h1>Do we enjoy the clips that look best?</h1>
+<p class="lead">We asked 114 viewers to rate both the picture quality of a film excerpt and how much they enjoyed it. The clip with the highest estimated quality came from <em>Forrest Gump</em>. The most enjoyable one came from <em>Dead Poets Society</em>.</p>
+</header>
+<figure aria-label="Estimated quality and enjoyment by film excerpt">
+<div class="tools">
+<div class="legend"><span class="q"><i class="key"></i>Perceived quality</span><span class="e"><i class="key enjoy"></i>Enjoyment</span></div>
+<label>Order by <select id="order"><option value="gap">Largest gap</option><option value="q">Highest quality</option><option value="e">Highest enjoyment</option><option value="film">Film title</option></select></label>
+</div>
+<div id="detail" aria-live="polite" aria-atomic="true"></div>
+<div class="axis" aria-hidden="true"><span>Select an excerpt</span><span class="ticks"><span>−0.8</span><span>−0.4</span><span>0</span><span>+0.4</span><span>+0.8</span></span><span class="q">Quality</span><span class="e">Enjoy.</span></div>
+<div id="rows"></div>
+<noscript>For Trainspotting, estimated quality was close to average (−0.013) while enjoyment was well below average (−0.621). The paper lists all twelve excerpts in Table 1.</noscript>
+<figcaption>Zero marks the study average for each measure. A score of +0.4 means 0.4 standard deviations above that average. The line connects the two estimates for one excerpt. The size of the gap is descriptive and does not test statistical significance.</figcaption>
+</figure>
+<section>
+<div><h2>Why ask twice?</h2><p>The study collected 1,232 ratings from university students. The researchers varied frame rate, frame size and bit rate. Table 1 gives estimated marginal means for each excerpt, accounting for playback settings and viewers’ personality and cultural measures. The two ratings were standardized separately.</p></div>
+<div><h2>Try comparing two scenes</h2><p>Order by film title and find both <em>Dead Poets Society</em> excerpts. One falls below average on both measures and one rises above. What would you miss if you gave a whole film one score? How could you separate a scene’s emotional pull from its technical quality in a follow-up study?</p></div>
+</section>
+<footer><p>Michael James Scott, Sharath Chandra Guntuku, Yang Huan, Weisi Lin and Gheorghita Ghinea. <a href="https://doi.org/10.1145/2733373.2806254">Modelling Human Factors in Perceptual Multimedia Quality: On the Role of Personality and Culture</a>. ACM Multimedia, 2015, pp. 481–490. All 24 estimates come from Table 1.</p>
+<p><a href="/projects/6_multimedia/">More research on multimedia and perception →</a></p></footer>
+</main>
+<script>
+const clips=[
+  ['A Fish Called Wanda',-.300,-.004],['American History X',-.121,-.560],
+  ['Child’s Play II',-.430,-.181],['Copycat',-.022,-.443],
+  ['Dead Poets Society 1',-.105,-.437],['Dead Poets Society 2',.365,.782],
+  ['Forrest Gump',.448,.747],['Se7en 1',.073,.402],['Se7en 3',-.229,-.312],
+  ['There’s Something About Mary',.220,.484],['The Professional',.131,.330],['Trainspotting',-.013,-.621]
+];
+const rows=document.getElementById('rows'), order=document.getElementById('order');
+const fmt=x=>(x<0?'−':'+')+Math.abs(x).toFixed(3);
+const pos=x=>100*(x+.8)/1.6;
+let active=clips[11];
+function choose(clip){
+ active=clip;
+ for(const button of rows.children)button.setAttribute('aria-pressed',String(button.dataset.film===active[0]));
+ const [film,q,e]=active;
+ const describe=v=>Math.abs(v)<.05?'near average':(v>0?'above average':'below average');
+ document.getElementById('detail').innerHTML='<strong>'+film+'</strong><span>Perceived quality was '+describe(q)+' ('+fmt(q)+'). Enjoyment was '+describe(e)+' ('+fmt(e)+'). Both estimates are in standard deviations.</span>';
+}
+function draw(){
+ const by={gap:(a,b)=>Math.abs(b[1]-b[2])-Math.abs(a[1]-a[2]),q:(a,b)=>b[1]-a[1],e:(a,b)=>b[2]-a[2],film:(a,b)=>a[0].localeCompare(b[0])};
+ rows.replaceChildren();
+ for(const clip of [...clips].sort(by[order.value])){
+  const [film,q,e]=clip;
+  const b=document.createElement('button');
+  b.className='clip'; b.type='button'; b.dataset.film=film;
+  b.setAttribute('aria-label',film+', quality '+fmt(q)+', enjoyment '+fmt(e));
+  b.innerHTML='<span class="name">'+film+'</span><span class="track" aria-hidden="true" style="--start:'+pos(Math.min(q,e))+'%;--span:'+Math.abs(pos(q)-pos(e))+'%"><i class="point" style="left:'+pos(q)+'%"></i><i class="point enjoy" style="left:'+pos(e)+'%"></i></span><span class="q">'+fmt(q)+'</span><span class="e">'+fmt(e)+'</span>';
+  b.addEventListener('click',()=>choose(clip)); rows.append(b);
+ }
+ choose(active);
+}
+order.addEventListener('change',draw);
+draw();
+</script>
+</body>
+</html>

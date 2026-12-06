@@ -9,11 +9,7 @@ nav_order: 7
 
 ## Interactive research papers
 
-- [Dear Pandemic]({{ '/demos/dear-pandemic/' | relative_url }}) — explore how an audience's public-health questions changed over time.
-- [Pediatric vaccine narratives]({{ '/demos/vaccine-narratives/' | relative_url }}) — explore what commenters argued, why, and how they made their case.
-- [Depression, language, and race]({{ '/demos/depression-language-race/' | relative_url }}) — explore language markers and the importance of evaluating mental-health AI across communities.
-
-[Browse the interactive papers →]({{ '/demos/' | relative_url }})
+[Browse all interactive studies]({{ '/demos/' | relative_url }}) across mental health, public communication, culture, AI evaluation and multimedia. You can also [explore the research by area]({{ '/projects/' | relative_url }}) for related publications and open questions.
 
 ## Datasets
 

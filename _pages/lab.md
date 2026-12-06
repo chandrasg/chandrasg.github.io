@@ -13,7 +13,7 @@ nav_order: 4
 
 The **[Computational Social Listening Lab](https://csl-lab-upenn.github.io/)** develops machine learning and NLP methods to measure health behaviors, disparities, and outcomes across cultures and communities. We use large-scale digital data -- social media, electronic health records, online reviews, and smartphone interactions -- to uncover insights that improve health outcomes and reduce health disparities.
 
-Visit our **[lab website](https://csl-lab-upenn.github.io/)** for the latest on our research, tools, and projects.
+[Explore our research questions](/projects/) · [Meet the team](#current-members) · [Interested in joining?](#interested-in-joining)
 
 ---
 
@@ -37,6 +37,10 @@ Visit our **[lab website](https://csl-lab-upenn.github.io/)** for the latest on 
 
 ### Interested in joining?
 
-We are always looking for motivated students and researchers interested in applications of NLP and machine learning to health -- including global mental health, vaccine acceptance, health disparities, and culturally-aware AI. If you are interested, send an email with your CV to sharathg at cis dot upenn dot edu.
+One way to get to know the lab is to pick a [research area](/projects/), explore a study and think about the open question at the end of the page. The [lab team directory](https://csl-lab-upenn.github.io/team/) includes member profiles and alumni placements.
 
-See our **[lab website](https://csl-lab-upenn.github.io/)** for more about our alumni and their placements.
+**Current Penn students** interested in research assistant roles can email their CV and academic transcript to [sharathg@cis.upenn.edu](mailto:sharathg@cis.upenn.edu). See the [lab’s current opportunities](https://csl-lab-upenn.github.io/team/) for details.
+
+**Prospective PhD students** can find application requirements and dates in [Penn Engineering’s doctoral admissions guide](https://gradadm.engineering.upenn.edu/how-to-apply/).
+
+**Other research inquiries** are welcome at [sharathg@cis.upenn.edu](mailto:sharathg@cis.upenn.edu). If you’re interested in joining, please include your CV. You’re welcome to mention a paper or a question you’d like to pursue.

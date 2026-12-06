@@ -1,0 +1,24 @@
+---
+layout: page
+---
+<div class="research-guide">
+  <nav class="research-links research-nav" aria-label="Research navigation">
+    <a href="{{ '/projects/' | relative_url }}">← All research areas</a>
+    <a href="{{ '/demos/' | relative_url }}">Interactive papers</a>
+  </nav>
+  {% for handle in page.studies %}
+    {% include interactive_paper.liquid handle=handle %}
+  {% endfor %}
+  <section class="research-reading">
+    <h2>Related studies</h2>
+    {{ content }}
+  </section>
+  <aside class="research-question">
+    <h2>An open question</h2>
+    <p>{{ page.followup | escape }}</p>
+    <div class="research-links">
+      <a href="{{ '/lab/#interested-in-joining' | relative_url }}">Join the lab →</a>
+      <a href="{{ '/publications/' | relative_url }}">All publications</a>
+    </div>
+  </aside>
+</div>
