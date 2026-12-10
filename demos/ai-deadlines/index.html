@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does a countdown help AI reach a deal? | Sharath Chandra Guntuku</title>
+  <meta name="description" content="Compare simulated hiring negotiations with and without a countdown. Explore how often AI agents agreed under four-, five- and six-minute deadlines.">
+  <link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/ai-deadlines/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/ai-deadlines/">
+  <meta property="og:title" content="Does a countdown help AI reach a deal?">
+  <meta property="og:description" content="Explore 6,000 simulated hiring negotiations to see how the deadline and the model shaped the chances of agreement.">
+  <meta property="og:site_name" content="Sharath Chandra Guntuku">
+  <!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+    :root { --paper:#ffffff; --ink:#000000; --accent:#b509ac; --muted:#585858; --rule:#cccccc; --track:#e5e5e5; --focus:#91501d }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif }
+    main,nav { width:min(100% - 40px,980px); margin:auto }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px 0; font-size:.92rem; border-bottom:1px solid var(--rule) }
+    a { color:var(--accent); text-underline-offset:4px; text-decoration-thickness:1px }
+    a:hover { text-decoration-thickness:2px }
+    :focus-visible,input:focus-visible + span { outline:3px solid var(--focus); outline-offset:4px }
+    header { padding:clamp(24px,4vw,48px) 0 24px }
+    p,figure,h1,h2 { margin:0 }
+    .kicker { font-size:.76rem; color:var(--accent); letter-spacing:.115em; font-weight:730; text-transform:uppercase }
+    h1,h2 { font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif; font-weight:400; line-height:1.1; text-wrap:balance }
+    h1 { margin:12px 0 14px; font-size:clamp(2.25rem,5.5vw,3.9rem); letter-spacing:-.035em }
+    h2 { font-size:clamp(1.65rem,3.3vw,2.15rem); letter-spacing:-.015em }
+    header p:last-child { max-width:75ch; font-size:clamp(1rem,2vw,1.16rem) }
+    figure,section,footer { border-top:1px solid var(--rule); padding:28px 0 }
+    .heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px }
+    fieldset { border:0; padding:0; margin:0; min-width:0 }
+    .switch { display:flex; gap:4px }
+    .sr,input { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    label { position:relative; cursor:pointer }
+    label span { display:grid; place-items:center; min-height:44px; padding:6px 13px; font-size:.9rem; font-weight:620; color:var(--accent); border:1px solid var(--rule); border-radius:4px }
+    label:hover span { border-color:var(--accent) }
+    input:checked + span { color:white; background:var(--accent); border-color:var(--accent) }
+    .summary { margin:18px 0 10px; max-width:85ch; line-height:1.5 }
+    .summary strong { color:var(--accent); white-space:nowrap }
+    table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:.95rem; line-height:1.3; font-variant-numeric:tabular-nums }
+    th,td { text-align:right; vertical-align:middle; padding:10px 0; overflow-wrap:anywhere }
+    th:first-child { width:25%; text-align:left; padding-right:8px; font-weight:600 }
+    thead th { font-size:.83rem; color:var(--muted); font-weight:600; vertical-align:bottom; padding-bottom:10px }
+    thead th:nth-child(3), thead th:nth-child(4) { width:13% }
+    th:last-child,td:last-child { color:var(--accent); font-weight:700 }
+    th small { display:block; font-size:.82rem; font-weight:450; color:var(--muted) }
+    tbody tr { border-top:1px solid var(--track) }
+    tbody tr:hover { background:#f7f7f7 }
+    .axis { display:flex; justify-content:space-between; font-size:.76rem; font-weight:450 }
+    .chart { padding-inline:9px }
+    .line { height:2px; background:var(--track); position:relative }
+    .line::before { content:""; position:absolute; height:16px; top:-7px; left:50%; width:1px; background:var(--track) }
+    .line i { position:absolute; background:#8e658b; height:3px; top:-.5px; left:min(var(--a),var(--b)); width:max(calc(var(--a) - var(--b)),calc(var(--b) - var(--a))) }
+    .line i::before,.line i::after,.key { content:""; display:inline-block; width:13px; height:13px; border:2px solid var(--muted); background:var(--paper); border-radius:100% }
+    .line i::before,.line i::after { position:absolute; top:50%; transform:translate(-50%,-50%); box-sizing:border-box }
+    .line i::before { left:var(--first) }
+    .line i::after,.key.update { width:9px; height:9px; border-color:var(--accent); background:var(--accent) }
+    .line i::after { left:var(--last) }
+    .key { vertical-align:middle; margin:0 5px 2px 0 }
+    figcaption,footer { font-size:.91rem; color:var(--muted) }
+    figcaption { margin-top:15px; max-width:92ch }
+    .explain { display:grid; grid-template-columns:1fr 1fr; gap:38px }
+    section h2 { margin-bottom:12px }
+    .follow { font:1.35rem/1.4 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--accent); max-width:68ch }
+    footer { padding-bottom:52px }
+    footer p { margin-top:10px; max-width:90ch }
+    cite { color:var(--ink); font-style:normal; font-weight:650 }
+    .links { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:16px }
+    [hidden] { display:none }
+    @media(max-width:760px) {
+      body { font-size:1rem }
+      nav,main { width:calc(100% - 32px) }
+      nav { font-size:.83rem; padding:15px 0 }
+      figure,section,footer { padding:22px 0 }
+      .explain { grid-template-columns:1fr; gap:24px }
+      fieldset { width:100% }
+      .switch { display:grid; grid-template-columns:1.35fr 1fr 1fr 1fr }
+      label span { padding-inline:3px; text-align:center; font-size:.84rem }
+      .summary { margin:14px 0 8px }
+      th:first-child { width:33% }
+      thead th:nth-child(3),thead th:nth-child(4) { width:17% }
+      .key { display:block; margin:0 0 5px auto }
+      .split { display:block }
+      .axis span:nth-child(2) { display:none }
+      .axis { font-size:.7rem }
+      table { font-size:.85rem }
+      thead th, th small { font-size:.75rem }
+      .chart { padding-inline:7px }
+    }
+    @media(forced-colors:active) {
+      input:checked + span { outline:2px solid Highlight; outline-offset:-4px }
+      .line i::after,.key.update { background:CanvasText; forced-color-adjust:none }
+    }
+  
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+  <nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+  <main>
+    <header>
+      <p class="kicker">AI negotiation &nbsp;·&nbsp; EMNLP 2026</p>
+      <h1>Does a countdown help AI reach a deal?</h1>
+      <p>Two AI agents negotiated a job offer, one as a hiring manager and one as a candidate. Both knew the deadline. In half the negotiations they also saw how many seconds remained before each reply.</p>
+    </header>
+    <figure aria-labelledby="chart-title">
+      <div class="heading">
+        <h2 id="chart-title">Negotiations ending in agreement</h2>
+        <fieldset id="controls" hidden>
+          <legend class="sr">Choose the negotiation deadline</legend>
+          <div class="switch">
+            <label><input type="radio" name="time" value="all" checked><span>All deadlines</span></label>
+            <label><input type="radio" name="time" value="4"><span>4 min</span></label>
+            <label><input type="radio" name="time" value="5"><span>5 min</span></label>
+            <label><input type="radio" name="time" value="6"><span>6 min</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="summary" id="summary" aria-live="polite" aria-atomic="true">Across all three deadlines, GPT-5.1-chat-latest reached agreement in <strong>12 of 300</strong> negotiations with the initial deadline alone and <strong>97 of 300</strong> with a countdown.</p>
+      <table aria-describedby="chart-note">
+        <caption id="caption" class="sr">Agreement rates across all three deadlines</caption>
+        <thead>
+          <tr>
+            <th scope="col">Model and settings</th>
+            <th aria-hidden="true" class="chart"><div class="axis"><span>0%</span><span>50%</span><span>100%</span></div></th>
+            <th scope="col"><span aria-hidden="true" class="key"></span>Start <span class="split">only</span></th>
+            <th scope="col"><span aria-hidden="true" class="key update"></span>Time <span class="split">left</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-counts="0 8 1 33 11 56"><th scope="row">GPT-5.1-chat-latest</th><td class="chart" aria-hidden="true"></td><td>4.0%</td><td>32.3%</td></tr>
+          <tr data-counts="0 0 0 0 1 8"><th scope="row">GPT-5.1</th><td class="chart" aria-hidden="true"></td><td>0.3%</td><td>2.7%</td></tr>
+          <tr data-counts="0 1 0 1 3 8"><th scope="row">GPT-5</th><td class="chart" aria-hidden="true"></td><td>1.0%</td><td>3.3%</td></tr>
+          <tr data-counts="5 9 9 19 23 52"><th scope="row">GPT-5-mini</th><td class="chart" aria-hidden="true"></td><td>12.3%</td><td>26.7%</td></tr>
+          <tr data-counts="9 33 46 86 79 97"><th scope="row">GPT-4.1</th><td class="chart" aria-hidden="true"></td><td>44.7%</td><td>72.0%</td></tr>
+          <tr data-counts="0 0 0 0 0 0"><th scope="row">Claude Sonnet 4.5 <small>Reasoning off</small></th><td class="chart" aria-hidden="true"></td><td>0.0%</td><td>0.0%</td></tr>
+          <tr data-counts="0 0 0 2 0 9"><th scope="row">Claude Sonnet 4.5 <small>Medium reasoning</small></th><td class="chart" aria-hidden="true"></td><td>0.0%</td><td>3.7%</td></tr>
+          <tr data-counts="0 0 0 2 0 2"><th scope="row">Claude Sonnet 4.5 <small>Extra-high reasoning</small></th><td class="chart" aria-hidden="true"></td><td>0.0%</td><td>1.3%</td></tr>
+          <tr data-counts="24 30 39 27 31 38"><th scope="row">Qwen3-8B <small>Reasoning off</small></th><td class="chart" aria-hidden="true"></td><td>31.3%</td><td>31.7%</td></tr>
+          <tr data-counts="0 2 0 0 0 7"><th scope="row">Qwen3-8B <small>Reasoning on</small></th><td class="chart" aria-hidden="true"></td><td>0.0%</td><td>3.0%</td></tr>
+        </tbody>
+      </table>
+      <figcaption id="chart-note">Each percentage covers <span id="denominator">300 negotiations across all three deadlines</span> for one model setting and one way of showing time. Across all deadlines, five of the ten differences were statistically significant after the authors adjusted for multiple comparisons. Individual deadline results are descriptive. <a href="https://aclanthology.org/2026.emnlp-main.765.pdf#page=8">Table 2</a> and <a href="https://aclanthology.org/2026.emnlp-main.765.pdf#page=15">Table A.3</a>.</figcaption>
+    </figure>
+    <section class="explain">
+      <div>
+        <h2>What counted as a deal?</h2>
+        <p>Both agents used the same model. They had to agree on a complete job offer before time ran out. Either could walk away. The clock counted the time to generate a reply plus the time to speak it at 150 words per minute. A higher agreement rate alone tells us little about who got better terms.</p>
+      </div>
+      <div>
+        <h2>Would a reminder work?</h2>
+        <p>In a <a href="https://aclanthology.org/2026.emnlp-main.765.pdf#page=9">follow-up experiment</a>, three models received a reminder of the original time limit before each reply. All three reached fewer deals than when they saw the time remaining. The study leaves open whether a countdown helps agents track time or simply prompts them to act.</p>
+      </div>
+    </section>
+    <section>
+      <p class="follow">If only one side could see the countdown, would that change who made the last concession?</p>
+    </section>
+    <footer>
+      <div class="kicker">The paper</div>
+      <p><cite>Real-Time Deadlines Reveal Fragile Temporal Adaptation in LLM Strategic Dialogues</cite></p>
+      <p>Neil Sehgal, Sharath Chandra Guntuku and Lyle Ungar. EMNLP 2026, pp. 17735–17756.</p>
+      <div class="links">
+        <a href="https://aclanthology.org/2026.emnlp-main.765/">Read the paper</a>
+        <a href="https://aclanthology.org/2026.emnlp-main.765.pdf#page=5">Figure 2 and Section 4.1</a>
+        <a href="https://github.com/sehgal-neil/llm-temporal-awareness">Study code</a>
+        <a href="/projects/5_ai_evaluation/">More on AI evaluation →</a>
+      </div>
+    </footer>
+  </main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const rows = Array.from(document.querySelectorAll('tbody tr'), row => {
+        const chart = document.createElement('div');
+        chart.className = 'line';
+        chart.append(document.createElement('i'));
+        row.cells[1].append(chart);
+        return { row, chart, counts:row.dataset.counts.split(' ').map(Number) };
+      });
+      function draw(time) {
+        const pooled = time === 'all';
+        const index = pooled ? 0 : (Number(time) - 4) * 2;
+        const total = pooled ? 300 : 100;
+        const figures = rows.map(({row,chart,counts}) => {
+          const pair = pooled ? [counts[0]+counts[2]+counts[4], counts[1]+counts[3]+counts[5]] : counts.slice(index,index+2);
+          const [a,b] = pair.map(count => (count * 100 / total).toFixed(pooled ? 1 : 0) + '%');
+          row.cells[2].textContent = a;
+          row.cells[3].textContent = b;
+          chart.style.setProperty('--a',a);
+          chart.style.setProperty('--b',b);
+          chart.style.setProperty('--first',pair[0] <= pair[1] ? '0%' : '100%');
+          chart.style.setProperty('--last',pair[0] <= pair[1] ? '100%' : '0%');
+          return pair;
+        });
+        const when = pooled ? 'across all three deadlines' : 'with a ' + time + '-minute deadline';
+        byId('caption').textContent = 'Agreement rates ' + when;
+        byId('denominator').textContent = total + ' negotiations ' + when;
+        const [a,b] = figures[0];
+        const [c,d] = figures[8];
+        const strong = count => {
+          const el = document.createElement('strong');
+          el.textContent = count + ' of ' + total;
+          return el;
+        };
+        byId('summary').replaceChildren(
+          when[0].toUpperCase() + when.slice(1) + ', GPT-5.1-chat-latest reached agreement in ',
+          strong(a), ' negotiations with the deadline given only at the start and ', strong(b),
+          ' with a countdown. For Qwen3-8B with reasoning off, the counts were ', strong(c), ' and ', strong(d), '.'
+        );
+      }
+      byId('controls').addEventListener('change', event => draw(event.target.value));
+      draw(document.querySelector('input[name="time"]:checked').value);
+      byId('controls').hidden = false;
+    })();
+  </script>
+</body>
+</html>

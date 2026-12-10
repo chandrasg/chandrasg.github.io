@@ -1,0 +1,13 @@
+SOURCE ATTRIBUTION AND LICENSING
+
+Research and public data: Sunny Rai, Elizabeth C. Stade, Salvatore Giorgi, Ashley Francisco, Lyle H. Ungar, Brenda Curtis and Sharath C. Guntuku. Key language markers of depression on social media depend on race. PNAS 121(14), e2319837121 (2024).
+Article: https://doi.org/10.1073/pnas.2319837121
+Original public data: https://osf.io/hkep7/
+
+The OSF project assigns Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). The interactive marker explorer displays selected group means and topic labels/keywords from its three public aggregate CSVs. Values are unchanged; selection, presentation, and interactive visualizations are new. The model view presents numerical facts from the paper's Table 1. No endorsement by OSF is implied.
+
+The PNAS article and supplement state CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). They are linked for reading, not bundled. Original article text, figure artwork, PDF images and watermarks are not included. The webpage's explanatory wording and visualizations are newly written.
+
+LIWC-2022 and the original pretrained topic models have their own terms. This webpage contains neither LIWC dictionaries nor trained topic models. No participant posts or generated examples are included.
+
+No additional software license is granted by this publication; the author retains the choice of whether to license the newly written code. Source-data licenses do not automatically license new code.
