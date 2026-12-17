@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is an interesting life a happy one? · Sharath Chandra Guntuku</title>
+<meta name="description" content="Explore how five personality traits relate to psychological richness, meaning and happiness in a survey of US Facebook users.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/good-life/">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/good-life/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is an interesting life a happy one?">
+<meta property="og:description" content="Compare five personality traits across three ways of measuring a good life. Explore survey results from Bonner and colleagues in PLOS ONE.">
+<meta property="og:site_name" content="Sharath Chandra Guntuku">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+:root{--paper:#ffffff;--ink:#000000;--teal:#b509ac;--muted:#585858;--rust:#99451e;--rule:#cccccc;--shade:#efefef}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+nav,main{width:min(980px,100% - 40px);margin:auto}
+nav,.tool,.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+nav{justify-content:space-between;border-bottom:1px solid var(--rule);font-size:.92rem;padding:20px 0}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px;z-index:2}
+p,figure,h1,h2,dl,dd{margin:0}
+header{padding:clamp(24px,4vw,44px) 0 24px}
+.kicker{font-weight:720;font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font:300 clamp(1.9rem,4.6vw,2.5rem)/1.2 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.035em;text-wrap:balance}
+h1{margin:11px 0 14px}
+h2{font-size:clamp(1.65rem,3.1vw,2.1rem);letter-spacing:-.02em;margin-bottom:12px}
+.lead{max-width:76ch;font-size:clamp(1rem,2vw,1.15rem)}
+figure,section,footer{border-top:1px solid var(--rule);padding:25px 0}
+.tool{justify-content:space-between;margin-bottom:6px}
+.tool h2{margin:0}
+label{font-size:.92rem;font-weight:650;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+select{max-width:100%;border:1px solid #868686;color:var(--ink);background:white;font:500 1rem/1.3 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:5px;padding:10px;min-height:44px;cursor:pointer}
+.hint,figcaption,footer,.small{color:var(--muted);font-size:.91rem}
+.hint{margin:8px 0 16px}
+.axis,.row{display:grid;grid-template-columns:13.5rem minmax(0,1fr) 4rem 8.5rem;align-items:center;column-gap:13px;text-align:right;font-variant-numeric:tabular-nums;padding:0 8px}
+.axis{font-size:.8rem;color:var(--muted);font-weight:600;min-height:30px}
+.axis span:first-child,.name{text-align:left}
+.ticks{position:relative;height:1.5em}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:nth-child(1){left:0}.ticks span:nth-child(2){left:25%}.ticks span:nth-child(3){left:50%;color:var(--ink)}.ticks span:nth-child(4){left:75%}.ticks span:nth-child(5){left:100%}
+.row{font:inherit;font-variant-numeric:tabular-nums;position:relative;width:100%;min-height:57px;border:0;border-bottom:1px solid var(--rule);background:transparent;cursor:pointer;color:var(--ink);--mark:var(--teal)}
+.row.negative{--mark:var(--rust)}
+.row:hover,.row:focus-visible{background:var(--shade)}
+.name{font-size:.96rem;font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#979797;line-height:1.3}
+.r{color:var(--mark);font-size:1.11rem;font-weight:700}
+.ci{font-size:.91rem;color:var(--muted)}
+.track{position:relative;align-self:stretch;background:linear-gradient(to right,transparent calc(50% - .7px),#828282 calc(50% - .7px),#828282 calc(50% + .7px),transparent calc(50% + .7px))}
+.track:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #d2d2d2}
+.interval,.dot{position:absolute;top:50%;background:var(--mark);transform:translateY(-50%)}
+.interval{height:3px;left:var(--low);width:var(--spread)}
+.interval:before,.interval:after{position:absolute;content:"";height:11px;width:2px;top:-4px;background:inherit}
+.interval:before{left:-1px}.interval:after{right:-1px}
+.dot{width:11px;height:11px;border-radius:50%;left:var(--center);transform:translate(-50%,-50%)}
+#summary{margin:17px 0 12px;border-left:3px solid var(--teal);background:var(--shade);padding:13px 16px}
+figcaption{max-width:95ch}
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:21px 0 14px;font-variant-numeric:tabular-nums}
+.pairs div{border-left:1px solid var(--rule);padding-left:22px}
+.pairs div:first-child{border:0;padding:0}
+dt{font-weight:650;font-size:.96rem}
+dd{font:2.2rem/1.25 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--teal);margin-top:3px}
+dd span{font:normal .88rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;display:block;color:var(--muted)}
+.context{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.context p+p,footer p+p{margin-top:12px}
+.follow{font:1.27rem/1.4 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--teal)}
+footer{padding-bottom:48px}
+.links{margin-top:15px}
+[hidden]{display:none}
+@media(max-width:830px){
+ .axis,.row{grid-template-columns:11.8rem minmax(0,1fr) 3.5rem 8.2rem;column-gap:10px}
+ .name{font-size:.9rem}.pairs{gap:14px}.pairs div{padding-left:14px}
+}
+@media(max-width:710px){
+ nav,main{width:calc(100% - 32px)}
+ nav{padding:15px 0;font-size:.84rem;gap:8px}
+ body{font-size:1rem}
+ figure,section,footer{padding:21px 0}
+ .tool{display:block}.tool h2{margin-bottom:13px}
+ label{font-size:.88rem;gap:8px}select{flex:1;min-width:0;padding:9px 4px}
+ .hint,figcaption,.small,footer{font-size:.86rem}.hint{margin-bottom:9px}
+ .axis,.row{grid-template-columns:minmax(0,1fr) auto auto;column-gap:9px;padding:0 3px}
+ .axis{font-size:.75rem;row-gap:5px}
+ .axis .ticks,.track{grid-column:1/-1;grid-row:2;margin:0 17px}
+ .track{height:25px}
+ .row{padding:7px 3px 4px;row-gap:2px}
+ .axis>span:last-child{min-width:7.25rem}
+ .name{font-size:.86rem;overflow-wrap:anywhere}.r{font-size:.98rem}.ci{font-size:.8rem}
+ #summary{padding:11px 13px;font-size:.95rem;margin-top:15px}
+ .context{display:block}.context div+div{margin-top:24px}
+ .pairs{display:block;margin:15px 0}
+ .pairs div,.pairs div:first-child{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 0;border:0;border-bottom:1px solid var(--rule)}
+ dt{font-size:.89rem;line-height:1.35}
+ dd{text-align:right;font-size:1.6rem;margin:0}dd span{white-space:nowrap;font-size:.8rem}
+}
+@media(forced-colors:active){.dot,.interval,.interval:before,.interval:after{background:ButtonText;forced-color-adjust:none}.name{color:LinkText}}
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+  <p class="kicker">Bonner et al. · PLOS ONE · 2026</p>
+  <h1>Is an interesting life a happy one?</h1>
+  <p class="lead">A life full of varied, interesting experiences is what psychologists call a <em>psychologically rich</em> life. In this survey, people who reported richer lives also tended to be a little happier. Happiness was much more closely linked to a sense of meaning.</p>
+</header>
+<figure aria-labelledby="chart-heading">
+  <div class="tool">
+    <h2 id="chart-heading">Personality and the good life</h2>
+    <label id="picker" hidden>Explore
+      <select id="choice" aria-controls="rows summary">
+        <optgroup label="Personality traits">
+          <option>Openness</option><option>Conscientiousness</option><option>Extraversion</option><option>Agreeableness</option><option>Neuroticism</option>
+        </optgroup>
+        <optgroup label="Measures of well-being">
+          <option>Psychological richness</option><option>Meaning</option><option>Happiness</option>
+        </optgroup>
+      </select>
+    </label>
+  </div>
+  <noscript><p>Openness correlated more strongly with psychological richness than with meaning or happiness. See <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0337649#pone-0337649-t002">Table 2</a> for all five traits and their confidence intervals.</p></noscript>
+  <div id="explorer" hidden>
+    <p class="hint">Choose a trait to compare three kinds of well-being. Select a row to turn the comparison around.</p>
+    <div class="axis" aria-hidden="true">
+      <span id="dimension">Well-being measure</span>
+      <div class="ticks"><span>−0.6</span><span>−0.3</span><span>0</span><span>0.3</span><span>0.6</span></div>
+      <span><i>r</i></span><span>95% interval</span>
+    </div>
+    <div id="rows" role="group" aria-label="Correlations with openness"></div>
+    <p id="summary" role="status" aria-atomic="true"></p>
+  </div>
+  <figcaption id="reading" hidden>Each dot shows a correlation (<i>r</i>) and each line shows its 95% confidence interval. To the right of zero, higher scores tend to go together. To the left, higher scores on one measure go with lower scores on the other. These intervals describe each estimate separately. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0337649#pone-0337649-t002">Table 2</a> includes 2,643 people who answered both questionnaires.</figcaption>
+</figure>
+<section aria-labelledby="pair-heading">
+  <h2 id="pair-heading">How closely did the three ratings overlap?</h2>
+  <p>All 2,644 participants rated how interesting, purposeful and enjoyable their lives felt. One participant had no recorded personality scores, so only the well-being comparisons include that person.</p>
+  <dl class="pairs">
+    <div><dt>Richness and happiness</dt><dd>0.19 <span>95% CI [0.16, 0.23]</span></dd></div>
+    <div><dt>Richness and meaning</dt><dd>0.45 <span>95% CI [0.42, 0.48]</span></dd></div>
+    <div><dt>Meaning and happiness</dt><dd>0.71 <span>95% CI [0.69, 0.73]</span></dd></div>
+  </dl>
+  <p class="small"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0337649#pone-0337649-t001">Table 1</a> reports these correlations and 95% confidence intervals. The authors found that the survey had trouble separating the three aspects of well-being, especially meaning and happiness.</p>
+</section>
+<section class="context" aria-label="Study design and next questions">
+  <div>
+    <h2>Who took part?</h2>
+    <p>In 2020, US adults who worked full time and used Facebook completed the Good Life Scale and a brief personality survey. Each personality trait had just two questions, which limits how precisely it could be measured.</p>
+    <p>The sample may differ from other populations. These associations cannot tell us whether a trait causes a change in well-being.</p>
+  </div>
+  <div>
+    <h2>What did Facebook posts add?</h2>
+    <p>In a <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0337649#pone-0337649-t003">separate analysis</a>, the researchers tried to predict survey ratings from age, gender, income and education. Adding language from Facebook posts significantly improved predictions only for psychological richness. It remained the hardest of the three ratings to predict.</p>
+    <p class="follow">Think of an experience that changed how you see the world. Would a post about it reveal how much you enjoyed it, or how much it meant to you?</p>
+  </div>
+</section>
+<footer>
+  <p>Cavan V. Bonner, Young-Min Cho, Fanyi Zhang, Louis Tay, Lyle Ungar and Sharath Chandra Guntuku. <a href="https://doi.org/10.1371/journal.pone.0337649">The assessment of psychological richness, meaning, and happiness with social media text data: Predictive accuracy and distinct behavioral correlates</a>. <cite>PLOS ONE</cite> 21(1), e0337649 (2026).</p>
+  <p>Tables 1 and 2 adapted into interactive and summary figures. © 2026 Bonner et al. The article is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <div class="links"><a href="https://osf.io/rz9cw/">Study materials on OSF</a><a href="/projects/1_mental_health/">More mental health research →</a></div>
+</footer>
+</main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+<script type="application/json" id="values">{
+  "Openness": {
+    "Psychological richness": [
+      0.37,
+      0.33,
+      0.4
+    ],
+    "Happiness": [
+      0.17,
+      0.13,
+      0.21
+    ],
+    "Meaning": [
+      0.29,
+      0.25,
+      0.32
+    ]
+  },
+  "Conscientiousness": {
+    "Psychological richness": [
+      0.15,
+      0.11,
+      0.19
+    ],
+    "Happiness": [
+      0.35,
+      0.32,
+      0.39
+    ],
+    "Meaning": [
+      0.49,
+      0.46,
+      0.52
+    ]
+  },
+  "Extraversion": {
+    "Psychological richness": [
+      0.29,
+      0.25,
+      0.32
+    ],
+    "Happiness": [
+      0.22,
+      0.18,
+      0.25
+    ],
+    "Meaning": [
+      0.25,
+      0.22,
+      0.29
+    ]
+  },
+  "Agreeableness": {
+    "Psychological richness": [
+      0.18,
+      0.15,
+      0.22
+    ],
+    "Happiness": [
+      0.24,
+      0.2,
+      0.27
+    ],
+    "Meaning": [
+      0.32,
+      0.28,
+      0.35
+    ]
+  },
+  "Neuroticism": {
+    "Psychological richness": [
+      -0.18,
+      -0.21,
+      -0.14
+    ],
+    "Happiness": [
+      -0.51,
+      -0.54,
+      -0.49
+    ],
+    "Meaning": [
+      -0.48,
+      -0.51,
+      -0.45
+    ]
+  }
+}</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const values = JSON.parse(get('values').textContent);
+const traits = Object.keys(values);
+const measures = ['Psychological richness','Meaning','Happiness'];
+const takeaways = {
+  'Openness': 'Openness to new experiences had its strongest link with psychological richness and its weakest link with happiness. Try conscientiousness to see how the order changes.',
+  'Conscientiousness': 'Conscientiousness was most closely linked to a sense of meaning. Its association with psychological richness was the smallest of the three.',
+  'Extraversion': 'People who scored higher on extraversion tended to score higher on all three measures. The correlations were fairly close together.',
+  'Agreeableness': 'Agreeableness had its strongest association with meaning, followed by happiness and then psychological richness.',
+  'Neuroticism': 'Higher neuroticism scores went with lower ratings on all three measures. The links with happiness and meaning were stronger than the link with psychological richness.',
+  'Psychological richness': 'Openness had the strongest association with psychological richness. Extraversion came next.',
+  'Meaning': 'Conscientiousness and neuroticism had nearly equal associations with meaning, in opposite directions.',
+  'Happiness': 'Neuroticism had the strongest association with happiness, and it was negative. Conscientiousness had the strongest positive association.'
+};
+const choice = get('choice');
+const rows = get('rows');
+const number = value => value.toFixed(2).replace('-', '−');
+const position = value => (value + 0.6) / 1.2 * 100;
+function render(selected) {
+  const byTrait = traits.includes(selected);
+  const names = byTrait ? measures : traits;
+  choice.value = selected;
+  get('dimension').textContent = byTrait ? 'Well-being measure' : 'Personality trait';
+  rows.setAttribute('aria-label', 'Correlations with ' + selected.toLowerCase());
+  rows.replaceChildren();
+  for (const name of names) {
+    const [r,low,high] = byTrait ? values[selected][name] : values[name][selected];
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = r < 0 ? 'row negative' : 'row';
+    row.setAttribute('aria-label', name + ' and ' + selected.toLowerCase() + ', correlation ' + number(r) +
+      ', 95% confidence interval ' + number(low) + ' to ' + number(high) + '. Explore ' + name.toLowerCase());
+    row.style.setProperty('--low',position(low) + '%');
+    row.style.setProperty('--spread',(position(high) - position(low)) + '%');
+    row.style.setProperty('--center',position(r) + '%');
+    row.innerHTML = '<span class="name">' + name + '</span>' +
+      '<span class="track" aria-hidden="true"><span class="interval"></span><span class="dot"></span></span>' +
+      '<span class="r">' + number(r) + '</span><span class="ci">[' + number(low) + ', ' + number(high) + ']</span>';
+    row.addEventListener('click', () => { render(name); choice.focus({preventScroll:true}); });
+    rows.append(row);
+  }
+  get('summary').textContent = takeaways[selected];
+}
+choice.addEventListener('change', () => render(choice.value));
+render(choice.value);
+get('picker').hidden = false;
+get('explorer').hidden = false;
+get('reading').hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What do students, teachers and principals want from a voice chatbot for English practice? · Sharath Chandra Guntuku</title>
+<meta name="description" content="Explore what students, teachers and principals in four Delhi schools wanted from a voice-based English practice chatbot, and where they disagreed. A small qualitative study from CHI 2026.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/voice-chatbots-schools/">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/voice-chatbots-schools/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What do students, teachers and principals want from a voice chatbot for English practice?">
+<meta property="og:description" content="Three groups in four Delhi schools valued a voice chatbot as a safe place to practise English, and differed on where practice should happen. A small qualitative study.">
+<meta property="og:site_name" content="Sharath Chandra Guntuku">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+:root{--teal:#b509ac;--alt:#17718b;--muted:#585858;--rule:#cccccc;--shade:#efefef}
+*{box-sizing:border-box}
+body{margin:0;color:#000;background:#fff;font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+nav,main{width:min(980px,100% - 40px);margin:auto}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid var(--rule);font-size:.92rem;padding:20px 0}
+a{color:var(--teal);text-underline-offset:4px}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+p,figure,h1,h2,h3,ul,dl,dd{margin:0}
+header{padding:clamp(24px,4vw,44px) 0 20px}
+.kicker{font-weight:500;font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+h1{margin:11px 0 14px;font-family:inherit}
+h2{margin-bottom:12px;font-family:inherit}
+h3{font-size:1.05rem;font-weight:500;margin-bottom:6px}
+.lead{max-width:79ch;font-size:1.1rem}
+.note{border-left:3px solid var(--teal);background:var(--shade);padding:12px 16px;margin-top:16px;max-width:90ch;font-size:.95rem}
+figure,section,footer{border-top:1px solid var(--rule);padding:24px 0}
+button,select{color:#000;background:#fff;border:1px solid #868686;font:inherit;font-size:.95rem;font-weight:500;min-height:44px;border-radius:5px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--shade)}
+button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px}
+.cols ul,.facts{padding-left:1.1rem}
+li{margin-bottom:7px}
+.facts{margin-top:14px;padding:0;list-style:none}
+.facts li{border-top:1px solid var(--rule);padding:8px 0;margin:0}
+.n{color:var(--muted);font-size:.9rem}
+blockquote{margin:16px 0 0;padding-left:14px;border-left:3px solid var(--rule);font-size:.95rem}
+.small,figcaption,footer{font-size:.91rem;color:var(--muted)}
+.wrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:9px 10px}
+th{font-weight:500;background:var(--shade)}
+tr.hit td:first-child{border-left:3px solid var(--teal)}
+.tag{display:inline-block;color:#fff;background:var(--teal);font-size:.75rem;font-weight:500;border-radius:3px;padding:1px 6px;margin-left:6px}
+.stack{display:flex;height:16px;background:#ededed;min-width:140px}
+.stack i{display:block;height:100%}
+.k{display:inline-block;width:11px;height:11px;margin:0 4px 0 12px;vertical-align:-1px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0}
+.stat div{border-left:1px solid var(--rule);padding-left:18px}.stat div:first-child{border:0;padding:0}
+.stat b{display:block;color:var(--teal);font-size:2rem;font-weight:400;line-height:1.25}
+p+p,.links{margin-top:13px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer{padding-bottom:44px}
+[hidden]{display:none}
+@media(max-width:740px){nav,main{width:calc(100% - 32px)}.cols,.stat{grid-template-columns:1fr}.stat div{border:0;border-top:1px solid var(--rule);padding:10px 0}button{flex:1 1 30%;padding:8px 6px}.lead{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+  <p class="kicker">Shashidhara et al. · CHI 2026</p>
+  <h1>What do students, teachers and principals want from a voice chatbot for English practice?</h1>
+  <p class="lead">Researchers brought ChatFriend, a voice-based chatbot for practising spoken English, to four low-fee private schools in Delhi for six days. They watched students use it and interviewed the teachers and principals who would have to adopt it. All three groups valued it as a safe place to practise. They differed on where practice should happen and what it should be for.</p>
+  <p class="note"><b>A small qualitative study.</b> The researchers worked with 23 students, 6 English teachers and 5 principals. Every percentage on this page describes those few people and is not a rate for schools in general. The authors say the percentages capture thematic trends rather than precise prevalence.</p>
+  <p class="note"><b>How to read this.</b> Choose a group to see what it asked for and what worried it. The table below shows where the groups agreed and differed, and marks the rows that involve the group you chose.</p>
+</header>
+<figure aria-labelledby="h-pick">
+  <h2 id="h-pick">What did each group say?</h2>
+  <div id="explore" hidden>
+    <div class="seg" role="group" aria-label="Choose a stakeholder group">
+      <button type="button" aria-pressed="true" data-g="students">Students (n = 23)</button>
+      <button type="button" aria-pressed="false" data-g="teachers">Teachers (n = 6)</button>
+      <button type="button" aria-pressed="false" data-g="principals">Principals (n = 5)</button>
+    </div>
+    <div id="panel" aria-live="polite"></div>
+  </div>
+  <noscript><p>Students (n = 23) preferred home use (65%). Teachers (n = 6) were split: half favoured homework, a third in-class periods and the rest hybrid models. Principals of three schools (60%) wished to launch in the classroom first. Enable scripts for the full view.</p></noscript>
+  <figcaption>Group sizes come from Table 1 of the paper. Fractions such as 3 of 5 and all quoted words are as printed in the paper.</figcaption>
+</figure>
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">Where did the groups agree and differ?</h2>
+  <p class="small">Paraphrased from Sections 4.5, 4.6 and 5.1 of the paper. A marked row involves the group chosen above.</p>
+  <div class="seg" role="group" aria-label="Filter themes">
+    <button type="button" aria-pressed="true" data-f="all">All themes</button>
+    <button type="button" aria-pressed="false" data-f="agree">Agreed</button>
+    <button type="button" aria-pressed="false" data-f="differ">Differed</button>
+  </div>
+  <div class="wrap"><table>
+    <caption class="sr-only">Themes where stakeholder groups agreed or differed</caption>
+    <thead><tr><th scope="col">Theme</th><th scope="col">What the paper reports</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p id="cmpstatus" class="small" role="status" aria-live="polite"></p>
+</section>
+<section aria-labelledby="h-use">
+  <h2 id="h-use">How did the first session go?</h2>
+  <p class="small">Student ratings after the first session, on a scale of 1 to 5 stars (Section 4.3, 23 students). The paper reports the shares for 5, 4 and 3 stars.</p>
+  <div class="wrap"><table>
+    <caption class="sr-only">Star ratings by students after the first session</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">5 stars</th><th scope="col">4 stars</th><th scope="col">3 stars</th><th scope="col">Share of students</th></tr></thead>
+    <tbody id="rate"></tbody>
+  </table></div>
+  <p class="small"><span class="k" style="background:var(--teal);margin-left:0"></span>5 stars<span class="k" style="background:var(--muted)"></span>4 stars<span class="k" style="background:#bbb"></span>3 stars</p>
+  <div class="stat">
+    <div><b>36%</b>of student utterances on Day 1 were three tokens or fewer, such as “Yes” or “Cricket”.</div>
+    <div><b>5 vs 29</b>tokens per turn on average: students produced 5, the chatbot 29. The chatbot’s English averaged a 12th-grade reading level and the students’ a 2nd-grade level.</div>
+    <div><b>about 35%</b>of learners needed explicit guidance to use the hold-to-talk microphone button.</div>
+  </div>
+  <p>Nearly all students ran into speech recognition errors, most often with proper nouns and Hindi loanwords. Facilitators reported network delay or system errors in nearly half of the sessions.</p>
+</section>
+<section aria-labelledby="h-days">
+  <h2 id="h-days">What changed over six days?</h2>
+  <p class="small">Language that learners mostly spoke, from facilitators’ notes on the 17 students who took part on at least five days (Section 4.4).</p>
+  <div class="wrap"><table>
+    <caption class="sr-only">Language mostly spoken on Day 1 and Day 5 by 17 students</caption>
+    <thead><tr><th scope="col">Day</th><th scope="col">Mostly English</th><th scope="col">Mostly Hindi</th><th scope="col">Switching between them</th><th scope="col">Share of the 17</th></tr></thead>
+    <tbody id="lang"></tbody>
+  </table></div>
+  <p class="small"><span class="k" style="background:var(--teal);margin-left:0"></span>Mostly English<span class="k" style="background:var(--alt)"></span>Mostly Hindi<span class="k" style="background:#bbb"></span>Switching</p>
+  <p>In the same group, the share of conversations with at least one question started by the student rose from about 36% on Day 1 to about 48% by Day 4 and 65% by Day 5.</p>
+  <h3 style="margin-top:22px">Confidence did not rise for everyone</h3>
+  <p class="small">A researcher rated each student’s mood in each session from 1 to 5 using the observation notes, then grouped the students by the shape of their week. The example notes are from Table 2.</p>
+  <div class="wrap"><table>
+    <caption class="sr-only">Types of student trajectory, with the number of students and example notes</caption>
+    <thead><tr><th scope="col">Pattern over the week</th><th scope="col">Students</th><th scope="col">Day 1</th><th scope="col">Day 3</th><th scope="col">Day 5</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Confidence surge</th><td>3</td><td>Bored</td><td>Enjoys Hindi-to-English translation</td><td>“Spoke freely”</td></tr>
+      <tr><th scope="row">Steady gain</th><td>4</td><td>Nervous, very brief answers</td><td>“More comfortable”</td><td>“Felt confident today”</td></tr>
+      <tr><th scope="row">Steady, without a gain</th><td>3</td><td colspan="3">No example in Table 2</td></tr>
+      <tr><th scope="row">Upward, then frustration</th><td>4</td><td>Reads transcript, pace fast</td><td>“Replying confidently”</td><td>Asks meta-questions but is irritated by lag</td></tr>
+      <tr><th scope="row">Excited rise, then disrupted</th><td>6</td><td>Nervous, did not ask any questions</td><td>“Responding with excitement”</td><td>“I wanted to end the conversation quickly because of misinterpretations”</td></tr>
+      <tr><th scope="row">Not classified</th><td>2</td><td colspan="3">Too few sessions</td></tr>
+    </tbody>
+  </table></div>
+  <p>The authors link the setbacks to technical friction: speech recognition errors, slow responses and trouble with the microphone. These are observations of a few learners, not test results.</p>
+</section>
+<section aria-labelledby="h-lim">
+  <h2 id="h-lim">What this can and cannot tell us</h2>
+  <ul>
+    <li>The findings rest on qualitative and observational data and involve interpretive coding. The authors state that the percentages capture thematic trends rather than precise prevalence.</li>
+    <li>The sample is 23 students, 6 teachers and 5 principals, with one chatbot prototype. Six days is too short to observe long-term engagement.</li>
+    <li>There were no speaking tests before or after, so the study cannot show that students’ English improved. Reported gains in confidence come from students’ own accounts and observers’ notes.</li>
+    <li>A research facilitator was present in every session, which may have affected how willing students were to persist. Use at home, which many students preferred, could look different.</li>
+    <li>The pattern counts printed in the paper add up to 22 of the 23 students (a sum made for this page). They are shown here as printed.</li>
+    <li>The study cannot say how well this would work in other schools or with other tools, and it does not assess any individual student.</li>
+  </ul>
+</section>
+<footer>
+  <p><cite>Voice-Based Chatbots for English Speaking Practice in Multilingual Low-Resource Indian Schools: A Multi-Stakeholder Study</cite>. Sneha Shashidhara, Vivienne Bihe Chi, Abhay P Singh, Lyle Ungar and Sharath Chandra Guntuku. <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</em> (CHI ’26), 2026.</p>
+  <div class="links">
+    <a href="https://doi.org/10.1145/3772318.3791266">Read the paper</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_8d8msizDQcsC.pdf#page=5">Table 1: who took part (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_8d8msizDQcsC.pdf#page=8">Sections 4.3 and 4.4: use over six days (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_8d8msizDQcsC.pdf#page=9">Table 2: trajectories (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_8d8msizDQcsC.pdf#page=10">Section 4.6: deployment preferences (PDF)</a>
+  </div>
+  <p><a href="/projects/4_health_interventions/">More research on conversational AI →</a></p>
+</footer>
+</main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // Facts are from Sections 4.2 to 4.6 of the CHI paper; n is the group size in Table 1.
+  const G = {
+    students: {
+      n: 'Students, n = 23 (13 female, 10 male; 17 in Grade 8 and 6 in Grade 7; four schools)',
+      want: ['A one-tap microphone with a larger, more prominent icon', 'Adjustable audio speed and a choice of voice, preferring one with a Hindi accent', 'An optional Hindi translation toggle for “Hinglish” episodes', 'A wider range of topics: food, gaming, careers, science, mathematics', 'Richer visuals, such as emojis or avatars'],
+      worry: ['Speech recognition errors, which nearly all students experienced, most often with proper nouns and Hindi loanwords', 'The hold-to-talk microphone button: about 35% of learners needed explicit guidance', 'Network delay or system errors, reported in nearly half of the sessions', 'Some first found it strange to talk to a machine; others valued its patience'],
+      facts: ['Preferred place to practise: 65% home, 25% in class, 10% flexible', 'Before the study, 22% described themselves as comfortable speaking English and 78% conveyed anxiety or nervousness', '60% had logged into apps such as Instagram or ChatGPT before; 20% had never logged into any online service'],
+      quote: ['I was nervous, but the bot did not make me feel bad for mistakes.', 'Grade 7 student']
+    },
+    teachers: {
+      n: 'English teachers, n = 6 (5 female, 1 male; Grades 6 to 8)',
+      want: ['All 6 endorsed the bot as a “non-judgmental” practice space for shy students', 'All 6 expected benefits from transcripts and learner-level analytics in a concise dashboard that can be filtered', 'Curriculum alignment, hands-on training and a fit within existing 35 to 45 minute English periods', 'Shorter bot sentences, plus videos, visuals, cartoons, games, jokes and scoring to hold interest'],
+      worry: ['Long or multi-clause bot messages that could overwhelm learners', 'Speech “too fast, with an unfamiliar accent”', 'Students who “struggled with the mic button”', 'A packed syllabus and absenteeism in class, and dependence on phones if practice is set as homework'],
+      facts: ['Where to deploy: half favoured homework, a third dedicated in-class periods and the rest hybrid models', '3 of 6 were open to using the chatbot as an assessment tool', 'Their average ratings: 4 for the tasks, 4.3 for conversational flow and 4.4 for the format'],
+      quote: ['The bot offers a safe and non-judgmental environment for students who may hesitate or lack the confidence to practice their conversational skills', 'Teacher T2']
+    },
+    principals: {
+      n: 'Principals, n = 5 (3 female, 2 male; the four schools plus a fifth whose principal was interviewed)',
+      want: ['All 5 valued transcripts or dashboards that make each learner’s progress visible to teachers and parents', 'Mobile phone compatibility, which they framed as the only scalable path', 'Short, structured sessions rather than an open-ended daily tool', 'Slower speech with an Indian accent'],
+      worry: ['Thin infrastructure: only 3 of 5 schools had even a handful of working computers, and 1 let students go online in class', 'Staff time: 4 of 5 said teachers could give only “30 minutes, three times a week” to new activities', 'Home use: 2 anticipated concerns about unsupervised internet access, and 2 said parents lacked digital familiarity or time', 'Spoken English: a majority estimated that only 30–50% of students can speak in English'],
+      facts: ['3 schools (60%) wished to launch in the classroom, then move to homework once routines are set', '3 principals expected parents to appreciate the chatbot'],
+      quote: ['Without phones, the plan dies—our lab has two working PCs and forty students.', 'Principal P2']
+    }
+  };
+  // g = groups the paper names for that theme.
+  const R = [
+    ['agree', 'A safe place to practise', 'All six teachers endorsed the “non-judgmental” space and students appreciated the bot’s patience. The paper concludes that all groups valued the chatbot as a safe, motivating space for practice.', 'students teachers principals'],
+    ['agree', 'Clearer, slower speech', 'Principals predicted students would struggle unless the bot spoke more slowly and with an Indian accent. Teachers called the speech “too fast, with an unfamiliar accent”. Students asked for speed control and a Hindi-accented voice.', 'students teachers principals'],
+    ['agree', 'A simpler microphone', 'About 35% of learners needed guidance with the hold-to-talk button, and a teacher noted that students “struggled with the mic button”. Students suggested one-tap activation.', 'students teachers'],
+    ['agree', 'Visible progress', 'All 5 principals and all 6 teachers wanted transcripts or dashboards. Teachers stressed that the data must be filterable so it does not add to preparation time.', 'teachers principals'],
+    ['agree', 'More to hold interest', 'Teachers suggested videos, visuals, cartoons, games, jokes and scoring. Students asked for more topics and for emojis or avatars.', 'students teachers'],
+    ['differ', 'Where to practise', 'Students strongly preferred home use (65%), citing privacy. Principals of three schools (60%) wished to start in the classroom and move to homework later. Teachers were split between homework, in-class periods and hybrid models.', 'students teachers principals'],
+    ['differ', 'What practice is for', 'Students gravitated toward free-form conversation. Teachers and principals emphasised structured, curriculum-aligned practice and ways to track measurable progress.', 'students teachers principals'],
+    ['differ', 'Hindi support', 'Students wanted an optional Hindi translation toggle. Teachers noted that bilingual strategies were often necessary for comprehension but came at the cost of fluency.', 'students teachers']
+  ];
+  const B = [['Tasks', 43, 39, 17], ['Conversation flow', 48, 30, 22], ['Interface', 43, 39, 17]];
+  const L = [['Day 1', 29.4, 64.7, 5.9], ['Day 5', 76.5, 11.8, 11.8]];
+  let grp = 'students', flt = 'all';
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const li = a => a.map(t => '<li>' + esc(t) + '</li>').join('');
+  function press(sel, attr, val) { for (const b of document.querySelectorAll(sel)) b.setAttribute('aria-pressed', String(b.dataset[attr] === val)); }
+  function draw() {
+    const g = G[grp];
+    press('[data-g]', 'g', grp); press('[data-f]', 'f', flt);
+    $('panel').innerHTML = '<p class="n">' + esc(g.n) + '</p><div class="cols"><div><h3>What this group wanted</h3><ul>' + li(g.want) + '</ul></div><div><h3>What worried or frustrated it</h3><ul>' + li(g.worry) + '</ul></div></div><ul class="facts">' + li(g.facts) + '</ul><blockquote>“' + esc(g.quote[0]) + '” <span class="n">' + esc(g.quote[1]) + ', as quoted in the paper</span></blockquote>';
+    const rows = R.filter(r => flt === 'all' || r[0] === flt);
+    $('rows').innerHTML = rows.map(r => {
+      const hit = r[3].split(' ').includes(grp);
+      return '<tr' + (hit ? ' class="hit"' : '') + '><td><b>' + r[1] + '</b><br><span class="n">' + (r[0] === 'agree' ? 'Agreed' : 'Differed') + '</span>' + (hit ? '<span class="tag">Involves ' + grp + '</span>' : '') + '</td><td>' + esc(r[2]) + '</td></tr>';
+    }).join('');
+    const hits = rows.filter(r => r[3].split(' ').includes(grp)).length;
+    $('cmpstatus').textContent = rows.length + ' themes shown; ' + hits + ' involve ' + grp + '.';
+  }
+  for (const b of document.querySelectorAll('[data-g]')) b.addEventListener('click', () => { grp = b.dataset.g; draw(); });
+  for (const b of document.querySelectorAll('[data-f]')) b.addEventListener('click', () => { flt = b.dataset.f; draw(); });
+  const stack = (v, c) => '<span class="stack" aria-hidden="true">' + v.map((x, i) => '<i style="width:' + x + '%;background:' + c[i] + '"></i>').join('') + '</span>';
+  $('rate').innerHTML = B.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '%</td><td>' + r[2] + '%</td><td>' + r[3] + '%</td><td>' + stack(r.slice(1), ['var(--teal)', 'var(--muted)', '#bbb']) + '</td></tr>').join('');
+  $('lang').innerHTML = L.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '%</td><td>' + r[2] + '%</td><td>' + r[3] + '%</td><td>' + stack(r.slice(1), ['var(--teal)', 'var(--alt)', '#bbb']) + '</td></tr>').join('');
+  draw();
+  $('explore').hidden = false;
+})();
+</script>
+</body>
+</html>

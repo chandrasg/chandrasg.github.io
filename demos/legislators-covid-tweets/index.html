@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which COVID-19 topics did Democratic and Republican legislators tweet about more? · Sharath Chandra Guntuku</title>
+<meta name="description" content="Explore which COVID-19 topics appeared more often in the tweets of Democratic or Republican US legislators in 2020, using published results from a JMIR study.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/legislators-covid-tweets/">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/legislators-covid-tweets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which COVID-19 topics did Democratic and Republican legislators tweet about more?">
+<meta property="og:description" content="Estimate which party's tweets used a topic more, then see what the study found across 25 sets of topic words.">
+<meta property="og:site_name" content="Sharath Chandra Guntuku">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+:root{--paper:#fff;--ink:#000;--teal:#b509ac;--alt:#17718b;--muted:#585858;--rule:#ccc;--shade:#efefef}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+nav,main{width:min(980px,100% - 40px);margin:auto}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 22px;border-bottom:1px solid var(--rule);font-size:.92rem;padding:20px 0}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+p,h1,h2,ul,fieldset{margin:0}
+header{padding:clamp(24px,4vw,44px) 0 24px}
+.kicker{font-weight:700;font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font-family:inherit;text-wrap:balance}
+h1{margin:11px 0 14px}
+h2{margin-bottom:12px}
+.lead{max-width:79ch;font-size:1.1rem}
+section,footer{border-top:1px solid var(--rule);padding:24px 0}
+p+p,.links,ul{margin-top:13px}
+ul{padding-left:20px;max-width:85ch}li+li{margin-top:6px}
+.note{margin-top:18px;padding:13px 16px;border-left:3px solid var(--teal);background:var(--shade);max-width:85ch}
+.small,figcaption,footer{font-size:.91rem;color:var(--muted)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:18px 0 0}
+dl div{border-left:1px solid var(--rule);padding-left:20px}dl div:first-child{padding:0;border:0}
+dt{color:var(--teal);font-size:2rem;line-height:1.25}dd{margin:0;font-size:.94rem}
+fieldset{border:1px solid var(--rule);border-radius:5px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
+legend{font-weight:500;font-size:.94rem;padding:0 6px}
+fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+input[type=radio]{width:20px;height:20px;accent-color:var(--teal);margin:0}
+select,button{color:var(--ink);background:#fff;border:1px solid #868686;font:inherit;font-size:.95rem;min-height:44px;border-radius:5px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){background:var(--shade)}
+button:disabled{color:#767676;cursor:not-allowed}
+button.go{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:500}
+button.go:hover:not(:disabled){background:#8f0888}button.go:disabled{background:#fff;color:#767676;border-color:#868686}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.row label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.94rem}
+.words{margin-top:14px;padding:16px;border:1px solid var(--rule);border-radius:5px;font-size:1.05rem;max-width:85ch}
+.words b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#result{margin-top:14px;padding:13px 16px;border-left:3px solid var(--muted);background:var(--shade);max-width:85ch}
+#result[hidden]{display:none}
+#result.D,.D{border-color:var(--teal)}#result.R,.R{border-color:var(--alt)}
+.tag{font-weight:500}.tag.D{color:var(--teal)}.tag.R{color:var(--alt)}
+.wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--rule);border-radius:5px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-weight:500;background:var(--shade)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right}
+.ci{display:block;position:relative;height:12px;width:140px;background:linear-gradient(to right,transparent 0,#ddd 0,#ddd 100%) center/100% 1px no-repeat}
+.ci i{position:absolute;top:3px;height:6px;background:currentColor;opacity:.55}
+.ci u{position:absolute;top:0;width:3px;height:12px;background:currentColor;text-decoration:none}
+.legend{font-size:.85rem;color:var(--muted);margin-top:8px}
+[hidden]{display:none}
+@media(max-width:740px){
+ nav,main{width:calc(100% - 32px)}nav{padding:15px 0;font-size:.84rem}
+ section,footer{padding:20px 0}
+ dl{display:block}dl div,dl div:first-child{display:grid;grid-template-columns:6.5rem 1fr;align-items:baseline;gap:8px;padding:10px 0;border:0;border-bottom:1px solid var(--rule)}
+ dt{font-size:1.5rem}dd,.small,footer{font-size:.87rem}
+ button,select{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+  <p class="kicker">Guntuku et al. · JMIR · 2021</p>
+  <h1>Which COVID-19 topics did Democratic and Republican legislators tweet about more?</h1>
+  <p class="lead">The researchers compared the wording of more than 300,000 COVID-19 tweets from US legislators in 2020. They found 25 sets of topic words that appeared more often in the tweets of one party than the other.</p>
+  <div class="note" id="read">
+    <p><strong>How to read this.</strong> Each theme is a cluster of words that often appear together in tweets, found automatically by the researchers. An odds ratio (OR) above 1 means the theme's words were more common in the tweets of the party listed than in the other party's tweets. Larger numbers mean a bigger difference. The 95% confidence interval (CI) shows the range of values consistent with the data.</p>
+    <p>This study measures which topics appeared more often in each party's tweets during the study period. It does not measure intent, accuracy or the quality of any policy.</p>
+  </div>
+</header>
+
+<section aria-labelledby="h-data">
+  <h2 id="h-data">Whose tweets were studied?</h2>
+  <dl>
+    <div><dt>309,438</dt><dd>COVID-19-related tweets from 4,224 legislator accounts, January 1 to October 10, 2020.</dd></div>
+    <div><dt>221,292</dt><dd>tweets (71.5%) came from 2,432 Democratic accounts.</dd></div>
+    <div><dt>88,146</dt><dd>tweets (28.4%) came from 1,792 Republican accounts.</dd></div>
+  </dl>
+  <p class="small">Table 1. Democratic legislators posted most of the tweets in this data set, and the paper describes its results as the relative frequency of a theme's words within each party's tweets.</p>
+</section>
+
+<section aria-labelledby="h-est">
+  <h2 id="h-est">Make an estimate, then see what the study found</h2>
+  <p>Read the top words of a theme, choose which party's tweets you think used it more often, then reveal the published result.</p>
+  <div id="explore" hidden>
+    <fieldset>
+      <legend>Themes to draw from</legend>
+      <label><input type="radio" name="area" value="all" checked> All 25</label>
+      <label><input type="radio" name="area" value="h"> Health care-related (6)</label>
+      <label><input type="radio" name="area" value="n"> Other topics (19)</label>
+    </fieldset>
+    <div class="words" aria-live="polite"><b>Top words in this theme</b><span id="words"></span></div>
+    <fieldset id="est">
+      <legend>Your estimate: this theme's words were more common in the tweets of</legend>
+      <label><input type="radio" name="est" value="D"> Democratic legislators</label>
+      <label><input type="radio" name="est" value="R"> Republican legislators</label>
+    </fieldset>
+    <div class="row">
+      <button type="button" class="go" id="reveal" disabled>Show what the study found</button>
+      <button type="button" id="next">Show another theme</button>
+    </div>
+    <div id="result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  </div>
+  <noscript><p>This interactive needs JavaScript. For example, the study found "racial disparities" words more common in Democratic legislators' tweets (OR 2.24, 95% CI 2.22-2.27) and "China" words more common in Republican legislators' tweets (OR 1.89, 95% CI 1.85-1.92).</p></noscript>
+</section>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">All themes in the study</h2>
+  <p>Each row is one word set from Tables 2 and 3. Some themes have two word sets, shown separately as in the paper. The mark on each interval is the printed odds ratio; the bar is the printed 95% CI, drawn on a scale from 1.0 to 2.3.</p>
+  <div class="row">
+    <label for="filt">Show
+      <select id="filt"><option value="all">All themes</option><option value="h">Health care-related</option><option value="n">Other topics</option></select>
+    </label>
+    <div class="row" role="group" aria-label="Sort themes by" style="margin:0">
+      <button type="button" data-sort="or" aria-pressed="true">Sort by odds ratio</button>
+      <button type="button" data-sort="party" aria-pressed="false">Sort by party</button>
+      <button type="button" data-sort="name" aria-pressed="false">Sort by theme name</button>
+    </div>
+  </div>
+  <p class="legend" id="count" role="status" aria-live="polite"></p>
+  <div class="wrap" tabindex="0" role="region" aria-label="Table of themes, scrolls sideways on small screens">
+    <table>
+      <caption style="position:absolute;left:-9999px">Themes, party in whose tweets they were more common, odds ratio and 95% confidence interval</caption>
+      <thead><tr><th scope="col">Theme</th><th scope="col">More common in tweets of</th><th scope="col" class="n">OR</th><th scope="col" class="n">95% CI</th><th scope="col">Interval</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <noscript><p>The linked tables in the PDF list every theme.</p></noscript>
+</section>
+
+<section aria-labelledby="h-can">
+  <h2 id="h-can">What this can and cannot tell us</h2>
+  <ul>
+    <li>The study describes language in public tweets from legislators who posted. Legislators who did not post, and those without a party in the Quorum database, were not included.</li>
+    <li>A theme being linked with one party does not mean the other party's legislators did not tweet about it. It reflects only how often tweets contained that theme's words in relative terms.</li>
+    <li>The analysis did not control for demographic or health access data about legislators' areas.</li>
+    <li>Themes were named by two authors who read the top 10 tweets for each. Only themes passing a strict significance cutoff (P&lt;.001) are shown; others are in the paper's appendix.</li>
+    <li>The data cover January to October 2020. The design is cross-sectional, so it cannot say why a theme appeared more often, and it says nothing about intent, accuracy or policy quality for either party.</li>
+  </ul>
+</section>
+
+<footer>
+  <p><cite>Partisan Differences in Twitter Language Among US Legislators During the COVID-19 Pandemic: Cross-sectional Study</cite>. Sharath Chandra Guntuku, Jonathan Purtle, Zachary F Meisel, Raina M Merchant and Anish Agarwal. <em>Journal of Medical Internet Research</em> 23(6), e27300 (2021).</p>
+  <p>Numbers come from Tables 1 to 3. Top words are shortened to the first ten of each printed list; odds ratios and intervals are as printed.</p>
+  <div class="links">
+    <a href="https://doi.org/10.2196/27300">Read the paper</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_olpn-zPbct0C.pdf#page=4">Table 1 (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_olpn-zPbct0C.pdf#page=5">Table 2 (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_olpn-zPbct0C.pdf#page=6">Table 3 (PDF)</a>
+  </div>
+  <p><a href="/projects/2_public_health/">More research on public health and communication →</a></p>
+</footer>
+</main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+<script>
+(() => {
+  // [theme, area h|n, party D|R, top words (first ten printed), OR, low, high] from Tables 2 and 3
+  const T = [
+    ['Racial disparities','h','D','communities, black, color, racial, disparities, disproportionately, impact, hit, women, latino','2.24','2.22','2.27'],
+    ['Health care and insurance','h','D','healthcare, americans, access, insurance, coverage, affordable, millions, medicaid, court','1.74','1.70','1.77'],
+    ['Public health guidelines','h','D','mask, social, distancing, wear, spread, hands, stay, home, wash, practice','1.25','1.22','1.29'],
+    ['COVID-19 testing','h','D','testing, free, county, sites, appointment, center, residents, open, city, visit','1.15','1.12','1.19'],
+    ['Vaccine development','h','R','vaccine, research, drug, production, effective, vaccines, treatments, development, defense','1.51','1.47','1.55'],
+    ['Hospital resources and equipment','h','R','medical, patients, hospitals, masks, equipment, supplies, ppe, donate, blood, needed','1.22','1.18','1.25'],
+    ['Protections for essential workforce','n','D','workers, essential, leave, sick, pay, employees, safety, job, frontline, grocery','1.55','1.52','1.59'],
+    ['2020 election and voting','n','D','vote, mail, voters, ballot, elections, absentee, november, census, primary, voter','1.31','1.27','1.35'],
+    ['Unemployment and housing assistance','n','D','unemployment, assistance, benefits, rent, program, housing, insurance, eviction, eligible, lost','1.27','1.24','1.31'],
+    ['Crime and racism','n','D','violence, police, domestic, racism, asian, stand, hate, gun, survivors, protests','1.22','1.18','1.26'],
+    ['Public town halls','n','D','join, hall, town, live, questions, discuss, tomorrow, tune, facebook, virtual','1.2','1.16','1.23'],
+    ['Trump Administration (word set 1)','n','D','trump, national, service, global, administration, postal, guard, security, decision, usps','1.22','1.19','1.26'],
+    ['Trump Administration (word set 2)','n','D','trump, president, white, house, trump\'s, donald, don\'t, biden, he\'s, joe','1.17','1.13','1.2'],
+    ['Immigration','n','D','letter, release, colleagues, risk, prisons, urging, ice, immigration, inmates, detention','1.16','1.12','1.19'],
+    ['Loss of life (word set 1)','n','D','trump, americans, lives, president, american, died, 100, million, deaths, 200','1.38','1.35','1.42'],
+    ['Loss of life (word set 2)','n','D','family, lost, friends, loved, died, life, heart, loss, years, god','1.13','1.09','1.16'],
+    ['China','n','R','china, world, chinese, accountable, communist, global, hold, party, wuhan, china\'s','1.89','1.85','1.92'],
+    ['Small business assistance','n','R','small, businesses, program, relief, loans, impacted, apply, owners, economic, grants','1.27','1.23','1.3'],
+    ['Government relief funds (word set 1)','n','R','funding, federal, local, state, million, act, support, relief, communities, cares','1.22','1.18','1.25'],
+    ['Government relief funds (word set 2)','n','R','relief, senate, bill, republicans, democrats, house, americans, mcconnell, pass, american','1.23','1.2','1.27'],
+    ['Press briefings (word set 1)','n','R','governor, update, press, north, conference, gov, watch, live, carolina, #ncpol','1.22','1.19','1.26'],
+    ['Press briefings (word set 2)','n','R','hearing, response, discuss, committee, watch, force, joined, task, meeting, dr','1.14','1.1','1.17'],
+    ['State politics','n','R','georgia, court, power, supreme, restrictions, republican, politics, tennessee, decision, law','1.16','1.12','1.19'],
+    ['Economic recovery and news (word set 1)','n','R','economy, economic, back, jobs, recovery, plan, recover, america, future, nation','1.19','1.15','1.22'],
+    ['Economic recovery and news (word set 2)','n','R','news, times, york, data, good, washington, thread, study, post, breaking','1.2','1.16','1.23']
+  ];
+  const PN = {D:'Democratic', R:'Republican'};
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const area = () => document.querySelector('input[name=area]:checked').value;
+  const pool = () => T.map((t,i) => i).filter(i => area() === 'all' || T[i][1] === area());
+  let pos = 3, cur = 0;
+  function show() {
+    const p = pool();
+    cur = p[pos % p.length];
+    $('words').textContent = T[cur][3];
+    for (const r of document.querySelectorAll('input[name=est]')) r.checked = false;
+    $('reveal').disabled = true;
+    $('result').hidden = true;
+  }
+  $('next').addEventListener('click', () => { pos += 7; show(); $('words').parentNode.scrollIntoView({block:'nearest'}); });
+  for (const r of document.querySelectorAll('input[name=area]')) r.addEventListener('change', () => { pos = 3; show(); });
+  for (const r of document.querySelectorAll('input[name=est]')) r.addEventListener('change', () => { $('reveal').disabled = false; });
+  $('reveal').addEventListener('click', () => {
+    const [name,,party,,or,lo,hi] = T[cur];
+    const mine = document.querySelector('input[name=est]:checked');
+    const out = $('result');
+    out.className = party;
+    out.innerHTML = '<p>Your estimate: <b>' + PN[mine.value] + '</b>. What the study found: the theme <b>' + esc(name) + '</b> was more common in <b>' + PN[party] +
+      '</b> legislators\' tweets (OR ' + or + ', 95% CI ' + lo + '-' + hi + ').</p><p class="small">An OR of ' + or +
+      ' describes how much more common these words were in that party\'s tweets. It does not say anything about intent, accuracy or policy quality.</p>';
+    out.hidden = false;
+  });
+  // sortable list
+  let sort = 'or';
+  const pos1 = v => Math.max(0, Math.min(100, (parseFloat(v) - 1) / 1.3 * 100));
+  function table() {
+    const f = $('filt').value;
+    const rows = T.filter(t => f === 'all' || t[1] === f);
+    rows.sort((a,b) => sort === 'or' ? parseFloat(b[4]) - parseFloat(a[4]) : sort === 'party' ? a[2].localeCompare(b[2]) || parseFloat(b[4]) - parseFloat(a[4]) : a[0].localeCompare(b[0]));
+    $('tbody').innerHTML = rows.map(t => '<tr><td>' + esc(t[0]) + '</td><td><span class="tag ' + t[2] + '">' + PN[t[2]] + '</span></td><td class="n">' + t[4] +
+      '</td><td class="n">' + t[5] + '-' + t[6] + '</td><td><span class="ci ' + t[2] + '" style="color:var(' + (t[2] === 'D' ? '--teal' : '--alt') + ');border:0" aria-hidden="true"><i style="left:' + pos1(t[5]) + '%;width:' + (pos1(t[6]) - pos1(t[5])) +
+      '%"></i><u style="left:calc(' + pos1(t[4]) + '% - 1px)"></u></span></td></tr>').join('');
+    $('count').textContent = rows.length + ' word sets shown.';
+    for (const b of document.querySelectorAll('[data-sort]')) b.setAttribute('aria-pressed', String(b.dataset.sort === sort));
+  }
+  $('filt').addEventListener('change', table);
+  for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('click', () => { sort = b.dataset.sort; table(); });
+  show(); table();
+  $('explore').hidden = false;
+})();
+</script>
+</body>
+</html>

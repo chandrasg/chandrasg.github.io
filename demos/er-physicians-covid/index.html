@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What did emergency physicians tweet about during COVID-19? · Sharath Chandra Guntuku</title>
+<meta name="description" content="Explore the themes in emergency physicians' tweets before and during each phase of COVID-19, with the effect sizes and top words printed in the JAMA Network Open study.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/er-physicians-covid/">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/er-physicians-covid/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What did emergency physicians tweet about during COVID-19?">
+<meta property="og:description" content="See which topics rose in emergency physicians' tweets in each phase of the pandemic, and what that can and cannot say about well-being.">
+<meta property="og:site_name" content="Sharath Chandra Guntuku">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+:root{--ink:#000;--m:#b509ac;--muted:#585858;--rule:#ccc;--shade:#efefef}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+nav,main{width:min(980px,100% - 40px);margin:auto}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 22px;border-bottom:1px solid var(--rule);font-size:.92rem;padding:20px 0}
+a{color:var(--m);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+p,figure,h1,h2,h3,ul{margin:0}
+header{padding:clamp(24px,4vw,44px) 0 24px}
+.kicker{font-weight:700;font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--m)}
+h1,h2{font-family:inherit;text-wrap:balance}
+h1{margin:11px 0 14px}
+h2{margin-bottom:12px}
+.lead{max-width:79ch;font-size:clamp(1rem,2vw,1.15rem)}
+figure,section,footer{border-top:1px solid var(--rule);padding:24px 0}
+.how{margin-top:16px;padding:12px 16px;border-left:3px solid var(--m);background:var(--shade);max-width:79ch;font-size:.95rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{color:var(--ink);background:#fff;border:1px solid #868686;font:inherit;font-size:.92rem;font-weight:500;min-height:44px;border-radius:5px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--shade)}
+button[aria-pressed=true]{color:#fff;background:var(--m);border-color:var(--m)}
+#when{font-weight:500;margin-bottom:4px}
+#note{margin:14px 0;padding:12px 16px;border-left:3px solid var(--m);background:var(--shade)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:560px}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.82rem;color:var(--muted);font-weight:500}
+.t{font-weight:500}
+.w{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+.track{display:block;background:#ededed;height:14px;min-width:120px}
+.bar{display:block;height:100%;background:var(--m)}
+.d{white-space:nowrap}
+.ci{white-space:nowrap;color:var(--muted)}
+figcaption,footer,.small{font-size:.91rem;color:var(--muted)}
+p+p,.links,ul{margin-top:13px}
+ul{padding-left:1.2em;max-width:79ch}
+li+li{margin-top:6px}
+footer{padding-bottom:44px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none}
+@media(max-width:740px){nav,main{width:calc(100% - 32px)}nav{padding:15px 0;font-size:.84rem}figure,section,footer{padding:20px 0}.tabs button{flex:1 1 40%}}
+@media(prefers-reduced-motion:no-preference){.bar{transition:width .25s}}
+
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+  <p class="kicker">Agarwal et al. · JAMA Network Open · 2023</p>
+  <h1>What did emergency physicians tweet about during COVID-19?</h1>
+  <p class="lead">The researchers analysed 198,867 tweets from 471 emergency medicine physicians and residents in ten US counties with high COVID-19 case counts. Before the pandemic, tweets leaned toward medical education. During it, they leaned toward masks, public health and vaccines.</p>
+  <p class="how"><b>How to read this.</b> Each row is a topic: a cluster of words that tend to appear together in tweets. The bar shows the paper's effect size (Cohen d) for that topic in the chosen period. Longer means the topic was more strongly tied to that period. These are topics people wrote about, not measurements of anyone's well-being.</p>
+</header>
+<figure aria-labelledby="heading">
+  <h2 id="heading">Which topics stood out in each period?</h2>
+  <div id="explore" hidden>
+    <div class="tabs" role="group" aria-label="Choose a period"></div>
+    <p id="when"></p>
+    <div class="wrap"><table>
+      <caption class="sr-only">Topics, top words and effect sizes for the chosen period</caption>
+      <thead><tr><th scope="col">Topic and its top words</th><th scope="col">Effect size (d), bar scaled 0 to 1</th><th scope="col">d</th><th scope="col">95% CI</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p id="note" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <noscript><p>Before COVID-19 the top theme was free open-access medical education (d 0.44). During COVID-19 it was healthy behaviors during COVID-19 (d 0.83). Phase 4 (January to March 2022) had no significant topics. Tables 1 and 2 in the linked PDF give every row.</p></noscript>
+  <figcaption>Only the top five topics per period are printed in the paper's tables. Topics absent from a period's list are not shown here and are not necessarily absent from the tweets. The same word list can carry different topic names in Table 1 and Table 2.</figcaption>
+</figure>
+<section>
+  <h2>How were tweets turned into topics?</h2>
+  <p>The researchers collected up to the 3,200 most recent tweets per physician, kept people who wrote at least 300 words, and grouped each person's words by month. A topic model found 200 word clusters. They then compared how strongly each cluster was linked to each period. They defined four pandemic phases from case counts: phase 1 (March to October 2020), phase 2 (November 2020 to April 2021), phase 3 (May to December 2021) and phase 4 (January to March 2022). The paper says all topics listed are significant at P &lt; .01 after correction for multiple comparisons.</p>
+  <p>The paper also reports that language-model estimates of anxiety, anger, depression and loneliness rose significantly during the pandemic. It shows these only as curves in Figure 1 without printed values, so this page does not reproduce them.</p>
+</section>
+<section>
+  <h2>What this can and cannot tell us</h2>
+  <ul>
+    <li>The study describes tweets, not people's inner states. It cannot tell us how any individual physician felt, and it should not be used to assess one.</li>
+    <li>The authors write that people who post are more inclined to share opinions and emotions, so they may be overrepresented.</li>
+    <li>Only Twitter was studied, and only physicians whose accounts could be identified, so results may not generalise to other platforms or to physicians with less identifiable accounts.</li>
+    <li>The study chose only the ten counties with the highest COVID-19 case counts, which the authors say introduces selection bias.</li>
+    <li>The approach did not account for post volume and is correlational, not causal.</li>
+    <li>Possible inconsistencies in the paper: it reports 471 final users, yet 536 physicians posting during the pandemic. The initial sample was 569 users and 199,368 posts.</li>
+  </ul>
+</section>
+<footer>
+  <p><cite>Investigating Social Media to Evaluate Emergency Medicine Physicians' Emotional Well-being During COVID-19</cite>. Anish K. Agarwal, Juhi Mittal, Annie Tran, Raina Merchant and Sharath Chandra Guntuku. <em>JAMA Network Open</em> 6(5), e2312708 (2023).</p>
+  <p>Topic names, top words and Cohen d with 95% confidence intervals are copied from Tables 1 and 2.</p>
+  <div class="links">
+    <a href="https://doi.org/10.1001/jamanetworkopen.2023.12708">Read the paper</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_XD-gHx7UXLsC.pdf#page=5">Tables 1 and 2 (PDF)</a>
+  </div>
+  <p><a href="/projects/2_public_health/">More research on public health and communication →</a></p>
+</footer>
+</main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+
+<script>
+(() => {
+  // Tables 1 and 2: [topic, top words as printed, d, CI low, CI high]
+  const P = [
+    {k:'Before COVID-19', dates:'January 1, 2018 to February 28, 2020 (Table 1)', rows:[
+      ['Free open-access medical education','#foamed, #meded, podcast, #foamped, check, roland, educator, #emconf, #emergencymedicine','0.44','0.38','0.50'],
+      ['Residency education','dr, residents, em, resident, conference, sim, teaching, #meded, learning, #whynuem','0.43','0.37','0.49'],
+      ['Gun violence','trauma, violence, gun, injuries, mass, children, injury, prevention, guns, police','0.37','0.32','0.44'],
+      ['Quality improvement in health care','data, tech, health care, #ehr, humanitarian, future, using, improve, clinical, systems','0.33','0.27','0.39'],
+      ['Professional resident associations','em, awesome, excited, emra, come, #emraleaders, #emraatacep18, meeting, conference, ready','0.33','0.27','0.39']]},
+    {k:'During COVID-19', dates:'March 1, 2020 to March 31, 2022 (Table 1)', rows:[
+      ['Healthy behaviors during COVID-19','covid, masks, #covid19, mask, testing, home, sick, wear, risk, protect','0.83','0.77','0.90'],
+      ['Pandemic response','pandemic, #covid19, public, health care, during, response, crisis, workers, country, covid-19','0.71','0.65','0.77'],
+      ['Vaccines and vaccination','vaccine, covid, vaccinated, vaccines, world, shot, #covid19, getting, flu, vaccination','0.60','0.53','0.66'],
+      ['Homelessness and unstable housing','cases, nyc, covid, homelessness, homeless, housing, shelters, #covid19, shelter, deaths','0.40','0.34','0.47'],
+      ['Emotional support for others','sorry, hope, well, re, hear, glad, soon, am, sending, doing','0.40','0.34','0.46']]},
+    {k:'Phase 1', dates:'March 1 to October 31, 2020 (Table 2)', rows:[
+      ['COVID-19 general','pandemic, #covid19, public, health care, during, response, crisis, workers, country, covid-19','0.51','0.44','0.59'],
+      ['Public health safety','covid, masks, #covid19, mask, testing, home, sick, wear, risk, protect','0.43','0.35','0.51'],
+      ['Mask wearing','wear, wearing, hair, mask, off, face, down, cut, scrubs, eye','0.28','0.20','0.35'],
+      ['Race and equity','black, racism, white, against, police, must, justice, social, race, racial','0.24','0.17','0.32'],
+      ['Stay at home','keep, stay, safe, going, mind, home, please, keeping, open, coming','0.23','0.16','0.31']]},
+    {k:'Phase 2', dates:'November 1, 2020 to April 30, 2021 (Table 2)', rows:[
+      ['Vaccination','vaccine, covid, vaccinated, vaccines, world, shot, #covid19, getting, flu, vaccination','0.36','0.28','0.43'],
+      ['Hope','happy, family, welcome, birthday, year, class, excited, wait, christmas, everyone','0.30','0.23','0.38'],
+      ['Political discourse','vote, president, trump, news, america, country, election, states, obama, debate','0.20','0.13','0.28'],
+      ['Medical students and residency match','em, #medtwitter, interview, program, residency, programs, #embound, match, students, #medstudenttwitter','0.17','0.09','0.24'],
+      ['Condolences','sorry, hope, well, re, hear, glad, soon, am, sending, doing','0.14','0.06','0.21']]},
+    {k:'Phase 3', dates:'May 1 to December 31, 2021 (Table 2)', rows:[
+      ['Vaccination','vaccine, covid, vaccinated, vaccines, world, shot, #covid19, getting, flu, vaccination','0.32','0.24','0.40'],
+      ['Teamwork','game, win, play, team, world, player, players, football, fan, big','0.19','0.11','0.26'],
+      ['Excitement in future','research, space, excited, program, team, learn, leadership, project, community, group','0.17','0.09','0.25'],
+      ['Congratulations','congrats, congratulations, dr, well, proud, amazing, deserved, friend, award, mentor','0.17','0.09','0.24'],
+      ['Opioid epidemic','use, opioid, drug, drugs, overdose, treatment, naloxone, opioids, epidemic, via','0.16','0.08','0.23']]},
+    {k:'Phase 4', dates:'January 1 to March 31, 2022 (Table 2)', rows:[]}
+  ];
+  const notes = [
+    'Before the pandemic the strongest topic was free open-access medical education, followed closely by residency education.',
+    'Across the whole pandemic the strongest topic was healthy behaviors during COVID-19 (d 0.83), the largest effect size printed in either table.',
+    'In phase 1 the topics were mostly about the pandemic itself, plus race and equity.',
+    'In phase 2 vaccination was the strongest topic, with hope and political discourse next.',
+    'In phase 3 vaccination was again first, alongside topics such as teamwork and the opioid epidemic.',
+    'The paper reports no significant topics in phase 4, so there is nothing to show. That is not the same as physicians tweeting about nothing.'
+  ];
+  const $ = id => document.getElementById(id);
+  const tabs = document.querySelector('.tabs');
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  P.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = p.k; b.dataset.i = i;
+    b.addEventListener('click', () => draw(i));
+    tabs.append(b);
+  });
+  function draw(i) {
+    const p = P[i];
+    for (const b of tabs.children) b.setAttribute('aria-pressed', String(+b.dataset.i === i));
+    $('when').textContent = p.k + ': ' + p.dates;
+    $('rows').innerHTML = p.rows.length ? p.rows.map(r =>
+      '<tr><th scope="row" class="t">' + esc(r[0]) + '<span class="w">' + esc(r[1]) + '</span></th>' +
+      '<td><span class="track" aria-hidden="true"><span class="bar" style="width:' + (100 * r[2]) + '%"></span></span></td>' +
+      '<td class="d"><b>' + r[2] + '</b></td><td class="ci">' + r[3] + ' to ' + r[4] + '</td></tr>').join('')
+      : '<tr><td colspan="4">No significant topics reported for this phase.</td></tr>';
+    $('note').textContent = notes[i];
+  }
+  draw(1);
+  $('explore').hidden = false;
+})();
+</script>
+</body>
+</html>

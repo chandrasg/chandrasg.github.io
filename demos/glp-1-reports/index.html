@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What side effects did people describe on Reddit? · Sharath Chandra Guntuku</title>
+<meta name="description" content="Explore reports of symptoms among Reddit users who described taking semaglutide or tirzepatide. Compare published results from the Nature Health study.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/glp-1-reports/">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/glp-1-reports/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What side effects did people describe on Reddit?">
+<meta property="og:description" content="From nausea to chills, see what people taking semaglutide or tirzepatide reported and what those reports can tell us.">
+<meta property="og:site_name" content="Sharath Chandra Guntuku">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+:root{--paper:#ffffff;--ink:#000000;--teal:#b509ac;--muted:#585858;--rust:#99451e;--rule:#cccccc;--shade:#efefef}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+nav,main{width:min(980px,100% - 40px);margin:auto}
+nav,.links,.tools,.views,label{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+nav,.tools{justify-content:space-between}
+nav{border-bottom:1px solid var(--rule);font-size:.92rem;padding:20px 0}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+p,figure,h1,h2,dl,dd{margin:0}
+header{padding:clamp(24px,4vw,44px) 0 24px}
+.kicker{font-weight:720;font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font:300 clamp(1.9rem,4.6vw,2.5rem)/1.2 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.035em;text-wrap:balance}
+h1{margin:11px 0 14px}
+h2{font-size:clamp(1.65rem,3.1vw,2.1rem);letter-spacing:-.02em;margin-bottom:12px}
+.lead{max-width:79ch;font-size:clamp(1rem,2vw,1.15rem)}
+figure,section,footer{border-top:1px solid var(--rule);padding:24px 0}
+.tools{margin:17px 0 14px}
+label{font-weight:620;gap:10px;font-size:.94rem}
+select,button{color:var(--ink);background:#ffffff;border:1px solid #868686;font:inherit;font-size:1rem;min-height:44px;border-radius:5px;padding:8px 12px;cursor:pointer}
+.views{gap:0;flex-wrap:nowrap}
+button{font-size:.92rem;font-weight:590;border-radius:5px 0 0 5px}
+button+button{border-radius:0 5px 5px 0;border-left:none}
+button:hover{background:var(--shade)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:focus-visible{position:relative;z-index:1}
+#base{font-size:.97rem;max-width:94ch}
+.axis,.row{display:grid;grid-template-columns:13rem minmax(0,1fr) 5.1rem 4.8rem;align-items:center;gap:12px;text-align:right;font-variant-numeric:tabular-nums}
+.axis{font-size:.8rem;color:var(--muted);font-weight:640;margin-top:18px}
+.ticks{display:flex;justify-content:space-between;position:relative}
+.ticks span{transform:translateX(-50%)}.ticks span:last-child{transform:translateX(50%)}
+.ticks span:nth-child(2){position:absolute;left:50%}
+.axis>span:first-child,.label,.series{text-align:left}
+.row{border-bottom:1px solid var(--rule);padding:11px 0;font-size:.96rem}
+.label{font-weight:630;line-height:1.3}
+.series{font-size:.82rem;font-weight:550}
+.track{background:linear-gradient(to right,transparent calc(50% - .5px),#c0c0c0 calc(50% - .5px),#c0c0c0 calc(50% + .5px),transparent calc(50% + .5px)),#ededed;display:block;height:14px}
+.bar{height:100%;display:block;background:currentColor}
+.line{color:var(--teal);display:grid;grid-template-columns:subgrid;grid-column:2/-1;align-items:center}
+.line.alt{color:var(--rust)}
+.line b{font-size:1.02rem}
+.count{color:var(--ink)}
+.split .label{grid-column:1/-1}
+.split .line{grid-column:1/-1}
+.split .row{row-gap:4px}
+#insight{margin:18px 0 10px;padding:13px 16px;border-left:3px solid var(--teal);background:var(--shade)}
+figcaption,footer,.small{font-size:.91rem;color:var(--muted)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:18px 0}
+dl div{border-left:1px solid var(--rule);padding-left:20px}
+dl div:first-child{padding:0;border:0}
+dt{color:var(--teal);font:normal 2.15rem/1.25 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+dd{font-size:.94rem}
+p+p,.links{margin-top:13px}
+footer{padding-bottom:44px}
+[hidden]{display:none}
+@media(max-width:740px){
+ nav,main{width:calc(100% - 32px)}nav{padding:15px 0;font-size:.84rem;gap:8px}
+ body{font-size:1rem}figure,section,footer{padding:20px 0}
+ .tools{gap:12px}label,.views{width:100%}select,button{flex:1;min-width:0;padding:8px 5px}
+ button{font-size:.87rem}select{max-width:75%}
+ .axis,.row{grid-template-columns:minmax(0,1fr) 4.45rem 3.6rem;gap:7px;font-size:.87rem}
+ .axis{font-size:.75rem}.axis>span:first-child{display:none}.ticks span:first-child,.ticks span:last-child{transform:none}
+ .label,.line,.series{grid-column:1/-1}
+ .line b{font-size:.91rem}.series{font-size:.8rem}
+ .split .row{row-gap:8px}.track{height:11px}
+ #base,#insight{font-size:.91rem}#insight{padding:11px 13px}
+ dl{display:block}dl div,dl div:first-child{display:grid;grid-template-columns:6.5rem 1fr;align-items:baseline;gap:8px;padding:10px 0;border:0;border-bottom:1px solid var(--rule)}
+ dt{font-size:1.68rem}dd,.small,figcaption,footer{font-size:.87rem}
+}
+@supports not (grid-template-columns:subgrid){
+ .line{display:grid;grid-template-columns:minmax(0,1fr) 5.1rem 4.8rem;column-gap:12px}
+ .series{grid-column:1/-1}
+}
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<main>
+<header>
+  <p class="kicker">Sehgal et al. · Nature Health · 2026</p>
+  <h1>What side effects did people describe on Reddit?</h1>
+  <p class="lead">Nausea came up most often when people taking semaglutide or tirzepatide described side effects. Some also mentioned changes in their periods or feeling unusually cold. Those reports point to questions for future studies.</p>
+</header>
+<figure aria-labelledby="heading">
+  <h2 id="heading">Which symptoms came up most often?</h2>
+  <p>These percentages describe people who reported a side effect on Reddit. They cannot tell us a patient’s risk or whether a medication caused a symptom.</p>
+  <div id="explore" hidden>
+    <div class="tools">
+      <label for="topic">Show
+        <select id="topic">
+          <option value="common">Most reported symptoms</option>
+          <option value="periods">Menstrual changes</option>
+          <option value="temperature">Temperature changes</option>
+        </select>
+      </label>
+      <div class="views" role="group" aria-label="Group reports by medication mentioned">
+        <button type="button" aria-pressed="true" data-view="all">All reports</button>
+        <button type="button" aria-pressed="false" data-view="split">By medication</button>
+      </div>
+    </div>
+    <p id="base"></p>
+    <div id="chart"></div>
+    <p id="insight" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <noscript><p>Of the 29,172 users who reported at least one side effect, 10,764 mentioned nausea (36.9%), 4,870 fatigue (16.7%) and 4,749 vomiting (16.3%). The linked tables give the full results.</p></noscript>
+  <figcaption>Each person counts once per symptom and may appear in several rows. For example, 2,917 people reported both nausea and vomiting. The scale changes from 0–40% for common symptoms to 0–2% for the other two views.</figcaption>
+</figure>
+<section>
+  <h2>How did posts become counts of people?</h2>
+  <dl>
+    <div><dt>410,198</dt><dd>posts and comments mentioned either medication across nine Reddit communities.</dd></div>
+    <div><dt>67,008</dt><dd>users described taking a medication themselves, across 172,679 posts and comments.</dd></div>
+    <div><dt>29,172</dt><dd>of those users (43.5%) described at least one side effect in the analysis.</dd></div>
+  </dl>
+  <p>The researchers used one language model to identify personal use and a second to match symptom descriptions to standard medical terms. They combined reports from each user across posts from May 2019 to June 2025. They excluded users whose only reported effect was weight loss.</p>
+  <p>People chose what to share. Someone with a difficult experience might be especially likely to post, and a person who posted might leave symptoms out. A report is a starting point for investigation.</p>
+</section>
+<footer>
+  <p><cite>Self-reported side effects of semaglutide and tirzepatide in online communities</cite>. Neil K. R. Sehgal, Jena Shaw Tronieri, Lyle Ungar and Sharath Chandra Guntuku. <em>Nature Health</em> 1, 806–811 (2026).</p>
+  <p>Selected results from Table 1 and Supplementary Tables 1–3. Some symptom names have been simplified for readers. The medication comparison includes only users who mentioned one of the two medications exclusively.</p>
+  <div class="links">
+    <a href="https://doi.org/10.1038/s44360-026-00108-y">Read the paper</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_0izLItjtcgwC.pdf#page=3">Table 1 (PDF)</a>
+    <a href="/assets/pdf/76_hrfUAAAAJ_0izLItjtcgwC.pdf#page=14">Medication groups (PDF)</a>
+    <a href="https://github.com/sehgal-neil/glp1-side-effects-analysis">Analysis code</a>
+  </div>
+  <p><a href="/projects/2_public_health/">More on public health →</a></p>
+</footer>
+</main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+<script>
+(() => {
+  // Table 1, then Supplementary Table 2. Each pair is [users, percent of group].
+  const groups = {
+    common: {
+      max: 40,
+      rows: [
+        ['Nausea', [10764,36.9], [7061,39.37], [2039,28.62]],
+        ['Fatigue', [4870,16.7], [2885,16.08], [1046,14.68]],
+        ['Vomiting', [4749,16.3], [3236,18.04], [789,11.07]],
+        ['Constipation', [4463,15.3], [2670,14.89], [918,12.88]],
+        ['Diarrhea', [3686,12.6], [2229,12.43], [888,12.46]],
+        ['Decreased appetite', [3371,11.6], [1999,11.14], [847,11.89]]
+      ],
+      all: 'Nausea was the most common report. Fatigue came second, just ahead of vomiting.',
+      split: 'Nausea led in both groups. The second most common report was vomiting in the semaglutide group and fatigue in the tirzepatide group.'
+    },
+    periods: {
+      max: 2,
+      rows: [
+        ['Bleeding between periods', [266,0.9], [156,0.87], [76,1.07]],
+        ['Heavy periods', [261,0.9], [145,0.81], [71,1.00]],
+        ['Irregular periods', [211,0.7], [114,0.64], [61,0.86]],
+        ['Menstrual disorder', [178,0.6], [101,0.56], [40,0.56]],
+        ['Painful periods', [168,0.6], [93,0.52], [51,0.72]]
+      ],
+      all: 'The study counted 266 users who mentioned bleeding between periods. The denominator includes everyone who reported a side effect, including people who do not menstruate.',
+      split: 'The study used the full reporting group for each medication. It could not estimate how often these symptoms occurred among people who menstruate.'
+    },
+    temperature: {
+      max: 2,
+      rows: [
+        ['Chills', [332,1.1], [140,0.78], [124,1.74]],
+        ['Feeling cold', [183,0.6], [71,0.40], [74,1.04]],
+        ['Hot flashes', [151,0.5], [76,0.42], [38,0.53]],
+        ['Fever', [139,0.5], [78,0.43], [39,0.55]]
+      ],
+      all: 'The researchers counted chills and feeling cold separately. A person who mentioned both appears in both rows.',
+      split: 'Similar numbers of people reported feeling cold in the two groups. The percentages differ because the groups were different sizes.'
+    }
+  };
+  const $ = id => document.getElementById(id);
+  const buttons = document.querySelectorAll('[data-view]');
+  const labels = ['', 'Semaglutide', 'Tirzepatide'];
+  let view = 'all';
+  function draw() {
+    const group = groups[$('topic').value];
+    const split = view === 'split';
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.view === view));
+    $('base').textContent = split
+      ? 'Among users reporting side effects, 17,937 mentioned only semaglutide and 7,125 only tirzepatide. The groups may differ in other ways, so these percentages cannot establish which drug is safer.'
+      : 'Each percentage uses the same base of 29,172 users who reported at least one side effect.';
+    const chart = $('chart');
+    chart.classList.toggle('split', split);
+    chart.innerHTML = '<div class="axis" aria-hidden="true"><span>Symptom</span><span class="ticks"><span>0%</span><span>' + group.max / 2 + '%</span><span>' + group.max + '%</span></span><span>Share</span><span>Users</span></div>';
+    for (const [name,...values] of group.rows) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = '<span class="label">' + name + '</span>';
+      for (const i of (split ? [1,2] : [0])) {
+        const [count, percent] = values[i];
+        const line = document.createElement('div');
+        line.className = 'line' + (i === 2 ? ' alt' : '');
+        if (split) line.innerHTML = '<span class="series">' + labels[i] + '</span>';
+        line.innerHTML += '<span class="track" aria-hidden="true"><span class="bar" style="width:' + (100 * percent / group.max) + '%"></span></span><b>' +
+          percent.toFixed(split ? 2 : 1) + '%</b><span class="count">' + count.toLocaleString('en-US') + '<span class="sr-only"> users</span></span>';
+        row.append(line);
+      }
+      chart.append(row);
+    }
+    $('insight').textContent = group[view];
+  }
+  $('topic').addEventListener('change', draw);
+  for (const button of buttons) button.addEventListener('click', () => { view = button.dataset.view; draw(); });
+  draw();
+  $('explore').hidden = false;
+})();
+</script>
+</body>
+</html>

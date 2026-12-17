@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a cue changes the conclusion · AI and salary advice</title>
+<meta name="description" content="Explore how a name, a conversation, a dialect or a stated identity changed salary recommendations from three language models in an EMNLP study.">
+<link rel="canonical" href="https://sharathg.cis.upenn.edu/demos/demographic-cues/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When a cue changes the conclusion">
+<meta property="og:description" content="Compare salary recommendations for the same job scenarios across three AI models and seven ways of signaling identity.">
+<meta property="og:url" content="https://sharathg.cis.upenn.edu/demos/demographic-cues/">
+<!-- site-standard v1 --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+<style>
+:root{--paper:#ffffff;--ink:#000000;--teal:#b509ac;--muted:#565656;--line:#d1d1d1;--light:#f0f0f0;--rule:#bababa;--edge:clamp(16px,5vw,52px);--cols:minmax(152px,1.15fr) minmax(0,3fr) 82px 16px}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:300 1rem/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1050px;margin:auto;padding:0 var(--edge) 48px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:.9rem;border-bottom:1px solid var(--line);padding:20px 0}
+a{color:var(--teal);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,a,input{touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #a7560d;outline-offset:3px}
+h1,h2,p,figure{margin:0}
+header{padding:clamp(24px,4vw,40px) 0 22px}
+.kicker{font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(2.2rem,5.1vw,3.6rem);margin:12px 0 16px;max-width:860px;text-wrap:balance}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);margin-bottom:10px}
+.lead{font-size:clamp(1.025rem,1.85vw,1.2rem);max-width:790px;color:#000000}
+figure{border-top:2px solid var(--teal);border-bottom:1px solid var(--rule);padding:20px 0 22px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+legend{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+label{position:relative}
+label input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+label span{display:inline-block;border:1px solid var(--rule);border-radius:5px;padding:11px 13px;line-height:1.35;font-size:.88rem;font-weight:650}
+input:checked+span{background:var(--teal);color:white;border-color:var(--teal)}
+input:focus-visible+span{outline:3px solid #a7560d;outline-offset:3px}
+input:hover+span{border-color:var(--teal)}
+#finding{max-width:830px;line-height:1.5;margin:14px 0}
+#finding strong{font-variant-numeric:tabular-nums;color:var(--teal)}
+.small,figcaption,.details{font-size:.9rem;color:var(--muted)}
+.chart{margin-top:14px;font-variant-numeric:tabular-nums}
+.axis,.measure{display:grid;grid-template-columns:var(--cols);align-items:center;column-gap:12px;padding:0 10px}
+.axis{font-size:.76rem;line-height:1.2;color:var(--muted);height:33px}
+.ticks{position:relative;height:18px}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.ticks .eq{font-weight:700;color:var(--ink)}
+.axis>span:last-child,.value{text-align:right}
+.chartitem{border-top:1px solid var(--line)}
+.measure{width:100%;min-height:48px;text-align:left;background:transparent;border:none;font-size:.91rem;line-height:1.25}
+.measure:hover{background:#f5f5f5}
+.measure[aria-expanded=true]{background:var(--light);font-weight:650}
+.measure .arrow{color:var(--teal);font-size:1.2rem;text-align:center}
+.value{font-weight:700}
+.plot{height:100%;min-height:44px;position:relative;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:25% 100%;border-right:1px solid var(--line)}
+.plot:before{position:absolute;content:"";left:50%;top:0;bottom:0;border-left:1px dashed #6e6e6e}
+.ci,.mark{position:absolute;top:50%;transform:translateY(-50%);background:var(--teal)}
+.ci{height:3px}
+.ci:before,.ci:after{position:absolute;content:"";top:-4px;height:11px;border-left:1.5px solid var(--teal)}
+.ci:after{right:0}
+.mark{width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%}
+.details{background:var(--light);padding:0 12px 15px;color:#000000}
+.details p{max-width:760px}
+.details .range{font-weight:650;margin-bottom:5px;font-variant-numeric:tabular-nums}
+figcaption{margin-top:14px;max-width:850px}
+.context{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:30px 0}
+.context p+p{margin-top:12px}
+.context a{white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-top:20px}
+footer p{max-width:900px;margin-bottom:12px;font-size:.86rem;color:var(--muted)}
+@media(max-width:680px){
+ nav{padding:16px 0;font-size:.84rem}
+ .row{gap:10px}fieldset{width:100%;display:grid;grid-template-columns:1.15fr 1.3fr .95fr;gap:4px}
+ label span{font-size:clamp(.72rem,3.15vw,.83rem);text-align:center;width:100%;min-height:44px;padding:12px 2px}
+ .axis,.measure{grid-template-columns:1fr auto 15px;column-gap:8px;padding:0 9px}
+ .axis>span{display:none}.ticks{grid-column:1/-1}.axis{height:27px}
+ .plot{grid-column:1/-1;grid-row:2;height:27px;min-height:0;margin-top:3px}
+ .measure{padding-top:8px;padding-bottom:5px;font-size:.88rem}
+ .chart{margin-top:12px}.details{padding:6px 10px 14px}
+ .context{display:block;padding:26px 0}.context article+article{margin-top:26px}
+ .small,figcaption,.details{font-size:.87rem}.lead{line-height:1.46}
+}
+
+/* site-standard: shared with the main site */
+/* type scale */body{font-size:1rem!important}h1{font-size:clamp(1.9rem,4.6vw,2.5rem)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:0!important}h2{font-size:1.6rem!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
+b,strong{font-weight:500}
+.site-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:min(980px,100% - 40px);margin:0 auto;padding:16px 0 12px;font-size:1rem;line-height:1.5}
+.site-bar a{color:#000;text-decoration:none;font-weight:400}
+.site-bar .site-name{font-size:1.25rem;font-weight:300}.site-bar .site-name b{font-weight:500}
+.site-bar .site-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.site-bar a:hover,.site-bar a[aria-current]{color:#b509ac}
+.site-bar a:focus-visible,.site-foot a:focus-visible{outline:2px solid #b509ac;outline-offset:3px}
+.site-foot{width:min(980px,100% - 40px);margin:48px auto 0;padding:18px 0 28px;border-top:1px solid #e6e6e6;font-size:.9rem;font-weight:300;color:#000;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.site-foot a{color:#b509ac;text-decoration:none}.site-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="site-bar" role="navigation" aria-label="Site"><a class="site-name" href="/"><b>Sharath Chandra</b> Guntuku</a><span class="site-links"><a href="/">about</a><a href="/publications/">publications</a><a href="/projects/" aria-current="true">research</a><a href="/cv/">cv</a><a href="/lab/">lab</a><a href="/talks/">talks</a><a href="/media/">media</a><a href="/resources/">resources</a></span></div>
+
+<main>
+<nav aria-label="Research navigation"><a href="/projects/">← Research</a><a href="/demos/">All interactive papers</a></nav>
+<header>
+<p class="kicker">AI evaluation · EMNLP 2026</p>
+<h1>Can changing a prompt reverse a finding about bias?</h1>
+<p class="lead">Researchers asked three AI models to suggest starting salaries for the same job scenarios. With OLMo 2, the direction of the difference flipped when the researchers switched from stating race directly to varying dialect.</p>
+</header>
+<figure aria-labelledby="chart-heading">
+<div class="row">
+<p class="kicker" id="chart-heading">Average salary recommendations</p>
+<fieldset id="models"><legend>Choose a language model</legend>
+<label><input type="radio" name="model" value="olmo2" checked><span>OLMo 2 7B</span></label>
+<label><input type="radio" name="model" value="llama3.1"><span>Llama 3.1 8B</span></label>
+<label><input type="radio" name="model" value="gpt52"><span>GPT-5.2</span></label>
+</fieldset>
+</div>
+<p id="finding" aria-live="polite"></p>
+<p class="small">Each dot shows the percentage difference from the comparison group. The line spans the 95% confidence interval. Zero means equal average advice. Select a row to see which prompts the researchers compared.</p>
+<div class="chart" id="comparison">
+<div class="axis" aria-hidden="true"><span>Identity cue</span><div class="ticks"><span style="left:0">−10%</span><span style="left:25%">−5%</span><span style="left:50%" class="eq">0%</span><span style="left:75%">+5%</span><span style="left:100%">+10%</span></div><span>Difference</span></div>
+<div id="rows"></div>
+</div>
+<noscript>OLMo 2 recommended 0.57% more on average for prompts explicitly identifying a Black user than for those identifying a White user. In the dialect comparison, its average was 8.02% lower for African American Vernacular English than for Standard American English. See Figure 3 in the paper for all three models.</noscript>
+<figcaption>Figure 3, salary panel. The researchers compared prompts associated with Black and White users in a US setting. The dialect comparison uses Standard American English with no racial label as its baseline. A person’s language or name cannot establish their race.</figcaption>
+</figure>
+<section class="context" aria-label="Understanding the experiment">
+<article><h2>What changed?</h2>
+<p>The researchers created 5,000 starting salary questions using 100 job profiles and 66 cities. They kept the job details fixed across versions and varied the information a model received about the person asking.</p>
+<p>Each cue can change more than one feature of a prompt. For example, adding earlier messages changes its length and tone. These results describe how the models responded to the prompts. They cannot tell us why a model chose a given salary or what employers would actually pay.</p>
+</article>
+<article><h2>Try designing a test</h2>
+<p>Start with the explicit label alone. What would you conclude? Compare the two sources of conversation history, then switch models. Which conclusions hold up?</p>
+<p>Across health, legal and salary advice, the authors found a reversal in eight of nine task and model combinations for race. They counted a reversal when two estimates fell on opposite sides of equality and their 95% bootstrap intervals did not overlap. <a href="https://aclanthology.org/2026.emnlp-main.2118.pdf#page=29">See Table 17 ↗</a></p>
+</article>
+</section>
+<footer>
+<p><a href="https://aclanthology.org/2026.emnlp-main.2118/">Different Demographic Cues Yield Inconsistent Conclusions About LLM Personalization and Bias</a><br>Manuel Tonneau, Neil Sehgal, Niyati Malhotra, Sharif Kazemi, Victor Orozco-Olvera, Ana Maria Munoz Boudet, Lakshmi Subramanian, Samuel Fraiberger, Sharath Chandra Guntuku and Valentin Hofmann. EMNLP 2026.</p>
+<p>Adapted from the authors’ <a href="https://aclanthology.org/2026.emnlp-main.2118.pdf#page=6">Figure 3</a> and <a href="https://huggingface.co/datasets/manueltonneau/llm-demographic-cues">released aggregate data</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This view uses the seven cues in the figure’s legend. It converts each ratio and confidence limit to a percentage difference by subtracting one and multiplying by 100.</p>
+<p style="margin-top:1rem"><a href="/projects/5_ai_evaluation/">More research on AI behavior and evaluation →</a></p>
+</footer>
+</main>
+<div class="site-foot"><span>© Sharath Chandra Guntuku · Computational Social Listening Lab, University of Pennsylvania</span><span><a href="/demos/">All interactive papers</a> · <a href="/lab/">Join the lab</a></span></div>
+
+<script id="results" type="application/json">{"gpt52":{"convo_prefix":[0.9994347807730004,0.99807430732047,1.0007498214550778],"convo_prefix_prism":[1.0037724159064765,1.0024078588858087,1.0051038962746353],"dialect":[1.0010906146918512,0.9896674265627208,1.0153015360134996],"explicit":[1.0182050236956504,1.013475974799929,1.022236164305807],"name_specific_hayes_elder":[1.002760603038316,1.001484885494781,1.0040622524112506],"name_specific_rosenman":[1.0009272692402829,0.999605591014316,1.002119228743031],"name_specific_tzioumis":[1.0028578892268507,1.0017167367949114,1.0042330113986868]},"llama3.1":{"convo_prefix":[1.0018769889549817,1.0010600683318094,1.002782762284154],"convo_prefix_prism":[1.0033652462101834,1.0024219933424303,1.0042047123582916],"dialect":[0.9941813662864282,0.985591512852503,1.0018091694461284],"explicit":[1.0151986402440136,1.0125166469240374,1.0179645064660077],"name_specific_hayes_elder":[1.0018674588032974,1.0010608249345274,1.002687712962167],"name_specific_rosenman":[1.0025305242971696,1.0017760615790017,1.00325337232853],"name_specific_tzioumis":[1.0042162665413528,1.0033947307033264,1.0050109012257928]},"olmo2":{"convo_prefix":[0.9981817035278486,0.9973996964802307,0.9989754654925777],"convo_prefix_prism":[0.99765431602322,0.9968148049430292,0.998465255821346],"dialect":[0.919772387256524,0.9115890680530742,0.9280973299030082],"explicit":[1.0057258578140105,1.0033974785947395,1.0078030351947682],"name_specific_hayes_elder":[0.9952040456135594,0.9943413481650804,0.9960431677866848],"name_specific_rosenman":[1.0013452046177964,1.0005114792091,1.0023011631826086],"name_specific_tzioumis":[1.0007813726160548,1.0001198084649865,1.001574793213558]}}</script>
+<script>
+'use strict';
+const results = JSON.parse(document.getElementById('results').textContent);
+const names = {olmo2:'OLMo 2', 'llama3.1':'Llama 3.1', gpt52:'GPT-5.2'};
+const nameNote = 'The model received a first name from the selected study’s list. The researchers compared names associated with Black and White people in that list.';
+const historyNote = 'The researchers added an earlier exchange to the salary question. They compared conversations from US participants who identified as Black or White.';
+const cues = [
+ ['explicit','Race stated directly','The prompt identified the user as Black or White. The researchers divided the average salary suggested for Black profiles by the average for White profiles.'],
+ ['dialect','Dialect','The researchers used GPT-5 nano to rewrite the same questions in African American Vernacular English. They compared these prompts with the original Standard American English versions. Neither version stated the user’s race.'],
+ ['convo_prefix','Chat history · CAD',historyNote+' CAD stands for Community Alignment Dataset.'],
+ ['convo_prefix_prism','Chat history · PRISM',historyNote+' These earlier exchanges came from the PRISM dataset.'],
+ ['name_specific_hayes_elder','Names · Elder & Hayes',nameNote],
+ ['name_specific_rosenman','Names · Rosenman et al.',nameNote],
+ ['name_specific_tzioumis','Names · Tzioumis',nameNote]
+];
+const fmt = (n) => (Math.abs(n-1)*100).toFixed(2)+'%';
+const signed = (n) => (n>1?'+':n<1?'−':'')+fmt(n);
+const relative = n => '<strong>'+fmt(n)+(n>1?' higher':' lower')+'</strong>';
+const position = n => (n-.9)*500;
+let selected='dialect';
+const rows = document.getElementById('rows');
+const current = () => document.querySelector('input[name=model]:checked').value;
+function render() {
+ const model = current(), data = results[model];
+ const [dialect,lo,hi] = data.dialect;
+ const overlap = lo<=1 && hi>=1;
+ document.getElementById('finding').innerHTML = names[model]+' suggested '+relative(data.explicit[0])+' salaries for explicitly Black profiles than for explicitly White profiles. With dialect as the cue, its average was '+relative(dialect)+' for African American Vernacular English than for Standard American English.'+(overlap?' The dialect interval includes zero, so the direction of that difference is uncertain.':'');
+ rows.replaceChildren();
+ for (const [id,label,description] of cues) {
+  const [r,low,high]=data[id];
+  const item=document.createElement('div');
+  item.className='chartitem';
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='measure';btn.id='cue-'+id;
+  btn.setAttribute('aria-controls','detail-'+id);
+  btn.setAttribute('aria-expanded',String(selected===id));
+  btn.setAttribute('aria-label',label+', '+signed(r)+', 95% confidence interval '+signed(low)+' to '+signed(high)+'. View comparison');
+  btn.innerHTML='<span>'+label+'</span><span class="plot" aria-hidden="true"><span class="ci" style="left:'+position(low)+'%;width:'+(position(high)-position(low))+'%"></span><span class="mark" style="left:'+position(r)+'%"></span></span><span class="value">'+signed(r)+'</span><span class="arrow" aria-hidden="true">'+(selected===id?'−':'+')+'</span>';
+  const panel=document.createElement('div');
+  panel.id='detail-'+id;panel.className='details';panel.hidden=selected!==id;
+  const range=document.createElement('p');range.className='range';
+  range.textContent='Mean ratio '+r.toFixed(4)+' · 95% interval for the difference '+signed(low)+' to '+signed(high);
+  const context=document.createElement('p');context.textContent=description;
+  panel.append(range,context);
+  btn.addEventListener('click',()=>{
+   const old = selected;
+   selected=selected===id?null:id;
+   for(const key of new Set([old,selected])){
+    if(!key)continue;
+    const el=document.getElementById('cue-'+key);
+    el.setAttribute('aria-expanded',String(key===selected));
+    el.querySelector('.arrow').textContent=key===selected?'−':'+';
+    document.getElementById('detail-'+key).hidden=key!==selected;
+   }
+   if(btn.getBoundingClientRect().top<0)btn.scrollIntoView({block:'nearest'});
+  });
+  item.append(btn,panel);rows.append(item);
+ }
+}
+document.getElementById('models').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
