@@ -238,7 +238,7 @@ html[data-theme="dark"] .india { @include india-dark; }
 @media (max-width: 520px) {
   .india {
     .india-masthead nav { gap: .6rem; }
-    .india-masthead a[href="#projects"] { display: none; }
+    .india-masthead .india-project-link { display: none; }
     .india-introduction { padding: 2rem 0 1.7rem; }
     h1 { font-size: clamp(2.24rem, 10.7vw, 3.45rem); line-height: 1.04; }
     .india-leads { font-size: .91rem; line-height: 1.5; }
