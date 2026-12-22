@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="only light">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
     {% assign canonical = page.url | absolute_url %}
     {% capture heading %}{{ page.title }} | Penn Engineering &amp; CASI{% endcapture %}
     <title>{{ heading }}</title>
@@ -17,21 +17,26 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ canonical }}">
     <meta property="og:description" content="{{ page.description | escape }}">
-    <meta property="og:image" content="{{ page.og_image | absolute_url }}">
+    <meta property="og:image" content="{{ page.share_image | absolute_url }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{{ page.art_description | escape }}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/india-mark.svg' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/initiative.css' | relative_url }}?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/initiative.css' | relative_url }}?v=3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
+        "@type": "ResearchProject",
         "name": {{ page.title | jsonify }},
         "url": {{ canonical | jsonify }},
         "description": {{ page.description | jsonify }},
-        "author": [
-          {"@type": "Person", "name": "Gareth Nellis", "affiliation": "Center for the Advanced Study of India"},
-          {"@type": "Person", "name": "Sharath Chandra Guntuku", "affiliation": "Penn Engineering"}
+        "member": [
+          {"@type": "Person", "name": "Gareth Nellis", "affiliation": "Center for the Advanced Study of India, University of Pennsylvania"},
+          {"@type": "Person", "name": "Sharath Chandra Guntuku", "affiliation": "Penn Engineering, University of Pennsylvania"}
         ]
       }
     </script>
@@ -39,23 +44,28 @@
   </head>
   <body class="india" id="initiative">
     <a class="india-skip" href="#main">Skip to content</a>
-    <header class="india-masthead">
+    <header class="india-top">
       <div class="india-width">
-        <div class="india-partners">
-          <a href="https://www.seas.upenn.edu/">Penn Engineering</a>
-          <a href="https://casi.sas.upenn.edu/" title="Center for the Advanced Study of India"><span class="india-long">Center for the Advanced Study of India (CASI)</span><span class="india-short">CASI<span class="india-expansion">, Center for the Advanced Study of India</span></span></a>
+        <div class="india-brand">
+          <a class="india-name" href="#initiative">Human-Centered AI <b>for India</b></a>
+          <span class="india-partners">
+            <a href="https://www.engineering.upenn.edu/">Penn Engineering</a>
+            <a href="https://casi.sas.upenn.edu/" title="Center for the Advanced Study of India">CASI<span class="india-hidden">, Center for the Advanced Study of India</span></a>
+          </span>
         </div>
         <nav aria-label="Initiative">
-          <a class="india-project-link" href="#projects">Projects</a>
-          <a href="#team">Work with us</a>
+          <a class="india-wide" href="#projects">Projects</a>
+          <a class="india-wide" href="#team">Team</a>
+          <a href="#support">Work with us</a>
         </nav>
       </div>
     </header>
     <main class="india-width" id="main" tabindex="-1">{{ content }}</main>
-    <footer class="india-footer">
+    <footer class="india-foot">
       <div class="india-width">
-        <a href="#initiative"><img src="{{ '/assets/img/india-mark.svg' | relative_url }}" width="36" height="36" alt="">{{ page.title }}</a>
-        <a href="#initiative">Back to top <span aria-hidden="true">↑</span></a>
+        <p>{{ page.title }} is a research initiative of faculty at <a href="https://www.engineering.upenn.edu/">Penn Engineering</a> and the <a href="https://casi.sas.upenn.edu/">Center for the Advanced Study of India</a>, University of Pennsylvania.</p>
+        <p>The illustration was generated with AI. It shows fictional scenes, not study participants. Page updated {{ page.updated }}.</p>
+        <p><a href="#initiative">Back to top <span aria-hidden="true">↑</span></a></p>
       </div>
     </footer>
   </body>

@@ -2,38 +2,68 @@
 layout: india
 title: Human-Centered AI for India
 permalink: /india/
-description: The conversations that shape health, learning and culture. Through Samvaad, Bolo and Kahani, researchers at Penn Engineering and CASI explore how AI can support human communication.
+description: Three research projects on the conversations that shape health, learning and culture in India. Samvaad, Bolo and Kahani are led by faculty at Penn Engineering and CASI.
 og_image: /assets/img/ai-for-india.webp
+share_image: /assets/img/india-share.jpg
 art_description: Illustration of a health worker taking a call, a student speaking into a tablet and a screenwriter working on a film set.
+updated: December 2026
 nav: false
 ---
 {% assign studies = site.data.interactive_papers %}
 <article aria-labelledby="india-title">
-  <header class="india-introduction">
+  <header class="india-intro">
+    <p class="india-kicker">Penn Engineering &nbsp;·&nbsp; Center for the Advanced Study of India</p>
     <h1 id="india-title">{{ page.title }}</h1>
-    <p class="india-intro">The conversations that shape health, learning and culture.</p>
-    <p class="india-leads">Co-led by <a href="https://garethnellis.github.io/">Gareth Nellis</a> at CASI and <a href="{{ '/' | relative_url }}">Sharath Chandra Guntuku</a> at Penn Engineering.</p>
+    <p class="india-tagline">The conversations that shape health, learning and culture.</p>
+    <p class="india-dek">A health worker counsels a family by phone. A student tries a full sentence in English. A film script decides who is shamed, and for what. We study moments like these with partners in India, and we build and test AI tools that help people prepare for them.</p>
+    <p class="india-leads">Led by <a href="https://garethnellis.github.io/">Gareth Nellis</a> at CASI and <a href="{{ '/' | relative_url }}">Sharath Chandra Guntuku</a> at Penn Engineering, with <a href="https://www.microsoft.com/en-us/research/people/mohja/">Mohit Jain</a> at Microsoft Research India.</p>
   </header>
 
   <img class="india-art" src="{{ page.og_image | relative_url }}" width="2172" height="724" fetchpriority="high"
        alt="{{ page.art_description | escape }}">
-  <nav id="projects" class="india-nav" tabindex="-1" aria-label="India projects">
-    <a class="samvaad" href="#samvaad">Samvaad<span>Listening in health care</span></a>
-    <a class="bolo" href="#bolo">Bolo<span>Speaking up in class</span></a>
-    <a class="kahani" href="#kahani">Kahani<span>Telling stories on screen</span></a>
+
+  <nav id="projects" class="india-cards" tabindex="-1" aria-label="India projects">
+    <a href="#samvaad">
+      <img src="{{ '/assets/img/india-samvaad.webp' | relative_url }}" width="520" height="520" alt="" loading="lazy">
+      <strong>Samvaad <span lang="hi">संवाद</span></strong>
+      <span>Counseling practice for community health workers</span>
+      <em>Field study, 2026 preprint. Practice tool in testing.</em>
+    </a>
+    <a href="#bolo">
+      <img src="{{ '/assets/img/india-bolo.webp' | relative_url }}" width="520" height="520" alt="" loading="lazy">
+      <strong>Bolo <span lang="hi">बोलो</span></strong>
+      <span>Spoken English practice in schools</span>
+      <em>Field study, CHI 2026. Classroom studies planned.</em>
+    </a>
+    <a href="#kahani">
+      <img src="{{ '/assets/img/india-kahani.webp' | relative_url }}" width="520" height="520" alt="" loading="lazy">
+      <strong>Kahani <span lang="hi">कहानी</span></strong>
+      <span>What film dialogue shows about social norms</span>
+      <em>Film analysis, NAACL 2025. Audience studies proposed.</em>
+    </a>
   </nav>
 
-  <section class="india-project samvaad" id="samvaad" tabindex="-1" aria-labelledby="samvaad-title">
-    <h2 id="samvaad-title">Samvaad <span lang="hi">संवाद</span> <span>Dialogue</span></h2>
+  <section class="india-thread" aria-labelledby="thread-title">
+    <h2 id="thread-title">Information is rarely the hard part</h2>
+    <p>A health worker knows the facts about contraception, but the caller’s worry is who will look after her children. A student knows the words, but is nervous about speaking in front of classmates. Film dialogue shows which choices get treated as shameful. We study this social side of communication and test whether AI can give people a place to rehearse.</p>
+    <p>Samvaad and Bolo build and test practice tools. Kahani measures what stories show. It doesn’t yet test what audiences take from them.</p>
+  </section>
+
+  <section class="india-project" id="samvaad" tabindex="-1" aria-labelledby="samvaad-title">
+    <p class="india-kicker">Health &nbsp;·&nbsp; Rajasthan</p>
+    <h2 id="samvaad-title">Samvaad <span lang="hi">संवाद</span> <span class="india-gloss">Dialogue</span></h2>
     <div class="india-columns">
       <div>
-        <h3>What does a health worker learn by listening?</h3>
-        <p>In rural Rajasthan, 20 community health workers, known as Accredited Social Health Activists (ASHAs), took part in simulated family planning calls. When a caller raised a concern about childcare or family pressure, workers often explained the health facts again. The practical problem could go unresolved.</p>
-        <p>With <a href="https://www.khushibaby.org/">Khushi Baby</a> and Microsoft Research India, we’re developing a Hindi phone tool for practice. In the prototype, an AI plays the caller. The worker can try an exchange again after feedback, for instance on how to distinguish a caller’s wishes from pressure she feels at home. We’re testing the prototype internally before asking ASHAs how well it reflects the conversations they have with families.</p>
+        <h3>When explaining again isn’t enough</h3>
+        <p>India’s community health workers, known as Accredited Social Health Activists (ASHAs), counsel families on decisions as personal as contraception. In rural Rajasthan, 20 ASHAs each took a family planning call in Hindi. The caller was a nonprofit staff member following a script. Workers were told right after the call and decided whether the recording could be used.</p>
+        <p>When the caller’s worry was social or practical, such as who would look after her children, workers often answered with health-risk arguments or general reassurance. One worker said of the families she visits, “We are tired of explaining, they just don’t understand.” A smaller number of replies took up the worry itself or left the decision with the caller.</p>
+        <h4>What we’re building</h4>
+        <p>With <a href="https://www.khushibaby.org/">Khushi Baby</a> and Microsoft Research India, we’re developing a Hindi phone tool for practice. An AI plays the caller, and the worker can try an exchange again after feedback. In the first study, 16 ASHAs completed a conversation with an earlier voice chatbot, and 14 commented favorably on its realism or ease of use. The current prototype is in internal testing. Next we’ll ask ASHAs how well it reflects the conversations they have with families.</p>
+        <p class="india-limit"><strong>Not yet known.</strong> Whether practice changes how workers counsel families. The study was small, took place in one district and didn’t measure learning or health outcomes.</p>
       </div>
       <aside class="india-study" aria-labelledby="call-title">
-        <h4 id="call-title">A simulated call</h4>
-        <p>A woman asks who will look after her children while she recovers. The health worker suggests the caller’s daughter and in-laws could help.</p>
+        <h4 id="call-title">One call from the study</h4>
+        <p>A woman asks who will look after her children while she recovers from a sterilization procedure. The health worker says her eldest daughter and in-laws will help.</p>
         <details>
           <summary>What did the reply assume?</summary>
           <p>Would her relatives be available? Would she want them involved? The reply also leaves open whether she wants the procedure at all.</p>
@@ -41,66 +71,93 @@ nav: false
         <a class="india-action" href="{{ studies.roleplay.url | relative_url }}">Explore the conversation <span aria-hidden="true">→</span></a>
       </aside>
     </div>
-    <p class="india-cite"><a href="{{ studies.roleplay.paper }}">“We Are Tired of Explaining”</a> &nbsp; Sehgal et al., 2026 preprint</p>
+    <p class="india-cite"><a href="{{ studies.roleplay.paper }}">“We Are Tired of Explaining”: Communication Practice and AI Roleplay Training for Community Health Workers in Rural India</a>. Sehgal, Rai, Matam, Gupta, Abdullah, Jain and Guntuku. 2026 preprint, not yet peer reviewed.</p>
     <div class="india-related">
-      <h3>Related work with AIIMS New Delhi</h3>
-      <p>How can a clinical team prepare to tell parents that their newborn’s condition has worsened? With colleagues at the All India Institute of Medical Sciences in New Delhi, we’re developing MedConv, a prototype for doctors and nurses to rehearse difficult conversations in Hindi. This work builds on <a href="https://arxiv.org/abs/2507.02122">PAL, our earlier study of simulated patients</a>.</p>
+      <h4>Related work with AIIMS New Delhi</h4>
+      <p>How can a clinical team prepare to tell parents that their newborn’s condition has worsened? With colleagues at the All India Institute of Medical Sciences in New Delhi, we’re developing MedConv, a prototype for doctors and nurses to rehearse difficult conversations in Hindi. It builds on <a href="https://arxiv.org/abs/2507.02122">PAL</a>, a 2025 study in which 17 physicians and medical students in the US practiced palliative care conversations with an AI patient.</p>
     </div>
   </section>
 
-  <section class="india-project bolo" id="bolo" tabindex="-1" aria-labelledby="bolo-title">
-    <h2 id="bolo-title">Bolo <span lang="hi">बोलो</span> <span>Speak</span></h2>
+  <section class="india-project" id="bolo" tabindex="-1" aria-labelledby="bolo-title">
+    <p class="india-kicker">Learning &nbsp;·&nbsp; Delhi and Maharashtra</p>
+    <h2 id="bolo-title">Bolo <span lang="hi">बोलो</span> <span class="india-gloss">Speak</span></h2>
     <div class="india-columns">
       <div>
-        <h3>What helps students speak up in English?</h3>
-        <p>For six days, 23 students at four low-fee schools in Delhi practiced English with ChatFriend, a voice chatbot. Together with Ashoka University, we also interviewed six teachers and five principals. Students valued the privacy of practicing at home. Most principals wanted students to start in class.</p>
+        <h3>Where can a nervous student practice speaking English?</h3>
+        <p>In four low-fee private schools in Delhi, 23 students in grades 7 and 8 practiced spoken English with ChatFriend, a voice chatbot prototype, in short supervised sessions over six days. We ran the study with Ashoka University’s Centre for Social and Behaviour Change and also interviewed six teachers and five principals.</p>
+        <p>Before the study, most students conveyed anxiety about speaking English. Students and teachers described the chatbot as a place to practice without being judged. Most students said they would rather use it at home, for privacy. Three of the five principals wanted to start in the classroom and move to homework later. Speech recognition errors and slow connections set some students back.</p>
+        <h4>What we’re planning</h4>
         <p>With <a href="https://pehlayakshar.org/">Pehlay Akshar Foundation</a> and Microsoft Research India, we’re designing speaking activities for middle school students in Maharashtra. Can students take what they practice on a shared tablet into a conversation with a new person? A second proposed study asks how teachers could use colleagues’ classroom examples to help reluctant speakers participate.</p>
+        <p class="india-limit"><strong>Not yet known.</strong> Whether practice improves students’ English. The Delhi study didn’t test students before or after, and a researcher was present at every session.</p>
       </div>
       <aside class="india-study" aria-labelledby="questions-title">
-        <h4 id="questions-title">Students asking questions</h4>
-        <p>Share of conversations in which a student initiated a question</p>
+        <h4 id="questions-title">From day one to day five</h4>
+        <p>Conversations in which a student asked a question of their own</p>
         <div class="india-bar">Day 1 <span aria-hidden="true"><i style="width:36%"></i></span> 36%</div>
         <div class="india-bar">Day 5 <span aria-hidden="true"><i style="width:65%"></i></span> 65%</div>
-        <p class="india-note">Approximate shares for the 17 students who attended at least five days. The study didn’t measure lasting gains in fluency.</p>
+        <p>Students who mostly spoke English during the session</p>
+        <div class="india-bar">Day 1 <span aria-hidden="true"><i style="width:29%"></i></span> 29%</div>
+        <div class="india-bar">Day 5 <span aria-hidden="true"><i style="width:76%"></i></span> 76%</div>
+        <p class="india-note">Among the 17 students who attended at least five days. The first pair of figures is approximate. The second comes from facilitators’ notes.</p>
         <a class="india-action" href="{{ studies.voice.url | relative_url }}">Compare the three perspectives <span aria-hidden="true">→</span></a>
       </aside>
     </div>
-    <p class="india-cite"><a href="{{ '/assets/pdf/76_hrfUAAAAJ_8d8msizDQcsC.pdf' | relative_url }}">Voice-Based Chatbots for English Speaking Practice (PDF)</a> &nbsp; Shashidhara et al., CHI 2026 &nbsp; <a href="{{ studies.voice.paper }}">ACM record</a></p>
+    <p class="india-cite"><a href="{{ studies.voice.paper }}">Voice-Based Chatbots for English Speaking Practice in Multilingual Low-Resource Indian Schools</a>. Shashidhara, Chi, Singh, Ungar and Guntuku. CHI 2026, open access. <a href="{{ '/assets/pdf/76_hrfUAAAAJ_8d8msizDQcsC.pdf' | relative_url }}">PDF</a></p>
   </section>
 
-  <section class="india-project kahani" id="kahani" tabindex="-1" aria-labelledby="kahani-title">
-    <h2 id="kahani-title">Kahani <span lang="hi">कहानी</span> <span>Story</span></h2>
+  <section class="india-project" id="kahani" tabindex="-1" aria-labelledby="kahani-title">
+    <p class="india-kicker">Culture &nbsp;·&nbsp; Film and media</p>
+    <h2 id="kahani-title">Kahani <span lang="hi">कहानी</span> <span class="india-gloss">Story</span></h2>
     <div class="india-columns">
       <div>
-        <h3>When a character feels shame, who gets the blame?</h3>
-        <p>In dialogue from roughly 5,400 Bollywood and Hollywood films, we found a difference in how characters expressed shame. Bollywood characters more often directed it at others. Hollywood characters more often spoke about themselves.</p>
-        <p>Kahani builds on <a href="https://www.worldbank.org/en/events/2025/06/12/using-ai-to-decode-gender-norms-in-global-entertainment-media">MAPGEN</a>, our work with the World Bank and USC Annenberg’s Norman Lear Center. We’re exploring how writers can use AI to see whose decisions drive a plot and to check health information in a script. Finding a pattern on screen is one step. To learn whether a story changes anyone’s views, we need to study audiences directly.</p>
+        <h3>On screen, who is shamed, and for what?</h3>
+        <p>In English subtitles from roughly 5,400 Bollywood and Hollywood films, we collected more than 12,000 passages in which characters use words for shame or pride. In Bollywood dialogue, talk of shame more often addressed someone else. In Hollywood, it more often referred to the speaker. In both, women received a larger share of the shame than of the pride. The Bollywood subtitles are translations, mostly from Hindi.</p>
+        <h4>What we’re exploring</h4>
+        <p>Kahani builds on <a href="https://www.worldbank.org/en/events/2025/06/12/using-ai-to-decode-gender-norms-in-global-entertainment-media">MAPGEN</a>, our work with the World Bank and USC Annenberg’s Norman Lear Center. We’re exploring how writers can use AI to see whose decisions drive a plot and to check health information in a script.</p>
+        <p class="india-limit"><strong>Not yet known.</strong> Whether a story changes anyone’s views. A pattern in dialogue isn’t an effect on an audience. To learn that, we need to study audiences directly, and those studies are still proposals.</p>
       </div>
       <aside class="india-study" aria-labelledby="cinema-title">
         <h4 id="cinema-title">Cinema’s Mirror</h4>
-        <p>Explore 12,387 lines of film dialogue. Guess where a line came from, compare themes across films or look at a scene through a writer’s eyes.</p>
+        <p>Explore 12,387 passages of film dialogue. Guess where a line came from, compare themes across the two industries or look at a scene through a writer’s eyes.</p>
         {% comment %}Cinema’s Mirror and STORY are separate GitHub Pages projects.{% endcomment %}
         <a class="india-action" href="{{ studies.cinema.url | absolute_url }}">Explore the films <span aria-hidden="true">→</span></a>
-        <a class="india-action" href="{{ studies.cinema.url | absolute_url }}studio/">Open the writers’ studio <span aria-hidden="true">→</span></a>
+        <a class="india-action" href="{{ studies.cinema.url | absolute_url }}studio/">Open the studio for writers and funders <span aria-hidden="true">→</span></a>
+        <p class="india-note">Cinema’s Mirror is a separate MAPGEN site with its own design.</p>
       </aside>
     </div>
-    <p class="india-cite"><a href="{{ studies.cinema.paper }}">Social Norms in Cinema</a> &nbsp; Rai et al., NAACL 2025 &nbsp; <a href="https://github.com/Khushangz/Cross-Cultural-Social-Norms-Dataset">Film dataset</a></p>
+    <p class="india-cite"><a href="{{ studies.cinema.paper }}">Social Norms in Cinema: A Cross-Cultural Analysis of Shame, Pride and Prejudice</a>. Rai, Zaveri, Havaldar, Nema, Ungar and Guntuku. NAACL 2025. <a href="https://github.com/Khushangz/Cross-Cultural-Social-Norms-Dataset">Film dataset</a></p>
     <details class="india-reading">
-      <summary>More on storytelling, gender and social norms</summary>
+      <summary>Related studies on gender, media and social norms</summary>
       <ul>
-        <li><a href="{{ '/story-mvp/' | absolute_url }}">STORY</a> is a related research prototype for turning evidence about an audience into a working brief. Try a public case to see which questions still need testing.</li>
         <li><a href="{{ studies.gendis.paper }}">GENDIS</a> examines how 9,600 YouTube comments from India, Kenya and Nigeria refer to gender. Koch et al., WOAH 2026. <a href="{{ studies.gendis.url | relative_url }}">Compare the models →</a></li>
-        <li><a href="https://arxiv.org/abs/2609.06545">Gender in AI-generated media</a> compares answers to direct questions with the roles models assign in scripts across four countries, including India. Kazemi et al., 2026 preprint.</li>
-        <li><a href="https://arxiv.org/abs/2605.22091">Narrative Sharpens Gender Gaps</a> tests how plot context affects AI simulations of characters from 160 US films. Chi et al., 2026 preprint.</li>
-        <li><a href="{{ studies.normreact.paper }}">Beyond Right and Wrong</a> asks whether AI can predict how people expect others to respond to a broken rule. Rai et al., NeurIPS 2026. <a href="{{ studies.normreact.url | relative_url }}">Try NormReact →</a></li>
+        <li><a href="https://arxiv.org/abs/2609.06545">LLMs Mirror Country-Specific Gender Patterns If Asked, but Skew Male When Generating Media in Local Languages</a> compares eight AI models with surveys in India, Kenya, Nigeria and the US. Kazemi et al., 2026 preprint.</li>
+        <li><a href="https://arxiv.org/abs/2605.22091">Narrative Sharpens Gender Gaps</a> builds AI agents from characters in 160 US films and compares their answers to survey questions with those of real respondents. Chi et al., 2026 preprint. Not an India study.</li>
+        <li><a href="{{ studies.normreact.paper }}">Beyond Right and Wrong</a> asks whether AI can predict how people expect others to respond to a broken rule. Rai et al., NeurIPS 2026. Not an India study. <a href="{{ studies.normreact.url | relative_url }}">Try NormReact →</a></li>
+        <li><a href="{{ '/story-mvp/' | absolute_url }}">STORY</a> is a related World Bank research prototype for turning evidence about an audience into a working brief. Its public cases are from Nigeria and Jordan.</li>
       </ul>
     </details>
   </section>
 
   <section class="india-team" id="team" tabindex="-1" aria-labelledby="india-team-title">
-    <h2 id="india-team-title">Work with us</h2>
-    <p><a href="https://garethnellis.github.io/">Gareth Nellis</a>, director of Penn’s Center for the Advanced Study of India (CASI), and <a href="{{ '/' | relative_url }}">Sharath Chandra Guntuku</a>, director of the <a href="https://csl-lab-upenn.github.io/">Computational Social Listening Lab</a> at Penn Engineering, lead the initiative. <a href="https://www.microsoft.com/en-us/research/people/mohja/">Mohit Jain</a> of Microsoft Research India is our research partner on Samvaad and Bolo.</p>
-    <p>We welcome researchers, schools, health organizations and creative teams interested in designing a study together. Support for the next phase would help us adapt tools to local languages, run field studies and test what people can do after they put the tool away.</p>
-    <p>To propose a collaboration or discuss funding a study, contact {% include email.liquid %}.</p>
+    <h2 id="india-team-title">Team and partners</h2>
+    <ul class="india-people">
+      <li><a href="https://garethnellis.github.io/">Gareth Nellis</a><span>Director of the Center for the Advanced Study of India (CASI) and Associate Professor of Political Science, University of Pennsylvania. Co-lead.</span></li>
+      <li><a href="{{ '/' | relative_url }}">Sharath Chandra Guntuku</a><span>Associate Professor (Research) of Computer and Information Science at Penn Engineering and director of the <a href="https://csl-lab-upenn.github.io/">Computational Social Listening Lab</a>. Co-lead.</span></li>
+      <li><a href="https://www.microsoft.com/en-us/research/people/mohja/">Mohit Jain</a><span>Principal Researcher at Microsoft Research India. Research partner on Samvaad and Bolo.</span></li>
+    </ul>
+    <p>We work with <a href="https://www.khushibaby.org/">Khushi Baby</a> on Samvaad, with <a href="https://pehlayakshar.org/">Pehlay Akshar Foundation</a> on the next phase of Bolo, and with the World Bank and USC Annenberg’s Norman Lear Center through MAPGEN. The Delhi study was run with Ashoka University’s Centre for Social and Behaviour Change. The papers linked above list everyone who did the research.</p>
+    <p>Studies to date were supported in part by Penn Global, CASI and Penn’s Development Research Initiative (PDRI-DevLab).</p>
+  </section>
+
+  <section class="india-team" id="support" tabindex="-1" aria-labelledby="india-support-title">
+    <h2 id="india-support-title">Work with us</h2>
+    <p>We welcome researchers, schools, health organizations and creative teams interested in designing a study together.</p>
+    <p>Support for the next phase would help us do three things.</p>
+    <ul>
+      <li>Test the Samvaad practice tool with ASHAs, then run a trial of whether practice changes counseling.</li>
+      <li>Run classroom studies of Bolo in Maharashtra and adapt the tools to more languages.</li>
+      <li>Study how audiences respond to stories, which Kahani’s film analysis can’t show.</li>
+    </ul>
+    <p>To propose a collaboration or discuss funding a study, contact {% include email.liquid %} or <a href="https://garethnellis.github.io/">Gareth Nellis</a>.</p>
   </section>
 </article>

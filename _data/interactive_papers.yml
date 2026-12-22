@@ -181,7 +181,7 @@ normreact:
   name: NormReact
   question: Who would speak up when someone breaks a rule?
   finding: People expected a close friend to respond more often than a stranger. Make a prediction, compare it with survey responses and see where six language models struggled to anticipate those judgments.
-  credit: Rai et al. · NeurIPS 2026, forthcoming
+  credit: Rai et al. · NeurIPS 2026
   url: /demos/normreact/
   paper: https://arxiv.org/abs/2609.05437
   action: Try a prediction
