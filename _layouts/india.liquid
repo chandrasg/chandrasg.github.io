@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="only light">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
     {% assign canonical = page.url | absolute_url %}
@@ -20,7 +21,7 @@
     <meta property="og:image:alt" content="{{ page.art_description | escape }}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/india-mark.svg' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/initiative.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/initiative.css' | relative_url }}?v=2">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -33,12 +34,6 @@
           {"@type": "Person", "name": "Sharath Chandra Guntuku", "affiliation": "Penn Engineering"}
         ]
       }
-    </script>
-    <script>
-      try {
-        const theme = localStorage.getItem("india-theme");
-        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-      } catch {}
     </script>
     <script defer src="{{ '/assets/js/contact.js' | relative_url | bust_file_cache }}"></script>
   </head>
@@ -53,10 +48,6 @@
         <nav aria-label="Initiative">
           <a class="india-project-link" href="#projects">Projects</a>
           <a href="#team">Work with us</a>
-          <button type="button" id="light-toggle" aria-label="Toggle dark mode" hidden>
-            <svg class="india-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13A9 9 0 0 1 11 3.4 8.7 8.7 0 1 0 20.6 13Z"/></svg>
-            <svg class="india-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></svg>
-          </button>
         </nav>
       </div>
     </header>
@@ -67,22 +58,5 @@
         <a href="#initiative">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
-    <script>
-      const root = document.documentElement;
-      const toggle = document.getElementById("light-toggle");
-      const system = matchMedia("(prefers-color-scheme: dark)");
-      function updateToggle() {
-        const dark = root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
-        toggle.setAttribute("aria-pressed", String(dark));
-      }
-      toggle.addEventListener("click", () => {
-        root.dataset.theme = toggle.getAttribute("aria-pressed") === "true" ? "light" : "dark";
-        try { localStorage.setItem("india-theme", root.dataset.theme); } catch {}
-        updateToggle();
-      });
-      system.addEventListener("change", updateToggle);
-      updateToggle();
-      toggle.hidden = false;
-    </script>
   </body>
 </html>

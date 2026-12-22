@@ -1,3 +1,5 @@
+:root { color-scheme: only light; }
+
 /* The India projects use the colors of the CASI project briefs. */
 .india {
   --ink: #172846;
@@ -71,17 +73,6 @@
     a + a::before { content: ""; position: absolute; width: 2px; height: 1.3em; top: .6rem; left: 0; background: var(--red); }
     .india-short { display: none; }
     .india-expansion { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  }
-  #light-toggle {
-    border: 0;
-    background: none;
-    color: var(--ink);
-    padding: 10px;
-    margin-right: -10px;
-    cursor: pointer;
-    &:focus-visible { outline: 2px solid currentColor; }
-    svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; display: block; }
-    &[aria-pressed="false"] .india-sun, &[aria-pressed="true"] .india-moon { display: none; }
   }
   .india-introduction {
     padding: clamp(2.2rem, 4.2vw, 3.6rem) 0 clamp(1.8rem, 3.4vw, 2.8rem);
@@ -199,21 +190,6 @@
     h2 { font-size: 2rem; }
     p { max-width: 80ch; }
   }
-}
-@mixin india-dark {
-  color-scheme: dark;
-  --global-bg-color: #141d2b;
-  --text: #e0e6ee;
-  --ink: #ecf1fb;
-  --subtle: #c2c8d4;
-  --line: #495162;
-  --red: #ffad94;
-  --gold: #ffd08a;
-  --teal: #82dacf;
-}
-html[data-theme="dark"] .india { @include india-dark; }
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .india { @include india-dark; }
 }
 @media (max-width: 880px) {
   .india .india-partners {
