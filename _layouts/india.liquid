@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    {% assign canonical = page.url | absolute_url %}
+    {% capture heading %}{{ page.title }} | Penn Engineering &amp; CASI{% endcapture %}
+    <title>{{ heading }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="author" content="Gareth Nellis and Sharath Chandra Guntuku">
+    <link rel="canonical" href="{{ canonical }}">
+    <meta property="og:site_name" content="{{ page.title }}">
+    <meta property="og:title" content="{{ heading }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="{{ page.og_image | absolute_url }}">
+    <meta property="og:image:alt" content="{{ page.art_description | escape }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/india-mark.svg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/initiative.css' | relative_url }}">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": {{ page.title | jsonify }},
+        "url": {{ canonical | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "author": [
+          {"@type": "Person", "name": "Gareth Nellis", "affiliation": "Center for the Advanced Study of India"},
+          {"@type": "Person", "name": "Sharath Chandra Guntuku", "affiliation": "Penn Engineering"}
+        ]
+      }
+    </script>
+    <script>
+      try {
+        const theme = localStorage.getItem("india-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script defer src="{{ '/assets/js/contact.js' | relative_url | bust_file_cache }}"></script>
+  </head>
+  <body class="india" id="initiative">
+    <a class="india-skip" href="#main">Skip to content</a>
+    <header class="india-masthead">
+      <div class="india-width">
+        <div class="india-partners">
+          <a href="https://www.seas.upenn.edu/">Penn Engineering</a>
+          <a href="https://casi.sas.upenn.edu/" title="Center for the Advanced Study of India"><span class="india-long">Center for the Advanced Study of India (CASI)</span><span class="india-short">CASI<span class="india-expansion">, Center for the Advanced Study of India</span></span></a>
+        </div>
+        <nav aria-label="Initiative">
+          <a href="#projects">Projects</a>
+          <a href="#team">Work with us</a>
+          <button type="button" id="light-toggle" aria-label="Toggle dark mode" hidden>
+            <svg class="india-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13A9 9 0 0 1 11 3.4 8.7 8.7 0 1 0 20.6 13Z"/></svg>
+            <svg class="india-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="india-width" id="main" tabindex="-1">{{ content }}</main>
+    <footer class="india-footer">
+      <div class="india-width">
+        <a href="#initiative"><img src="{{ '/assets/img/india-mark.svg' | relative_url }}" width="36" height="36" alt="">{{ page.title }}</a>
+        <a href="#initiative">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById("light-toggle");
+      const system = matchMedia("(prefers-color-scheme: dark)");
+      function updateToggle() {
+        const dark = root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+        toggle.setAttribute("aria-pressed", String(dark));
+      }
+      toggle.addEventListener("click", () => {
+        root.dataset.theme = toggle.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+        try { localStorage.setItem("india-theme", root.dataset.theme); } catch {}
+        updateToggle();
+      });
+      system.addEventListener("change", updateToggle);
+      updateToggle();
+      toggle.hidden = false;
+    </script>
+  </body>
+</html>

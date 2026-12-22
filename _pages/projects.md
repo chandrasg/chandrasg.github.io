@@ -10,7 +10,7 @@ nav_order: 2
 <div class="research-guide">
   <nav class="research-links research-nav" aria-label="Explore research">
     <a href="#areas">Research areas</a>
-    <a href="{{ '/india/' | relative_url }}">AI for India</a>
+    <a href="{{ '/india/' | relative_url }}">Human-Centered AI for India</a>
     <a href="{{ '/demos/' | relative_url }}">Interactive papers</a>
     <a href="{{ '/publications/' | relative_url }}">All publications</a>
     <a href="{{ '/lab/#interested-in-joining' | relative_url }}">Join the lab</a>

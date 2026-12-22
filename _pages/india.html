@@ -1,36 +1,33 @@
 ---
-layout: default
-title: AI for India
+layout: india
+title: Human-Centered AI for India
 permalink: /india/
-description: Samvaad, Bolo and Kahani bring Penn Engineering and the Center for the Advanced Study of India together to study AI in health communication, education and storytelling.
-og_image: https://sharathg.cis.upenn.edu/assets/img/ai-for-india.webp
+description: The conversations that shape health, learning and culture. Through Samvaad, Bolo and Kahani, researchers at Penn Engineering and CASI explore how AI can support human communication.
+og_image: /assets/img/ai-for-india.webp
+art_description: Illustration of a health worker taking a call, a student speaking into a tablet and a screenwriter working on a film set.
 nav: false
 ---
 {% assign studies = site.data.interactive_papers %}
-<article class="india" aria-labelledby="india-title">
-  <header id="initiative">
-    <div class="india-partners">
-      <a href="https://www.seas.upenn.edu/">Penn Engineering</a>
-      <a href="https://casi.sas.upenn.edu/">Center for the Advanced Study of India (CASI)</a>
-    </div>
+<article aria-labelledby="india-title">
+  <header class="india-introduction">
     <h1 id="india-title">{{ page.title }}</h1>
-    <p class="india-intro">How can AI help a health worker listen more closely, a student practice English or a screenwriter see a scene through someone else’s eyes?</p>
+    <p class="india-intro">The conversations that shape health, learning and culture.</p>
     <p class="india-leads">Co-led by <a href="https://garethnellis.github.io/">Gareth Nellis</a> at CASI and <a href="{{ '/' | relative_url }}">Sharath Chandra Guntuku</a> at Penn Engineering.</p>
   </header>
 
-  <img class="india-art" src="{{ '/assets/img/ai-for-india.webp' | relative_url }}" width="2172" height="724" fetchpriority="high"
-       alt="Illustration of a health worker taking a call, a student speaking into a tablet and a screenwriter working on a film set.">
-  <nav class="india-nav" aria-label="India projects">
-    <a class="samvaad" href="#samvaad">Samvaad<span>Health communication</span></a>
-    <a class="bolo" href="#bolo">Bolo<span>Spoken English</span></a>
-    <a class="kahani" href="#kahani">Kahani<span>Storytelling and social norms</span></a>
+  <img class="india-art" src="{{ page.og_image | relative_url }}" width="2172" height="724" fetchpriority="high"
+       alt="{{ page.art_description | escape }}">
+  <nav id="projects" class="india-nav" tabindex="-1" aria-label="India projects">
+    <a class="samvaad" href="#samvaad">Samvaad<span>Listening in health care</span></a>
+    <a class="bolo" href="#bolo">Bolo<span>Speaking up in class</span></a>
+    <a class="kahani" href="#kahani">Kahani<span>Telling stories on screen</span></a>
   </nav>
 
   <section class="india-project samvaad" id="samvaad" tabindex="-1" aria-labelledby="samvaad-title">
     <h2 id="samvaad-title">Samvaad <span lang="hi">संवाद</span> <span>Dialogue</span></h2>
     <div class="india-columns">
       <div>
-        <h3>What did the caller need help with?</h3>
+        <h3>What does a health worker learn by listening?</h3>
         <p>In rural Rajasthan, 20 community health workers, known as Accredited Social Health Activists (ASHAs), took part in simulated family planning calls. When a caller raised a concern about childcare or family pressure, workers often explained the health facts again. The practical problem could go unresolved.</p>
         <p>With <a href="https://www.khushibaby.org/">Khushi Baby</a> and Microsoft Research India, we’re developing a Hindi phone tool for practice. In the prototype, an AI plays the caller. The worker can try an exchange again after feedback, for instance on how to distinguish a caller’s wishes from pressure she feels at home. We’re testing the prototype internally before asking ASHAs how well it reflects the conversations they have with families.</p>
       </div>
@@ -55,7 +52,7 @@ nav: false
     <h2 id="bolo-title">Bolo <span lang="hi">बोलो</span> <span>Speak</span></h2>
     <div class="india-columns">
       <div>
-        <h3>Where do students feel comfortable speaking English?</h3>
+        <h3>What helps students speak up in English?</h3>
         <p>For six days, 23 students at four low-fee schools in Delhi practiced English with ChatFriend, a voice chatbot. Together with Ashoka University, we also interviewed six teachers and five principals. Students valued the privacy of practicing at home. Most principals wanted students to start in class.</p>
         <p>With <a href="https://pehlayakshar.org/">Pehlay Akshar Foundation</a> and Microsoft Research India, we’re designing speaking activities for middle school students in Maharashtra. Can students take what they practice on a shared tablet into a conversation with a new person? A second proposed study asks how teachers could use colleagues’ classroom examples to help reluctant speakers participate.</p>
       </div>
@@ -100,11 +97,10 @@ nav: false
     </details>
   </section>
 
-  <section class="india-team" aria-labelledby="india-team-title">
+  <section class="india-team" id="team" tabindex="-1" aria-labelledby="india-team-title">
     <h2 id="india-team-title">Work with us</h2>
     <p><a href="https://garethnellis.github.io/">Gareth Nellis</a>, director of Penn’s Center for the Advanced Study of India (CASI), and <a href="{{ '/' | relative_url }}">Sharath Chandra Guntuku</a>, director of the <a href="https://csl-lab-upenn.github.io/">Computational Social Listening Lab</a> at Penn Engineering, lead the initiative. <a href="https://www.microsoft.com/en-us/research/people/mohja/">Mohit Jain</a> of Microsoft Research India is our research partner on Samvaad and Bolo.</p>
     <p>We welcome researchers, schools, health organizations and creative teams interested in designing a study together. Support for the next phase would help us adapt tools to local languages, run field studies and test what people can do after they put the tool away.</p>
     <p>To propose a collaboration or discuss funding a study, contact {% include email.liquid %}.</p>
-    <a href="#initiative">Back to top ↑</a>
   </section>
 </article>

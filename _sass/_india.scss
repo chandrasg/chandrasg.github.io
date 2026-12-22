@@ -8,9 +8,20 @@
   --teal: #106c65;
   --serif: Georgia, "Times New Roman", serif;
   --accent: var(--ink);
+  --global-bg-color: #fffcf6;
+  --text: #232e3e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --gutter: clamp(1rem, 5vw, 4rem);
+  margin: 0;
+  color: var(--text);
+  background: var(--global-bg-color);
+  font-family: var(--sans);
   font-weight: 400;
-  font-size: 1.025rem;
+  font-size: 1.06rem;
   line-height: 1.62;
+  *, *::before, *::after { box-sizing: border-box; }
+  [tabindex="-1"]:focus { outline: none; }
+  .india-width { width: min(67rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
   .samvaad { --accent: var(--red); }
   .bolo { --accent: var(--gold); }
   .kahani { --accent: var(--teal); }
@@ -27,25 +38,83 @@
   }
   summary { cursor: pointer; padding-block: .4rem; }
   summary::marker { color: var(--accent); }
-  header, section { scroll-margin-top: 4.7rem; }
+  main, section, #projects { scroll-margin-top: 4.9rem; }
   h1, h2, h3 { font-family: var(--serif); color: var(--ink); font-weight: 400; text-wrap: balance; }
-  h1 { font-size: clamp(3rem, 6.6vw, 4.5rem); letter-spacing: -.045em; margin: 1rem 0 .6rem; line-height: 1.05; }
-  .india-partners {
-    display: flex;
-    align-items: center;
-    gap: .85rem;
-    text-wrap: balance;
-    line-height: 1.3;
-    font-size: clamp(.88rem, 1.6vw, 1.04rem);
-    a {
-      text-decoration: none;
-      font-weight: 600;
-      &:hover { text-decoration: underline; }
-      & + a { padding-left: .85rem; border-left: 2px solid var(--red); }
-    }
+  .india-skip {
+    position: fixed;
+    left: 1rem;
+    top: -8rem;
+    padding: .5rem 1rem;
+    z-index: 5;
+    background: var(--global-bg-color);
+    &:focus { top: .65rem; }
   }
-  .india-intro { color: var(--ink); margin: .6rem 0; font-size: clamp(1.14rem, 2vw, 1.37rem); line-height: 1.45; max-width: 68ch; text-wrap: pretty; }
-  .india-leads { color: var(--subtle); font-size: 1rem; margin-bottom: 1.55rem; }
+  .india-masthead {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--global-bg-color);
+    border-bottom: 1px solid var(--line);
+    .india-width, nav, .india-partners { display: flex; align-items: center; }
+    .india-width { justify-content: space-between; min-height: 4.35rem; gap: .6rem; }
+    nav { gap: clamp(1rem, 2.2vw, 1.8rem); font-size: .96rem; }
+    a { text-decoration: none; padding-block: .6rem; }
+    a:hover { text-decoration: underline; }
+  }
+  .india-partners {
+    line-height: 1.3;
+    font-size: clamp(.95rem, 1.55vw, 1.09rem);
+    letter-spacing: -.025em;
+    gap: .85rem;
+    a { font-weight: 650; }
+    a + a { padding-left: .85rem; position: relative; }
+    a + a::before { content: ""; position: absolute; width: 2px; height: 1.3em; top: .6rem; left: 0; background: var(--red); }
+    .india-short { display: none; }
+    .india-expansion { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  #light-toggle {
+    border: 0;
+    background: none;
+    color: var(--ink);
+    padding: 10px;
+    margin-right: -10px;
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid currentColor; }
+    svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; display: block; }
+    &[aria-pressed="false"] .india-sun, &[aria-pressed="true"] .india-moon { display: none; }
+  }
+  .india-introduction {
+    padding: clamp(2.2rem, 4.2vw, 3.6rem) 0 clamp(1.8rem, 3.4vw, 2.8rem);
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 5.85vw, 4.65rem);
+    letter-spacing: -.05em;
+    margin: 0;
+    line-height: 1.08;
+    hyphens: none;
+  }
+  .india-intro {
+    color: var(--ink);
+    margin: .85rem 0;
+    font-size: clamp(1.2rem, 2.25vw, 1.65rem);
+    line-height: 1.35;
+    text-wrap: balance;
+    letter-spacing: -.018em;
+  }
+  .india-leads { color: var(--subtle); font-size: 1rem; margin: 0; text-wrap: balance; }
+  .india-leads a { display: inline-block; }
+  .india-footer {
+    margin-top: 1.2rem;
+    padding: 1.2rem 0;
+    background: #152742;
+    --accent: #fff9ef;
+    .india-width, a { display: flex; gap: .75rem; align-items: center; justify-content: space-between; }
+    a { font-size: .94rem; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:first-child { font: 400 clamp(1.05rem, 2.2vw, 1.48rem)/1.25 var(--serif); letter-spacing: -.02em; }
+    a:last-child { flex-shrink: 0; gap: .4rem; }
+  }
   .india-art { width: 100%; height: auto; display: block; }
   .india-nav {
     display: grid;
@@ -65,14 +134,14 @@
       &:focus-visible { outline-offset: -2px; }
     }
     span {
-      font: 400 .94rem/1.35 Roboto, sans-serif;
+      font: 400 .94rem/1.35 var(--sans);
       color: var(--subtle);
       grid-column: 1/-1;
       grid-row: 2;
       margin-top: .25rem;
     }
   }
-  .india-project { padding: 2.6rem 0; border-top: 1px solid var(--line); }
+  .india-project { padding: clamp(2.6rem, 4.2vw, 3.5rem) 0; border-top: 1px solid var(--line); }
   h2 {
     display: flex;
     align-items: baseline;
@@ -86,14 +155,14 @@
     span[lang] { color: var(--accent); font: 400 1.24rem/1.3 "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif; }
   }
   h3 { font-size: clamp(1.42rem, 2.7vw, 1.76rem); line-height: 1.22; margin: 0 0 .9rem; letter-spacing: -.015em; }
-  .india-columns { display: grid; grid-template-columns: 1.57fr 1fr; align-items: start; gap: 2.5rem; }
+  .india-columns { display: grid; grid-template-columns: 1.57fr 1fr; align-items: start; gap: clamp(2rem, 5vw, 4.5rem); }
   .india-study {
     background: color-mix(in srgb, var(--accent) 6%, var(--global-bg-color));
     padding: 1.3rem 1.45rem 1.4rem;
     border-top: 3px solid var(--accent);
     font-size: .97rem;
     line-height: 1.52;
-    h4 { font-size: 1.16rem; color: var(--accent); font-weight: 600; margin-bottom: .75rem; }
+    h4 { font-size: 1.16rem; color: var(--accent); font-weight: 600; margin: 0 0 .75rem; }
     p { margin: .55rem 0; }
     .india-action { display: block; margin-top: .85rem; font-weight: 600; }
     .india-action span { color: inherit; }
@@ -131,7 +200,10 @@
     p { max-width: 80ch; }
   }
 }
-html[data-theme="dark"] .india {
+@mixin india-dark {
+  color-scheme: dark;
+  --global-bg-color: #141d2b;
+  --text: #e0e6ee;
   --ink: #ecf1fb;
   --subtle: #c2c8d4;
   --line: #495162;
@@ -139,8 +211,22 @@ html[data-theme="dark"] .india {
   --gold: #ffd08a;
   --teal: #82dacf;
 }
+html[data-theme="dark"] .india { @include india-dark; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .india { @include india-dark; }
+}
+@media (max-width: 880px) {
+  .india .india-partners {
+    .india-long { display: none; }
+    .india-short { display: inline; }
+  }
+}
 @media (max-width: 740px) {
   .india {
+    .india-masthead .india-width { min-height: 3.6rem; }
+    .india-masthead nav { font-size: .88rem; }
+    .india-partners { gap: .55rem; a + a { padding-left: .55rem; } }
+    main, section, #projects { scroll-margin-top: 4.1rem; }
     .india-columns { grid-template-columns: 1fr; gap: .65rem; }
     .india-project { padding: 2rem 0; }
     .india-cite { margin-top: 1rem; }
@@ -151,7 +237,12 @@ html[data-theme="dark"] .india {
 }
 @media (max-width: 520px) {
   .india {
-    .india-partners { gap: .6rem; a + a { padding-left: .6rem; } }
+    .india-masthead nav { gap: .6rem; }
+    .india-masthead a[href="#projects"] { display: none; }
+    .india-introduction { padding: 2rem 0 1.7rem; }
+    h1 { font-size: clamp(2.24rem, 10.7vw, 3.45rem); line-height: 1.04; }
+    .india-leads { font-size: .91rem; line-height: 1.5; }
+    .india-footer { img { display: none; } a:first-child { max-width: 9em; } }
     .india-nav {
       grid-template-columns: 1fr;
       a {
@@ -170,7 +261,17 @@ html[data-theme="dark"] .india {
     .india-project:first-of-type { border: 0; }
   }
 }
+@media (max-width: 365px) {
+  .india {
+    --gutter: .75rem;
+    .india-partners, .india-masthead nav { font-size: .82rem; }
+    .india-masthead .india-width { gap: .25rem; }
+    .india-masthead nav { gap: .25rem; }
+  }
+}
 @media print {
+  .india .india-masthead { position: static; }
+  .india .india-masthead nav, .india .india-footer { display: none; }
   .india .india-project, .india .india-study { break-inside: avoid; }
   .india .india-nav, .india .india-team > a { display: none; }
 }
