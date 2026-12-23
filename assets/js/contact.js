@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("a.js-email").forEach(function(e){var t=e.dataset.user+"@"+e.dataset.domain;e.href="mailto:"+t;var a=e.querySelector(".js-email-text");a&&(a.textContent=t)})});
